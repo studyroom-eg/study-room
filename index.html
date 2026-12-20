@@ -256,6 +256,11 @@
   .stag{font-size:12px;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;color:#cfe0db}
   .stag b{color:var(--green)}
   .empty{color:var(--dim2);font-size:13px;padding:14px 4px;text-align:center}
+  .nameedit{display:none;align-items:center;gap:6px;background:#0a1110;border:1px solid var(--line2);border-radius:12px;padding:3px 5px}
+  .nameedit.on{display:flex}
+  .nameedit input{font-family:inherit;font-size:13px;color:var(--txt);background:transparent;border:0;outline:none;
+    width:126px;padding:6px;text-align:center}
+  .nameedit .btn{font-size:12px;padding:6px 12px}
   .psw{display:flex;gap:4px;background:#0a0f0e;border:1px solid var(--line);border-radius:12px;padding:4px}
   .psw button{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--dim);background:transparent;border:0;
     border-radius:9px;padding:6px 12px;cursor:pointer;transition:background .18s,color .18s}
@@ -564,20 +569,17 @@
   .banner,.challenge,.winbanner{transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .22s ease,box-shadow .26s ease,background .26s ease}
 
   /* ---------- account chip (who am I signed in as) ---------- */
-  .acct{position:relative}
+  .acct{position:relative;display:flex;align-items:center;gap:8px}
   body.locked .acct{display:none}
-  .acctbtn{display:flex;align-items:center;gap:9px;background:#0f1615;border:1px solid var(--line);
-    border-radius:13px;padding:6px 9px 6px 7px;cursor:pointer;font-family:inherit;color:var(--txt);text-align:left}
-  .acctbtn:hover{transform:translateY(-1px);border-color:rgba(52,185,138,.32);background:#121b19}
+  .acctbtn{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;
+    background:#0f1615;border:1px solid var(--line);border-radius:50%;cursor:pointer;font-family:inherit;color:var(--txt)}
+  .acctbtn:hover{transform:translateY(-1px);border-color:rgba(52,185,138,.42);background:#121b19}
   .acctav,.acctpop .pav{border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
-    color:#04231a;background:linear-gradient(180deg,#43c79b,#2a9d78);border:1px solid rgba(52,185,138,.45);
+    color:#04231a;background:linear-gradient(180deg,#43c79b,#2a9d78);
     background-size:cover;background-position:center;font-weight:700}
-  .acctav{width:29px;height:29px;flex:0 0 29px;font-size:13px}
-  .accttx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-  .accttx b{font-size:12.5px;font-weight:700;color:var(--txt);white-space:nowrap}
-  .accttx span{font-size:10.5px;color:var(--dim2);max-width:158px;overflow:hidden;text-overflow:ellipsis;
-    white-space:nowrap;direction:ltr;text-align:left}
-  .acct .chev{width:12px;height:12px;stroke:var(--dim2);fill:none;stroke-width:2.2;flex:0 0 12px}
+  .acctav{width:30px;height:30px;flex:0 0 30px;font-size:12.5px}
+  .acct .hdrsw{padding:3px;border-radius:11px}
+  .acct .hdrsw button{font-size:11.5px;padding:5px 9px;border-radius:8px}
   .acctpop{position:absolute;top:calc(100% + 9px);inset-inline-end:0;z-index:70;width:268px;
     background:linear-gradient(172deg,#0e1615,#080c0b);border:1px solid var(--line2);border-radius:16px;
     padding:14px;box-shadow:0 26px 60px -30px rgba(0,0,0,.92),0 0 0 1px rgba(52,185,138,.05)}
@@ -591,8 +593,8 @@
   .acctpop .out{width:100%;justify-content:center;font-size:13px;padding:10px 12px}
   .acctpop .out:hover{background:#221313;border-color:#5d2a2a}
   @media (max-width:720px){
-    .accttx span{display:none}
     .acctpop{width:238px}
+    .acct .hdrsw button{font-size:11px;padding:4px 7px}
   }
 </style>
 </head>
@@ -623,15 +625,17 @@
       <button class="btn iconbtn" id="soundBtn" type="button" title="Sound on"></button>
       <button class="btn iconbtn" id="shareBtn" type="button" title="Copy link"><i data-i="link"></i></button>
       <div class="acct" id="acct">
+        <div class="psw hdrsw" id="hdrSw">
+          <button type="button" data-pp="me">Hamza</button>
+          <button type="button" data-pp="other">Mohamed</button>
+        </div>
         <button class="acctbtn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" title="حسابك">
           <span class="acctav" id="acctAv">?</span>
-          <span class="accttx"><b id="meLabel">&mdash;</b><span id="acctMail">&mdash;</span></span>
-          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="acctpop" id="acctPop" hidden>
           <div class="ph">
             <span class="pav" id="acctAv2">?</span>
-            <div><div class="pn" id="acctName2">&mdash;</div><div class="pm" id="acctMail2">&mdash;</div></div>
+            <div><div class="pn" id="meLabel">&mdash;</div><div class="pm" id="acctMail2">&mdash;</div></div>
           </div>
           <div class="prov" dir="rtl">داخل بحساب <b id="acctProv">&mdash;</b></div>
           <button class="btn out" id="acctOut" type="button"><i data-i="out"></i> Sign out</button>
@@ -712,6 +716,10 @@
         <div style="font-size:12.5px;color:var(--dim2)" id="profSub">—</div>
       </div>
       <div style="margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="nameedit" id="nameEdit">
+          <input id="nameIn" type="text" maxlength="24" placeholder="اسمك" aria-label="Your name" dir="auto">
+          <button class="btn sm green" id="nameSave" type="button">حفظ</button>
+        </div>
         <div class="psw" id="profSw">
           <button type="button" data-pp="me">Hamza</button>
           <button type="button" data-pp="other">Mohamed Hany</button>
@@ -1233,7 +1241,25 @@ function seat(pid) {
     photoTs: s.photoTs || 0
   };
 }
-function otherPid() { return state.me === "hamza" ? "mohamed" : "hamza"; }
+function otherOf(pid) { return pid === "hamza" ? "mohamed" : "hamza"; }
+function otherPid() { return otherOf(state.me || "hamza"); }
+/* whose point of view is on screen: the signed-in account unless he switched */
+function persp() {
+  const p = state.profilePid;
+  return (p && PEOPLE[p]) ? p : (state.me || null);
+}
+
+/* the name a person picked for themselves wins over the default one */
+function pname(pid) {
+  const def = (PEOPLE[pid] && PEOPLE[pid].name) || "";
+  const s = (state.room && state.room.seats && state.room.seats[pid]) || null;
+  const custom = s && typeof s.name === "string" ? String(s.name).replace(/\s+/g, " ").trim() : "";
+  return custom || def || String(pid || "");
+}
+function shortName(pid) {
+  const n = pname(pid);
+  return String(n).split(/\s+/)[0] || n;
+}
 
 function todaySecOf(s) { return s.day === dayKey() ? s.todaySec : 0; }
 function streakOf(s) {
@@ -1332,8 +1358,9 @@ function sceneSvg(pid) {
 /* ================= building the cards ================= */
 function orderedPids() {
   const all = Object.keys(PEOPLE);
-  if (state.me && PEOPLE[state.me]) {
-    return [state.me].concat(all.filter(function (p) { return p !== state.me; }));
+  const first = persp();
+  if (first && PEOPLE[first]) {
+    return [first].concat(all.filter(function (p) { return p !== first; }));
   }
   return all;
 }
@@ -1418,9 +1445,10 @@ function setPhoto(pid, dataUrl) {
 function renderSeat(pid) {
   const e = els[pid]; if (!e) return;
   const s = seat(pid), t = nowMs();
-  const isMe = pid === state.me;
+  const isMe = pid === state.me;                 /* the signed-in account: actions */
+  const isYou = !!state.me && pid === persp();    /* the point of view on screen: the "You" label */
   /* nobody is signed in yet: the shell shows, the names stay neutral */
-  if (e.nm) e.nm.textContent = state.me ? (isMe ? "You" : PEOPLE[pid].name) : (pid === "hamza" ? "You" : "Your friend");
+  if (e.nm) e.nm.textContent = state.me ? (isYou ? "You" : pname(pid)) : (pid === "hamza" ? "You" : "Your friend");
   const elapsed = s.status === "study" && s.startAt ? Math.max(0, (t - s.startAt) / 1000) : 0;
   const remainStudy = s.status === "study" ? Math.max(0, s.plannedSec - elapsed) : 0;
   const remainBreak = s.status === "break" && s.breakEndAt ? Math.max(0, (s.breakEndAt - t) / 1000) : 0;
@@ -1428,7 +1456,7 @@ function renderSeat(pid) {
 
   e.card.classList.toggle("on", s.status === "study");
   e.card.classList.toggle("brk", s.status === "break");
-  e.card.classList.toggle("me", isMe);
+  e.card.classList.toggle("me", isYou);
   if (e.stage.getAttribute("data-state") !== s.status) e.stage.setAttribute("data-state", s.status);
 
   if (s.status === "study") {
@@ -1455,10 +1483,10 @@ function renderSeat(pid) {
     e.pillTxt.textContent = "Away";
     e.st.textContent = isMe ? "اضغط Start وابدأ مذاكرة" : "قاعد برا الغرفة دلوقتي";
     e.clock.className = "clock idle";
-    const nm = state.me ? (isMe ? "" : ((PEOPLE[pid] && PEOPLE[pid].name) || s.name || "")) : "";
+    const nm = state.me ? (isYou ? "" : pname(pid)) : "";
     e.clockT.className = "t cmsg";
     e.clockT.dir = "rtl";
-    e.clockT.textContent = !state.me ? "مش موجود دلوقتي" : (isMe ? "انت مش موجود دلوقتي" : (nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي"));
+    e.clockT.textContent = !state.me ? "مش موجود دلوقتي" : (isYou ? "انت مش موجود دلوقتي" : (nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي"));
     e.cap.textContent = isMe ? "ابدأ مذاكرة عشان النهاردة تتحسب" : "الغرفة مستنية رجوعه";
   }
 
@@ -1579,7 +1607,7 @@ async function startSession() {
   const mode = MODES[state.mode] || MODES["50"];
   const today = dayKey();
   const payload = {
-    name: PEOPLE[state.me].name,
+    name: pname(state.me),
     status: "study",
     mode: mode.id,
     subject: state.subject,
@@ -1711,7 +1739,7 @@ function renderChat() {
     d.className = "msg" + (m.from === state.me ? " mine" : "");
     const who = document.createElement("span");
     who.className = "m";
-    who.textContent = (PEOPLE[m.from] ? PEOPLE[m.from].name : "?") + " · " + timeOfDay(m.ts || 0);
+    who.textContent = (m.from ? pname(m.from) : "?") + " · " + timeOfDay(m.ts || 0);
     const body = document.createElement("span");
     body.dir = "auto";
     body.textContent = m.text || "";
@@ -1768,7 +1796,7 @@ function renderQuestions() {
   const chips = Object.keys(PEOPLE).map(function (pid) {
     const mine = open.filter(function (q) { return q.from === pid; })[0];
     if (!mine) return "";
-    return '<div class="qchip" dir="rtl" data-view-jump="questions">' + ICO.q + ' <b>' + PEOPLE[pid].name + ' عنده سؤال</b> <span class="t" dir="auto">' + esc(mine.text) + "</span></div>";
+    return '<div class="qchip" dir="rtl" data-view-jump="questions">' + ICO.q + ' <b>' + pname(pid) + ' عنده سؤال</b> <span class="t" dir="auto">' + esc(mine.text) + "</span></div>";
   }).join("");
   if (strip.getAttribute("data-sig") !== chips) {
     strip.setAttribute("data-sig", chips);
@@ -1793,7 +1821,7 @@ function renderQuestions() {
         const head = document.createElement("div");
         head.className = "qh";
         const l = document.createElement("span");
-        l.textContent = (PEOPLE[q.from] ? PEOPLE[q.from].name : "?") + " · " + timeOfDay(q.ts || 0);
+        l.textContent = (q.from ? pname(q.from) : "?") + " · " + timeOfDay(q.ts || 0);
         const r = document.createElement("span");
         r.innerHTML = q.done ? '<span class="tag" style="color:#a7d8c4;background:rgba(52,185,138,0.072);border-color:rgba(52,185,138,0.18)">اتجاوب</span>'
                              : '<span class="tag">مش فاهمه</span>';
@@ -2095,12 +2123,12 @@ function renderReadChallenge() {
   }
   let line;
   if (mine > theirs) line = '<b class="g">انت متقدم بـ ' + fmtRead(mine - theirs) + "</b>";
-  else if (mine < theirs) line = "<b>" + PEOPLE[other].name + " متقدم عليك بـ " + fmtRead(theirs - mine) + "</b>";
+  else if (mine < theirs) line = "<b>" + pname(other) + " متقدم عليك بـ " + fmtRead(theirs - mine) + "</b>";
   else line = "<b>متعادلين</b>";
   const prev = prevReadWeek();
   let prevLine = "";
   if (prev && prev.winner) {
-    const nm = (PEOPLE[prev.winner] || {}).name || prev.winner;
+    const nm = prev.winner ? pname(prev.winner) : "";
     prevLine = " · آخر أسبوع: " + nm + " كسب بـ " + fmtRead(prev.winner === "hamza" ? prev.h : prev.m);
   } else if (prev) {
     prevLine = " · آخر أسبوع: تعادل";
@@ -2111,7 +2139,7 @@ function renderReadChallenge() {
     '<div class="cl">' +
       '<div class="ct">' + ICO.book + ' تحدي القراءة <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
       '<div class="cs">' + line + " · فاضل " + arDays(readDaysLeft()) +
-        '<span class="more"> · ' + PEOPLE[me].name + " " + fmtRead(mine) + " · " + PEOPLE[other].name + " " + fmtRead(theirs) + prevLine + "</span></div>" +
+        '<span class="more"> · ' + pname(me) + " " + fmtRead(mine) + " · " + pname(other) + " " + fmtRead(theirs) + prevLine + "</span></div>" +
     "</div>" +
     '<div class="cb"><span class="tbn">' + ICO.book + " " + readTrophiesOf(me).length + "</span></div>";
 }
@@ -2168,8 +2196,8 @@ function renderH2H() {
   const a = $("h2hA"), b = $("h2hB");
   if (!a || !b) return;
   const c = cupsOf();
-  const me = state.me && PEOPLE[state.me] ? state.me : "hamza";
-  const other = me === "hamza" ? "mohamed" : "hamza";
+  const me = persp() || "hamza";
+  const other = otherOf(me);
   const na = $("h2hNA"), nb = $("h2hNB");
   if (!state.me) {
     if (na) na.textContent = "You";
@@ -2178,7 +2206,7 @@ function renderH2H() {
     return;
   }
   if (na) na.textContent = "You";
-  if (nb) nb.textContent = PEOPLE[other].short || PEOPLE[other].name;
+  if (nb) nb.textContent = shortName(other);
   const mine = c[me] || 0, theirs = c[other] || 0;
   a.textContent = mine;
   b.textContent = theirs;
@@ -2207,7 +2235,7 @@ function renderWinner() {
   if (!w.winner) {
     text = "الأسبوع اللي فات كان تعادل — الاتنين بـ " + fmtArabicHours(Math.round(w.h)) + " مذاكرة";
   } else {
-    const name = PEOPLE[w.winner] ? PEOPLE[w.winner].name : "";
+    const name = w.winner ? pname(w.winner) : "";
     const sec = w.winner === "hamza" ? w.h : w.m;
     const verb = w.winner === state.me ? "كسبت" : "كسب";
     text = "مبروك يا " + name + "! " + verb + " الأسبوع اللي فات بـ " + fmtArabicHours(sec) + " مذاكرة";
@@ -2232,7 +2260,7 @@ function renderChallenge() {
   const theirs = (other === "hamza" ? w.h : w.m) + Math.round(liveStudyExtra(other));
   let line;
   if (mine > theirs) line = '<b class="g">انت متقدم بـ ' + fmtArabicHours(mine - theirs) + "</b>";
-  else if (mine < theirs) line = "<b>" + PEOPLE[other].name + " متقدم عليك بـ " + fmtArabicHours(theirs - mine) + "</b>";
+  else if (mine < theirs) line = "<b>" + pname(other) + " متقدم عليك بـ " + fmtArabicHours(theirs - mine) + "</b>";
   else line = "<b>متعادلين</b>";
   if (!state.firstDay) {
     el.className = "challenge";
@@ -2253,7 +2281,7 @@ function renderChallenge() {
     '<div class="cl">' +
       '<div class="ct">' + ICO.trophy + ' تحدي الأسبوع <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
       '<div class="cs">' + line + ' · فاضل ' + arDays(daysLeftInWeek()) +
-        '<span class="more"> · ' + PEOPLE[me].name + " " + fmtArabicHours(mine) + " س · " + PEOPLE[other].name + " " + fmtArabicHours(theirs) + " س</span></div>" +
+        '<span class="more"> · ' + pname(me) + " " + fmtArabicHours(mine) + " س · " + pname(other) + " " + fmtArabicHours(theirs) + " س</span></div>" +
     "</div>" +
     '<div class="cb"><span class="tbn">' + ICO.trophy + ' ' + tr + '</span><span class="tbn">' + ICO.medal + ' ' + mo + "</span></div>";
 }
@@ -2303,8 +2331,9 @@ function speak(text) {
 }
 function announceStart(pid) {
   const P = PEOPLE[pid] || {};
-  const enName = P.name || "Your friend";
-  const arName = P.ar || enName;
+  const custom = (state.room && state.room.seats && state.room.seats[pid] && state.room.seats[pid].name) || "";
+  const enName = custom || P.name || "Your friend";
+  const arName = custom || P.ar || enName;
   const arLine = "الحق " + arName + " بدأ المذاكرة";
   const enLine = enName + " just started studying";
   if (!state.soundOn) { toast(enLine, "green"); return; }
@@ -2319,6 +2348,7 @@ function renderAll() {
   if (!state.me) {
     const md0 = $("modes"); if (md0) md0.setAttribute("data-read", "0");
     renderSeat("hamza"); renderSeat("mohamed"); renderBanner(); renderChat(); renderQuestions(); renderWinner(); renderH2H(); renderReadChallenge();
+    paintHdrSw();
     return;
   }
   renderSeat("hamza");
@@ -2332,6 +2362,7 @@ function renderAll() {
   renderH2H();
   renderChallenge();
   renderReadChallenge();
+  paintHdrSw();
   if (state.view === "profile") renderProfile();
   if (state.view === "log") renderLog();
 }
@@ -2409,7 +2440,7 @@ function nextDayKey(d) {
 }
 
 function renderProfile() {
-  const pid = state.profilePid || state.me;
+  const pid = persp() || state.me;
   const isMe = pid === state.me;
   const s = seat(pid);
   const today = dayKey();
@@ -2424,10 +2455,19 @@ function renderProfile() {
   document.querySelectorAll("#profSw button").forEach(function (b) {
     const target = b.dataset.pp === "other" ? otherPid() : state.me;
     b.classList.toggle("on", target === pid);
+    if (target) b.textContent = pname(target);
   });
   $("profPhotoBtn").style.display = isMe ? "inline-flex" : "none";
+  const ne = $("nameEdit");
+  if (ne) {
+    const canEdit = isMe && !!state.me;
+    ne.classList.toggle("on", canEdit);
+    const ni = $("nameIn");
+    if (canEdit && ni && document.activeElement !== ni) ni.value = pname(state.me);
+  }
+  paintHdrSw();
 
-  $("profName").textContent = PEOPLE[pid].name;
+  $("profName").textContent = pname(pid);
   const myStreak = streakOf(s);
   $("profSub").textContent = "علمي رياضة · " + (myStreak
     ? arDays(myStreak) + " ورا بعض"
@@ -2507,7 +2547,7 @@ function renderTrophies(pid) {
     const x = state.room.weeks[w] || {};
     const mine = pid === "hamza" ? x.h : x.m;
     const theirs = pid === "hamza" ? x.m : x.h;
-    html += '<div class="tcard"><div class="ti">' + ICO.trophy + '</div><div><div class="tt">كسبت على ' + PEOPLE[other].name + " الأسبوع ده</div>" +
+    html += '<div class="tcard"><div class="ti">' + ICO.trophy + '</div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
             '<div class="ts">' + w + " → " + weekEndKey(w) + "</div>" +
             '<div class="tn">' + fmtArabicHours(mine) + " مقابل " + fmtArabicHours(theirs) + "</div></div></div>";
   });
@@ -2517,7 +2557,7 @@ function renderTrophies(pid) {
   if (!months.length) html += '<div class="empty">مفيش جايزة شهر لسه · بتتحسب آخر كل شهر</div>';
   months.forEach(function (m) {
     html += '<div class="tcard gold"><div class="ti">' + ICO.medal + '</div><div><div class="tt">كسبت شهر ' + monthName(m.month) + "</div>" +
-            '<div class="ts">' + m.mine + " " + weeksWord(m.mine) + " مقابل " + m.theirs + " لـ " + PEOPLE[other].name + "</div></div></div>";
+            '<div class="ts">' + m.mine + " " + weeksWord(m.mine) + " مقابل " + m.theirs + " لـ " + pname(other) + "</div></div></div>";
   });
   html += "</div></div>";
   host.innerHTML = html;
@@ -2600,7 +2640,7 @@ function renderLog() {
       rows.forEach(function (r) { const k = r.subject || "Study"; subj[k] = (subj[k] || 0) + (r.actualSec || 0); });
       const chips = Object.keys(subj).sort(function (a, b) { return subj[b] - subj[a]; })
         .map(function (k) { return '<span class="lchip" dir="auto">' + esc(k) + "</span>"; }).join("");
-      const name = (PEOPLE[pid] || {}).name || pid;
+      const name = pname(pid);
       if (!rows.length) {
         return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
           '</span><span class="lv">مفيش مذاكرة</span></div></div>';
@@ -2611,9 +2651,9 @@ function renderLog() {
         '<div class="lchips">' + chips + "</div></div>";
     }).join("");
     const w = wins[day];
-    const win = w ? '<span class="lwin">' + ICO.trophy + " كسب تحدي الأسبوع: " + esc((PEOPLE[w] || {}).name || w) + "</span>" : "";
+    const win = w ? '<span class="lwin">' + ICO.trophy + " كسب تحدي الأسبوع: " + esc(pname(w)) + "</span>" : "";
     const rw = readWins[day];
-    const rwin = rw ? '<span class="lwin rd">' + ICO.book + " كسب تحدي القراءة: " + esc((PEOPLE[rw] || {}).name || rw) + "</span>" : "";
+    const rwin = rw ? '<span class="lwin rd">' + ICO.book + " كسب تحدي القراءة: " + esc(pname(rw)) + "</span>" : "";
     return '<div class="logrow" dir="rtl"><div class="lhead"><span class="ldate">' + enDate(day) + "</span>" + win + rwin + "</div>" +
            '<div class="lbody">' + blocks + "</div></div>";
   }).join("");
@@ -2662,7 +2702,7 @@ function detectChanges(prev) {
       const q = cur.questions[id] || {};
       if (q.from && q.from !== state.me) got = true;
     });
-    if (got) { SOUND.msg(); toast(PEOPLE[other].name + " حط سؤال جديد"); }
+    if (got) { SOUND.msg(); toast(pname(other) + " حط سؤال جديد"); }
   }
 
   // the other person starts a session
@@ -2741,8 +2781,39 @@ function acctPhoto() {
   const c = pid && state.photoCache ? state.photoCache[pid] : null;
   return (c && c.data) ? c.data : "";
 }
+async function saveName() {
+  const me = state.me;
+  if (!me) return;
+  const ni = $("nameIn"), b = $("nameSave");
+  let v = String((ni && ni.value) || "").replace(/\s+/g, " ").trim().slice(0, 24);
+  if (!v) v = PEOPLE[me].name;
+  if (v === pname(me)) { if (ni) ni.value = v; return; }
+  if (b) b.disabled = true;
+  try {
+    await api("seats/" + me, "PATCH", { name: v });
+    state.room.seats[me] = Object.assign({}, state.room.seats[me] || {}, { name: v });
+    if (ni) ni.value = v;
+    paintAcct();
+    renderAll();
+    toast("الاسم اتغيّر");
+  } catch (e) {
+    toast(authText(e.code || e.message));
+  } finally {
+    if (b) b.disabled = false;
+  }
+}
+function paintHdrSw() {
+  const sw = $("hdrSw"); if (!sw) return;
+  const me = state.me, other = me ? otherPid() : null;
+  const cur = persp();
+  sw.querySelectorAll("button").forEach(function (b) {
+    const target = b.dataset.pp === "other" ? other : me;
+    b.textContent = target ? shortName(target) : (b.dataset.pp === "other" ? "Friend" : "You");
+    b.classList.toggle("on", !!me && target === cur);
+  });
+}
 function paintAcct() {
-  const nm = state.me ? PEOPLE[state.me].name : "";
+  const nm = state.me ? pname(state.me) : "";
   const mail = (AUTH && AUTH.email) || "";
   const prov = AUTH.sdk ? "Google" : (mail ? "Email" : "");
   const ph = acctPhoto();
@@ -2753,12 +2824,11 @@ function paintAcct() {
   });
   const set = function (id, v) { const el = $(id); if (el) el.textContent = v; };
   set("meLabel", nm || "—");
-  set("acctMail", mail || "—");
-  set("acctName2", nm || "—");
   set("acctMail2", mail || "—");
   set("acctProv", prov || "—");
   const chip = $("acctBtn");
   if (chip) chip.title = nm ? (nm + (mail ? " · " + mail : "")) : "حسابك";
+  paintHdrSw();
 }
 function openAcct(on) {
   const pop = $("acctPop"), btn = $("acctBtn");
@@ -2799,8 +2869,8 @@ async function enterRoom() {
     return false;
   }
   state.me = slot;
-  state.profilePid = null;
-  $("meLabel").textContent = PEOPLE[slot].name;
+  state.profilePid = slot;
+  $("meLabel").textContent = pname(slot);
   paintAcct();
   authError("");
   setLocked(false);
@@ -2914,11 +2984,17 @@ function wire() {
     this.value = "";
   });
   $("profPhotoBtn").addEventListener("click", function () { $("photoInput").click(); });
-  document.querySelectorAll("#profSw button").forEach(function (b) {
+  document.querySelectorAll("#profSw button, #hdrSw button").forEach(function (b) {
     b.addEventListener("click", function () {
+      if (!state.me) return;
       state.profilePid = b.dataset.pp === "other" ? otherPid() : state.me;
+      if (b.parentNode && b.parentNode.id === "hdrSw") setView("profile");
       renderAll();
     });
+  });
+  $("nameSave").addEventListener("click", saveName);
+  $("nameIn").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); saveName(); }
   });
 
   $("brandTitle").addEventListener("click", function () { setView("room"); });
@@ -3061,7 +3137,7 @@ window.StudyRoom = {
   AUTH: AUTH, G: G, signOutNow: signOutNow, authResume: authResume,
   googleSignIn: googleSignIn, loadGoogleSdk: loadGoogleSdk,
   enterRoom: enterRoom, resolveIdentity: resolveIdentity, authText: authText,
-  setLocked: setLocked, rapi: rapi, paintAcct: paintAcct, openAcct: openAcct,
+  setLocked: setLocked, rapi: rapi, paintAcct: paintAcct, openAcct: openAcct, pname: pname, saveName: saveName, persp: persp,
   CONFIG: CONFIG, PEOPLE: PEOPLE, MODES: MODES, state: state,
   startSession: startSession, stopSession: stopSession, finishSession: finishSession,
   sendMsg: sendMsg, askQuestion: askQuestion, setQDone: setQDone,
