@@ -268,6 +268,37 @@
   .nav button.on{background:#13201c;color:var(--green)}
 
   /* ---------- overlays ---------- */
+  /* ---------- sign-in screen ---------- */
+  body.locked{overflow:hidden}
+  body.locked .wrap{display:none}
+  .authwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px 18px;
+    background:radial-gradient(900px 520px at 50% -10%,rgba(52,185,138,.10),transparent 60%),#050807}
+  .authcard{width:100%;max-width:398px;background:linear-gradient(172deg,#0d1413,#080c0b);border:1px solid var(--line2);
+    border-radius:22px;padding:26px 24px 22px;box-shadow:0 40px 90px -50px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.04)}
+  .authcard .alog{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,rgba(52,185,138,.18),rgba(52,185,138,.06));border:1px solid rgba(52,185,138,.34);
+    color:var(--green);font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
+  .authcard h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.4px}
+  .authcard .asub{color:var(--dim);font-size:12.5px;margin:5px 0 18px;line-height:1.7}
+  .authcard .alab{display:block;font-size:11.5px;font-weight:700;color:var(--dim2);margin:0 0 6px;letter-spacing:.2px}
+  .authcard .ain{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;color:var(--txt);background:#0a1211;
+    border:1px solid var(--line2);border-radius:12px;padding:12px 13px;margin:0 0 13px;outline:none;transition:border-color .16s,background .16s}
+  .authcard .ain::placeholder{color:#4d5f5a}
+  .authcard .ain:focus{border-color:rgba(52,185,138,.5);background:#0c1614}
+  .authcard .gbtn{width:100%;justify-content:center;gap:9px;font-size:14px;font-weight:700;padding:12px;margin:0 0 12px;
+    background:linear-gradient(180deg,#131d1a,#0f1716);border:1px solid rgba(52,185,138,.34);color:#eaf3f0}
+  .authcard .gbtn:hover{border-color:rgba(52,185,138,.58);background:linear-gradient(180deg,#17231f,#111a18)}
+  .authcard .gbtn:disabled{opacity:.55;cursor:default}
+  .authcard .gbtn .gm{display:inline-flex;width:17px;height:17px;flex:0 0 17px}
+  .authcard .aor{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:#4f625d;font-size:11px}
+  .authcard .aor:before,.authcard .aor:after{content:"";height:1px;background:var(--line2);flex:1}
+  .authcard .aerr{min-height:17px;font-size:12px;font-weight:700;color:#f2a08a;margin:0 0 12px;line-height:1.5}
+  .authcard .abtns{display:flex;gap:9px}
+  .authcard .abtns .btn{flex:1;justify-content:center;font-size:14px;padding:11px 12px}
+  .authcard .afoot{color:var(--dim2);font-size:11.5px;line-height:1.75;margin:15px 0 0}
+  .authcard .afoot b{color:var(--dim);font-weight:700}
+  @media (max-width:420px){ .authcard{padding:22px 18px 18px} .authcard h1{font-size:21px} }
+
   .overlay{position:fixed;inset:0;background:rgba(4,7,6,.88);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
   .overlay.hide{display:none}
   .modal{background:linear-gradient(170deg,#0d1413,#080c0b);border:1px solid var(--line2);border-radius:22px;padding:26px;max-width:520px;width:100%;
@@ -563,7 +594,7 @@
       </div>
       <button class="btn iconbtn" id="soundBtn" type="button" title="Sound on"></button>
       <button class="btn iconbtn" id="shareBtn" type="button" title="Copy link"><i data-i="link"></i></button>
-      <button class="btn" id="switchBtn" type="button" title="Switch user"><i data-i="user"></i> <span id="meLabel">Me</span></button>
+      <button class="btn" id="switchBtn" type="button" title="تسجيل الخروج"><i data-i="out"></i> <span id="meLabel">Sign out</span></button>
     </div>
   </header>
 
@@ -697,16 +728,28 @@
   <div id="toasts"></div>
 </div>
 
-<!-- identity gate -->
-<div class="overlay hide" id="gate">
-  <div class="modal">
-    <h2 dir="rtl">مين اللي فاتح الغرفة؟</h2>
-    <p dir="rtl">اختار اسمك مرة واحدة وخلاص، وهيتحفظ على الجهاز ده.</p>
-    <div class="pick">
-      <button type="button" data-pick="hamza"><span class="n">Hamza</span><span class="s">Me</span></button>
-      <button type="button" data-pick="mohamed"><span class="n">Mohamed Hany</span><span class="s">My friend</span></button>
+<!-- sign-in gate: nothing of the room shows before this -->
+<div class="authwrap" id="authGate">
+  <form class="authcard" id="authForm" autocomplete="on">
+    <div class="alog">S</div>
+    <h1>Study Room</h1>
+    <p class="asub" dir="rtl">سجل دخول بحسابك، والغرفة هتفتح على اسمك انت.</p>
+    <button class="btn gbtn" id="googleBtn" type="button">
+      <span class="gm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></span>
+      Continue with Google
+    </button>
+    <div class="aerr" id="authErr" dir="rtl"></div>
+    <div class="aor" dir="rtl"><span>أو بالإيميل والباسورد</span></div>
+    <label class="alab" for="authEmail">Email</label>
+    <input class="ain" id="authEmail" type="email" dir="ltr" inputmode="email" autocomplete="username" placeholder="you@example.com" required>
+    <label class="alab" for="authPw">Password</label>
+    <input class="ain" id="authPw" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••" required>
+    <div class="abtns">
+      <button class="btn green" id="signInBtn" type="submit">Sign in</button>
+      <button class="btn" id="signUpBtn" type="button">Create account</button>
     </div>
-  </div>
+    <p class="afoot" dir="rtl">أول مرة بس؟ دوس <b>Create account</b>، وبعد كده دايماً <b>Sign in</b>. الحساب هو اللي بيحدد مين انت في الغرفة، ومحدش يقدر يدخل بحساب التاني.</p>
+  </form>
 </div>
 
 <!-- setup gate -->
@@ -721,10 +764,14 @@
       <li>دوس <b>Create Database</b> واختار المكان <b>Singapore</b> أو <b>United States</b>.</li>
       <li>اختار <b>Start in test mode</b> وبعدين <b>Enable</b>.</li>
       <li>هتلاقي فوق رابط شبه <code>https://study-room-xxxx-default-rtdb.firebaseio.com</code> &mdash; انسخه.</li>
-      <li>افتح ملف <code>index.html</code> بأي محرر (Notepad) وحط الرابط مكان <code>PASTE_YOUR_DATABASE_URL_HERE</code>.</li>
-      <li>احفظ الملف وافتحه تاني.</li>
+      <li>من <b>Build</b> اختار <b>Authentication</b> &rarr; <b>Get started</b> &rarr; تبويب <b>Sign-in method</b> &rarr; <b>Email/Password</b> &rarr; <b>Enable</b> &rarr; <b>Save</b>.</li>
+      <li>ونفس المكان &rarr; <b>Google</b> &rarr; <b>Enable</b> &rarr; اختار إيميل الدعم &rarr; <b>Save</b> (ده اللي بيشغّل زرار Continue with Google).</li>
+      <li>من <b>Project settings</b> (الترس) &rarr; <b>General</b> &rarr; انزل لـ <b>Your apps</b> &rarr; انسخ <b>Web API key</b>.</li>
+      <li>افتح ملف <code>index.html</code> بأي محرر (Notepad) وحط الرابط مكان <code>PASTE_YOUR_DATABASE_URL_HERE</code>، والمفتاح مكان <code>PASTE_YOUR_WEB_API_KEY_HERE</code>.</li>
+      <li>في <b>Realtime Database</b> &rarr; تبويب <b>Rules</b>: امسح اللي موجود والصق القواعد اللي جاية مع الملف، وبعدين <b>Publish</b>.</li>
+      <li>احفظ الملف وافتحه، ودوس <b>Create account</b> مرة واحدة بحسابك.</li>
     </ol>
-    <div class="warnbox" dir="rtl">الرابط ده مش سر. اللي معاه الرابط يقدر يقرا ويكتب في الغرفة، فمتبعتوش لحد غريب.</div>
+    <div class="warnbox" dir="rtl">القواعد هي اللي بتخلي قاعدة البيانات مقفولة: محدش يقرا أو يكتب غير الحسابين المسجلين. المفتاح مش سر، بس القواعد لازم تتحط.</div>
     <button class="btn green" id="setupOk" type="button">فهمت</button>
   </div>
 </div>
@@ -737,6 +784,14 @@
 const CONFIG = {
   // Paste your database URL here (Firebase → Realtime Database)
   FIREBASE_URL: "https://stydy-room-default-rtdb.firebaseio.com",
+
+  // Paste your Web API key here (Firebase → Project settings → General → Web API key)
+  // It is not a secret: it only lets the page talk to your project, and the rules keep the data closed.
+  API_KEY: "PASTE_YOUR_WEB_API_KEY_HERE",
+
+  // Optional: only needed if Google sign-in complains about the domain.
+  // Leave it empty and the page works it out from the database URL.
+  AUTH_DOMAIN: "",
 
   ROOM: "study-room",        // room name inside the database (leave it)
   DAILY_GOAL_MIN: 240,       // daily goal = 4 hours
@@ -789,6 +844,7 @@ const ICO = {
   clock: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 1.9"/></svg>',
   snd:   '<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>',
   sndoff:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M16 9.8l4.4 4.4M20.4 9.8L16 14.2"/></svg>',
+  out:   '<svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4.4h3.6a1.7 1.7 0 0 1 1.7 1.7v11.8a1.7 1.7 0 0 1-1.7 1.7h-3.6"/><path d="M9.6 8.2 5.8 12l3.8 3.8"/><path d="M5.8 12h8.4"/></svg>',
   flame: '<svg class="ico fl" viewBox="0 0 24 24"><path d="M13.4 2s.7 2.5.7 4.5c0 1.9-1.3 3.5-3.2 3.5-1.9 0-3.4-1.6-3.4-3.5l.03-.34C5.6 8.5 4.4 11.4 4.4 14.6c0 4.2 3.4 7.5 7.6 7.5s7.6-3.3 7.6-7.5c0-5-2.5-9.5-6.2-12.6z"/></svg>'
 };
 function paintSoundBtn() {
@@ -900,30 +956,233 @@ const SOUND = {
 function configured() {
   return typeof CONFIG.FIREBASE_URL === "string" &&
          /^https?:\/\//.test(CONFIG.FIREBASE_URL) &&
-         CONFIG.FIREBASE_URL.indexOf("PASTE_YOUR_DATABASE_URL_HERE") === -1;
+         CONFIG.FIREBASE_URL.indexOf("PASTE_YOUR_DATABASE_URL_HERE") === -1 &&
+         typeof CONFIG.API_KEY === "string" &&
+         CONFIG.API_KEY.length > 8 &&
+         CONFIG.API_KEY.indexOf("PASTE_YOUR") === -1;
 }
 function dbUrl(path) {
   const base = CONFIG.FIREBASE_URL.replace(/\/+$/, "");
   return base + "/" + CONFIG.ROOM + (path ? "/" + path : "") + ".json";
 }
-async function api(path, method, body) {
+/* ---------- sign in (Firebase Authentication, Email/Password) ---------- */
+const AUTH_URLS = {
+  signUp: "https://identitytoolkit.googleapis.com/v1/accounts:signUp",
+  signIn: "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",
+  token:  "https://securetoken.googleapis.com/v1/token"
+};
+const SESSION_LS = "studyroom.session";
+const AUTH = { idToken: null, refreshToken: null, expiresAt: 0, uid: null, email: null };
+
+/* ---------- Google sign-in (the only part that uses the Firebase SDK) ---------- */
+const G = { ready: false, failed: false, auth: null, provider: null, loading: null };
+function projectIdFromDb() {
+  const m = String(CONFIG.FIREBASE_URL || "").match(/^https?:\/\/([^.]+)/);
+  if (!m) return "";
+  return String(m[1]).replace(/-default-rtdb$/, "");
+}
+function initSdk() {
+  if (G.ready) return;
+  const fb = window.firebase;
+  if (!fb || !fb.initializeApp || !fb.auth) throw authErr("GOOGLE_SDK");
+  const pid = projectIdFromDb();
+  const domain = String(CONFIG.AUTH_DOMAIN || "").trim() || (pid ? pid + ".firebaseapp.com" : "");
+  const app = (fb.apps && fb.apps.length) ? fb.app() : fb.initializeApp({ apiKey: CONFIG.API_KEY, authDomain: domain, projectId: pid });
+  G.auth = fb.auth(app);
+  G.provider = new fb.auth.GoogleAuthProvider();
+  try { G.provider.setCustomParameters({ prompt: "select_account" }); } catch (e) {}
+  G.ready = true;
+}
+function loadGoogleSdk() {
+  if (G.ready) return Promise.resolve();
+  if (G.failed) return Promise.reject(authErr("GOOGLE_SDK"));
+  if (G.loading) return G.loading;
+  G.loading = new Promise(function (resolve, reject) {
+    const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+    function add(src) {
+      return new Promise(function (res, rej) {
+        const sc = document.createElement("script");
+        sc.src = base + src; sc.async = true;
+        sc.onload = function () { res(); };
+        sc.onerror = function () { rej(authErr("GOOGLE_SDK")); };
+        document.head.appendChild(sc);
+      });
+    }
+    add("firebase-app-compat.js")
+      .then(function () { return add("firebase-auth-compat.js"); })
+      .then(function () { initSdk(); resolve(); })
+      .catch(function (e) { G.failed = true; G.loading = null; reject(e); });
+  });
+  return G.loading;
+}
+async function afterGoogle(user) {
+  if (!user || !user.uid) throw authErr("GOOGLE_SDK");
+  AUTH.uid = user.uid;
+  AUTH.email = user.email || "";
+  AUTH.idToken = await user.getIdToken();
+  AUTH.expiresAt = Date.now() + 3000 * 1000;
+  AUTH.sdk = true;
+  saveSession();
+  await enterRoom();
+}
+async function googleSignIn() {
+  const b = $("googleBtn");
+  authError("");
+  if (!configured()) { authError("لسه محتاج تحط رابط القاعدة والمفتاح في أول الملف"); return; }
+  if (location.protocol === "file:") {
+    authError("تسجيل جوجل بيحتاج الصفحة تتفتح من لينك على النت، مش من الملف اللي على الديسكتوب · استخدم الإيميل والباسورد تحت");
+    return;
+  }
+  if (b) { b.disabled = true; }
+  try {
+    await loadGoogleSdk();
+    const cred = await G.auth.signInWithPopup(G.provider);
+    await afterGoogle(cred && cred.user);
+  } catch (e) {
+    const code = String((e && (e.code || e.message)) || "");
+    if (/popup-blocked|cancelled-popup-request/i.test(code)) {
+      authError("المتصفح قفل نافذة جوجل · بجرب أفتحها بطريقة تانية…");
+      if (b) { b.disabled = false; }
+      try { localStorage.setItem("studyroom.googlePending", "1"); } catch (x) {}
+      /* fire and forget: the page leaves for Google, so never sit on a disabled button */
+      Promise.resolve(G.auth.signInWithRedirect(G.provider)).catch(function () {
+        try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {}
+        authError("مقدرتش أفتح جوجل · استخدم الإيميل والباسورد تحت");
+      });
+      return;
+    } else if (/popup-closed-by-user/i.test(code)) {
+      authError("قفلت نافذة جوجل قبل ما تخلص · جرب تاني أو استخدم الإيميل والباسورد تحت");
+    } else if (/unauthorized-domain/i.test(code)) {
+      authError("اللينك اللي فاتح منه الصفحة مش مسموح في Firebase · ضيفه من Authentication ← Settings ← Authorized domains");
+    } else if (/operation-not-allowed|admin-restricted/i.test(code)) {
+      authError("جوجل مش متشغّل في Firebase · شغّله من Authentication ← Sign-in method ← Google");
+    } else if (/GOOGLE_SDK|network-request-failed|Failed to fetch/i.test(code)) {
+      authError("مش قادر أوصل لجوجل من هنا · استخدم الإيميل والباسورد تحت");
+    } else {
+      authError("تسجيل جوجل مش نافع دلوقتي · استخدم الإيميل والباسورد تحت");
+    }
+  } finally {
+    if (b) { b.disabled = false; }
+  }
+}
+
+function authKey() { return encodeURIComponent(String(CONFIG.API_KEY || "").trim()); }
+function authErr(code) { const e = new Error(code); e.code = code; return e; }
+
+async function idpPost(url, body, form) {
+  const opt = { method: "POST", cache: "no-store" };
+  if (form) { opt.headers = { "Content-Type": "application/x-www-form-urlencoded" }; opt.body = body; }
+  else { opt.headers = { "Content-Type": "application/json" }; opt.body = JSON.stringify(body); }
+  let r;
+  try { r = await fetch(url + (url.indexOf("?") > -1 ? "&" : "?") + "key=" + authKey(), opt); }
+  catch (e) { throw authErr("NETWORK"); }
+  let data = null;
+  try { const txt = await r.text(); data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+  if (!r.ok) throw authErr((data && data.error && data.error.message) || ("HTTP " + r.status));
+  return data || {};
+}
+function applyAuth(d) {
+  AUTH.idToken = d.idToken || d.access_token || AUTH.idToken;
+  AUTH.refreshToken = d.refreshToken || d.refresh_token || AUTH.refreshToken;
+  const sec = parseInt(d.expiresIn || d.expires_in || "3600", 10) || 3600;
+  AUTH.expiresAt = Date.now() + sec * 1000;
+  AUTH.uid = d.localId || d.user_id || AUTH.uid;
+  AUTH.email = d.email || AUTH.email;
+  saveSession();
+}
+function saveSession() {
+  try { localStorage.setItem(SESSION_LS, JSON.stringify({ r: AUTH.refreshToken, uid: AUTH.uid, email: AUTH.email, sdk: !!AUTH.sdk })); } catch (e) {}
+}
+function readSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_LS);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    return (s && (s.r || s.sdk)) ? s : null;
+  } catch (e) { return null; }
+}
+function loadSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_LS);
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s || !s.r) return false;
+    AUTH.refreshToken = s.r; AUTH.uid = s.uid || null; AUTH.email = s.email || null;
+    return true;
+  } catch (e) { return false; }
+}
+function clearSession() {
+  AUTH.idToken = null; AUTH.refreshToken = null; AUTH.expiresAt = 0; AUTH.uid = null; AUTH.email = null; AUTH.sdk = false;
+  try { localStorage.removeItem(SESSION_LS); } catch (e) {}
+}
+async function authSignIn(email, pw) {
+  applyAuth(await idpPost(AUTH_URLS.signIn, { email: email, password: pw, returnSecureToken: true }));
+}
+async function authSignUp(email, pw) {
+  applyAuth(await idpPost(AUTH_URLS.signUp, { email: email, password: pw, returnSecureToken: true }));
+}
+async function authRefresh() {
+  if (!AUTH.refreshToken) throw authErr("NO_SESSION");
+  applyAuth(await idpPost(AUTH_URLS.token, "grant_type=refresh_token&refresh_token=" + encodeURIComponent(AUTH.refreshToken), true));
+}
+async function authToken() {
+  if (AUTH.sdk && G.ready && G.auth && G.auth.currentUser) {
+    try { return await G.auth.currentUser.getIdToken(); } catch (e) {}
+  }
+  if (AUTH.idToken && Date.now() < AUTH.expiresAt - 60000) return AUTH.idToken;
+  await authRefresh();
+  return AUTH.idToken;
+}
+function authText(code) {
+  const map = {
+    EMAIL_NOT_FOUND: "الإيميل ده مش متسجل · دوس Create account",
+    INVALID_PASSWORD: "الباسورد غلط",
+    INVALID_LOGIN_CREDENTIALS: "الإيميل أو الباسورد غلط",
+    INVALID_EMAIL: "الإيميل مش مظبوط",
+    MISSING_PASSWORD: "اكتب الباسورد",
+    WEAK_PASSWORD: "الباسورد لازم 6 حروف أو أرقام على الأقل",
+    EMAIL_EXISTS: "الإيميل ده متسجل قبل كده · دوس Sign in",
+    TOO_MANY_ATTEMPTS_TRY_LATER: "محاولات كتير · استنى شوية وجرب تاني",
+    OPERATION_NOT_ALLOWED: "لازم تشغّل Email/Password من Firebase Console الأول",
+    USER_DISABLED: "الحساب ده متوقف",
+    API_KEY_INVALID: "مفتاح Firebase غلط · راجع Web API key في أول الملف",
+    API_KEY_SERVICE_BLOCKED: "مفتاح Firebase مش مسموح · راجع Web API key",
+    TOKEN_EXPIRED: "الجلسة انتهت · سجل دخول تاني",
+    INVALID_REFRESH_TOKEN: "الجلسة انتهت · سجل دخول تاني",
+    ROOM_FULL: "الغرفة دي لحسابين بس (Hamza و Mohamed) · الحساب ده مش منهم",
+    NETWORK: "مش قادر أوصل · اتأكد من النت",
+    NO_SESSION: "سجل دخول الأول"
+  };
+  return map[code] || ("حصلت مشكلة: " + code);
+}
+
+/* every database call carries the signed-in user's token */
+function rootUrl(path) {
+  const base = CONFIG.FIREBASE_URL.replace(/\/+$/, "");
+  return base + "/" + (path ? path : "") + ".json";
+}
+async function apiUrl(url, method, body, retried) {
+  const t = await authToken();
+  const full = url + (url.indexOf("?") > -1 ? "&" : "?") + "auth=" + encodeURIComponent(t);
   const opt = { method: method || "GET", cache: "no-store" };
   if (body !== undefined) { opt.headers = { "Content-Type": "application/json" }; opt.body = JSON.stringify(body); }
-  const r = await fetch(dbUrl(path), opt);
+  const r = await fetch(full, opt);
+  if (r.status === 401 && !retried) {
+    AUTH.expiresAt = 0;
+    try { await authRefresh(); } catch (e) { throw authErr("NO_SESSION"); }
+    return apiUrl(url, method, body, true);
+  }
   if (!r.ok) throw new Error("HTTP " + r.status);
   const txt = await r.text();
   return txt ? JSON.parse(txt) : null;
 }
+async function api(path, method, body) { return apiUrl(dbUrl(path), method, body, false); }
+async function rapi(path, method, body) { return apiUrl(rootUrl(path), method, body, false); }
 function photosBase() {
   return CONFIG.FIREBASE_URL.replace(/\/+$/, "") + "/" + CONFIG.ROOM + "-photos";
 }
 async function papi(path, method, body) {
-  const opt = { method: method || "GET", cache: "no-store" };
-  if (body !== undefined) { opt.headers = { "Content-Type": "application/json" }; opt.body = JSON.stringify(body); }
-  const r = await fetch(photosBase() + (path ? "/" + path : "") + ".json", opt);
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  const txt = await r.text();
-  return txt ? JSON.parse(txt) : null;
+  return apiUrl(photosBase() + (path ? "/" + path : "") + ".json", method, body, false);
 }
 const fget = function (p) { return api(p, "GET"); };
 const fput = function (p, v) { return api(p, "PUT", v); };
@@ -1468,7 +1727,7 @@ async function sendMsg(text) {
   text = (text || "").trim();
   if (!text) return null;
   if (!configured()) { toast("لازم تحط رابط الداتابيز الأول", "amber"); return null; }
-  if (!state.me) { $("gate").classList.remove("hide"); return null; }
+  if (!state.me) return null;
   const id = "m" + uid();
   const obj = { from: state.me, text: text.slice(0, 500), ts: nowMs() };
   state.room.msgs = state.room.msgs || {};
@@ -1564,7 +1823,7 @@ async function askQuestion(text) {
   text = (text || "").trim();
   if (!text) return null;
   if (!configured()) { toast("لازم تحط رابط الداتابيز الأول", "amber"); return null; }
-  if (!state.me) { $("gate").classList.remove("hide"); return null; }
+  if (!state.me) return null;
   const id = "q" + uid();
   const obj = { from: state.me, text: text.slice(0, 300), ts: nowMs(), done: false };
   state.room.questions = state.room.questions || {};
@@ -1733,7 +1992,7 @@ function aggregateWeeks(logs) {
   return out;
 }
 async function refreshWeeks() {
-  if (!configured()) return;
+  if (!configured() || !state.me) return;
   try {
     const logs = (await fget("logs")) || {};
     state.logs = logs;
@@ -2414,7 +2673,7 @@ function detectChanges(prev) {
 
 let pollBusy = false;
 async function poll() {
-  if (!configured() || pollBusy) return;
+  if (!configured() || !state.me || pollBusy) return;
   pollBusy = true;
   try {
     const room = (await fget("")) || {};
@@ -2447,6 +2706,129 @@ function setView(v) {
     b.classList.toggle("on", b.dataset.view === v);
   });
   renderAll();
+}
+
+/* ---------- who am I: the account claims one slot, once ---------- */
+async function resolveIdentity() {
+  if (!AUTH.uid) throw authErr("NO_SESSION");
+  const mine = await rapi("ids/" + AUTH.uid);
+  if (mine === "hamza" || mine === "mohamed") return mine;
+  const all = (await rapi("ids")) || {};
+  const taken = {};
+  Object.keys(all).forEach(function (k) { taken[String(all[k])] = 1; });
+  let slot = "";
+  if (!taken.hamza) slot = "hamza";
+  else if (!taken.mohamed) slot = "mohamed";
+  if (!slot) throw authErr("ROOM_FULL");
+  await rapi("ids/" + AUTH.uid, "PUT", slot);
+  return slot;
+}
+function setLocked(on) {
+  document.body.classList.toggle("locked", !!on);
+  const g = $("authGate");
+  if (g) g.style.display = (on && configured()) ? "flex" : "none";
+}
+function authError(msg) { const e = $("authErr"); if (e) e.textContent = msg || ""; }
+let pollingStarted = false;
+function startPolling() {
+  if (!configured()) return;
+  if (!pollingStarted) {
+    pollingStarted = true;
+    setInterval(poll, CONFIG.POLL_MS);
+    setInterval(refreshWeeks, 60000);
+  }
+  syncClock().then(function () {
+    loadPhotos();
+    poll();
+    refreshWeeks();
+  });
+}
+async function enterRoom() {
+  let slot;
+  try { slot = await resolveIdentity(); }
+  catch (e) {
+    authError(authText(e.code || e.message));
+    clearSession();
+    setLocked(true);
+    return false;
+  }
+  state.me = slot;
+  state.profilePid = null;
+  $("meLabel").textContent = PEOPLE[slot].name;
+  authError("");
+  const pw = $("authPw"); if (pw) pw.value = "";
+  setLocked(false);
+  audioCtx();
+  renderAll();
+  startPolling();
+  return true;
+}
+async function submitAuth(create) {
+  const email = String(($("authEmail").value || "")).trim();
+  const pw = String($("authPw").value || "");
+  if (!email || !pw) { authError("اكتب الإيميل والباسورد"); return; }
+  const b = create ? $("signUpBtn") : $("signInBtn");
+  const other = create ? $("signInBtn") : $("signUpBtn");
+  b.disabled = true; other.disabled = true;
+  const label = b.textContent;
+  b.textContent = create ? "بفتح الحساب…" : "بدخل…";
+  authError("");
+  try {
+    if (create) await authSignUp(email, pw);
+    else await authSignIn(email, pw);
+    await enterRoom();
+  } catch (e) {
+    authError(authText(e.code || e.message));
+    if (e.code !== "ROOM_FULL") { try { if (!AUTH.refreshToken) clearSession(); } catch (x) {} }
+  } finally {
+    b.disabled = false; other.disabled = false;
+    b.textContent = label;
+  }
+}
+function signOutNow() {
+  const sdkOut = (G.ready && G.auth) ? Promise.resolve(G.auth.signOut()).catch(function () {}) : Promise.resolve();
+  try { localStorage.removeItem("studyroom.googlePending"); } catch (e) {}
+  clearSession();
+  state.me = null;
+  state.profilePid = null;
+  state.room = { seats: {}, msgs: {}, questions: {}, weeks: {} };
+  state.logs = {};
+  state.readWeeks = {};
+  state.firstReadDay = "";
+  state.online = false;
+  const pw = $("authPw"); if (pw) pw.value = "";
+  authError("");
+  $("meLabel").textContent = "Sign out";
+  setLocked(true);
+  renderAll();
+  return sdkOut;
+}
+async function authResume() {
+  setLocked(true);
+  const saved = readSession();
+  let pending = false;
+  try { pending = localStorage.getItem("studyroom.googlePending") === "1"; } catch (e) {}
+  if ((saved && saved.sdk) || pending) {
+    try {
+      await loadGoogleSdk();
+      let user = G.auth.currentUser;
+      if (!user) {
+        const r = await G.auth.getRedirectResult();
+        user = r && r.user;
+      }
+      try { localStorage.removeItem("studyroom.googlePending"); } catch (e) {}
+      if (user) { await afterGoogle(user); return true; }
+    } catch (e) { try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {} }
+  }
+  if (saved && saved.r) {
+    try {
+      await authRefresh();
+      return enterRoom();
+    } catch (e) {}
+  }
+  clearSession();
+  setLocked(true);
+  return false;
 }
 
 function wire() {
@@ -2516,21 +2898,16 @@ function wire() {
   $("copyBtn").addEventListener("click", copyLink);
   $("shareBtn").addEventListener("click", copyLink);
 
-  $("switchBtn").addEventListener("click", function () {
-    try { localStorage.removeItem("studyroom.me"); } catch (e) {}
-    state.me = null;
-    $("gate").classList.remove("hide");
+  $("switchBtn").addEventListener("click", function () { signOutNow(); });
+  $("googleBtn").addEventListener("click", function () { audioCtx(); googleSignIn(); });
+  $("authForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    audioCtx();
+    submitAuth(false);
   });
-  document.querySelectorAll("#gate [data-pick]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.me = b.dataset.pick;
-      state.profilePid = null;
-      try { localStorage.setItem("studyroom.me", state.me); } catch (e) {}
-      $("gate").classList.add("hide");
-      $("meLabel").textContent = PEOPLE[state.me].name;
-      audioCtx();
-      renderAll();
-    });
+  $("signUpBtn").addEventListener("click", function () {
+    audioCtx();
+    submitAuth(true);
   });
   $("setupOk").addEventListener("click", function () { $("setup").classList.add("hide"); });
 
@@ -2607,42 +2984,35 @@ function boot() {
 
   try { refreshVoices(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
 
-  let saved = null;
-  try { saved = localStorage.getItem("studyroom.me"); } catch (e) {}
   try { const sv = localStorage.getItem("studyroom.sound"); if (sv === "0") state.soundOn = false; if (sv === "1") state.soundOn = true; } catch (e) {}
-  let forced = null;
-  try { forced = new URLSearchParams(location.search).get("u"); } catch (e) {}
-  state.me = (forced && PEOPLE[forced]) ? forced : (saved && PEOPLE[saved] ? saved : null);
-  if (state.me) { try { localStorage.setItem("studyroom.me", state.me); } catch (e) {} }
+  try { localStorage.removeItem("studyroom.me"); } catch (e) {}
 
-  $("meLabel").textContent = state.me ? PEOPLE[state.me].name : "Me";
+  $("meLabel").textContent = "Sign out";
   $("whoLine").textContent = "Hamza & Mohamed Hany · علمي رياضة · غرفة خاصة";
-
-  if (!configured()) {
-    $("setup").classList.remove("hide");
-    state.online = false;
-  } else if (!state.me) {
-    $("gate").classList.remove("hide");
-  }
 
   state.booted = true;
   renderAll();
 
-  if (configured()) {
-    syncClock().then(function () {
-      loadPhotos();
-      poll();
-      refreshWeeks();
-    });
-    setInterval(poll, CONFIG.POLL_MS);
-    setInterval(refreshWeeks, 60000);
+  if (!configured()) {
+    $("setup").classList.remove("hide");
+    state.online = false;
+    setLocked(true);
+  } else if (loadSession()) {
+    setLocked(true);
+    authResume();
+  } else {
+    setLocked(true);
   }
   setInterval(tick, 250);
   setInterval(renderBanner, 1000);
 }
 
-/* testing only: open the page with ?u=hamza or ?u=mohamed */
+/* testing only: window.StudyRoom exposes the app for the headless checks */
 window.StudyRoom = {
+  AUTH: AUTH, G: G, submitAuth: submitAuth, signOutNow: signOutNow, authResume: authResume,
+  googleSignIn: googleSignIn, loadGoogleSdk: loadGoogleSdk,
+  enterRoom: enterRoom, resolveIdentity: resolveIdentity, authText: authText,
+  setLocked: setLocked, rapi: rapi,
   CONFIG: CONFIG, PEOPLE: PEOPLE, MODES: MODES, state: state,
   startSession: startSession, stopSession: stopSession, finishSession: finishSession,
   sendMsg: sendMsg, askQuestion: askQuestion, setQDone: setQDone,
