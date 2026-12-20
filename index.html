@@ -505,6 +505,12 @@
   .adhkarbox .ak-bar{height:3px;border-radius:99px;background:rgba(52,185,138,.14);overflow:hidden}
   .adhkarbox .ak-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2ea87c,#9ff0cc);
     transition:width .4s cubic-bezier(.2,.8,.3,1)}
+  [data-rst]{font-family:inherit;cursor:pointer}
+  .ak-rst{font-size:9.5px;font-weight:800;color:#8ea39c;background:#111a18;border:1px solid var(--line2);
+    border-radius:999px;padding:2px 9px;transition:background .16s,color .16s,border-color .16s}
+  .ak-rst:hover{background:#1a2724;color:#cfe0db}
+  .ak-rst.arm{color:#f0c98d;border-color:rgba(233,180,92,.45);background:rgba(233,180,92,.12)}
+  #profReset.arm{color:#f0c98d;border-color:rgba(233,180,92,.45);background:rgba(233,180,92,.12)}
   .prayerbox .ak-tx{font-size:13.5px;font-weight:700;color:#e7f3ee}
   .prayerbox .ak-tt{font-size:13px;font-weight:800;color:#9ff0cc}
   @media (max-width:720px){
@@ -1202,6 +1208,7 @@
           <button type="button" data-pp="other">Mohamed Hany</button>
         </div>
         <button class="btn sm" id="profPhotoBtn" type="button"><i data-i="cam"></i> Change photo</button>
+        <button class="btn sm" id="profReset" type="button" data-rst="1" data-lbl="تصفير اليوم">تصفير اليوم</button>
       </div>
     </div>
     <div class="kpis">
@@ -3025,6 +3032,7 @@ function renderProfile() {
     if (target) b.textContent = pname(target);
   });
   $("profPhotoBtn").style.display = isMe ? "inline-flex" : "none";
+  if ($("profReset")) $("profReset").style.display = isMe ? "inline-flex" : "none";
   const ne = $("nameEdit");
   if (ne) {
     const canEdit = isMe && !!state.me;
@@ -3711,6 +3719,7 @@ function wire() {
     this.value = "";
   });
   $("profPhotoBtn").addEventListener("click", function () { $("photoInput").click(); });
+  if ($("profReset")) $("profReset").addEventListener("click", function () { resetTap(this); });
   document.querySelectorAll("#profSw button, #hdrSw button").forEach(function (b) {
     b.addEventListener("click", function () {
       if (!state.me) return;
@@ -4620,7 +4629,8 @@ function renderPrayer() {
   box.setAttribute("data-sig", sig);
   box.innerHTML =
     '<div class="ak-h"><span class="ak-k">الصلاة</span><span class="ak-sub">' + esc(name) + " · " + hhmm(run.ms) + "</span>" +
-      (total > 1 ? "<b>" + pos + " من " + total + "</b>" : "") + "</div>" +
+      (total > 1 ? "<b>" + pos + " من " + total + "</b>" : "") +
+      '<button class="ak-rst" type="button" data-rst="1" data-lbl="تصفير">تصفير</button></div>' +
     '<div class="ak-t"><div class="ak-tt">' + esc(name) + (run.early ? " قرّب" : " أذن") + "</div>" +
       '<div class="ak-tx">صليت ولا مصلتش؟</div></div>' +
     '<div class="ak-f"><span class="ak-n">' + (run.early ? "لسه شوية على الأذان" : "أذن خلاص") + "</span>" +
@@ -4650,6 +4660,62 @@ setInterval(function () {
     if (q.length) { state.prayerSeq = { total: q.length, done: 0 }; openPrayer(q); }
   } catch (e) {}
 }, 20000);
+/* ---------- reset today's adhkar + prayer answers for the signed-in person ---------- */
+function resetButtons() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-rst]"), function (b) {
+    b.classList.remove("arm");
+    b.textContent = b.getAttribute("data-lbl") || "تصفير";
+  });
+}
+function doResetToday() {
+  const pid = state.me;
+  if (!pid) return;
+  const day = dayKey(nowMs());
+  /* adhkar + prayers */
+  try {
+    if (state.room.adhkar && state.room.adhkar[pid]) delete state.room.adhkar[pid][day];
+    if (state.room.prayers && state.room.prayers[pid]) delete state.room.prayers[pid][day];
+  } catch (e) {}
+  state.adhkarFloor = {}; state.adhkarDone = {}; state.prayerSeq = null;
+  closeAdhkar(); closePrayer();
+  resetButtons();
+  fdel("adhkar/" + pid + "/" + day).catch(function () { state.online = false; });
+  fdel("prayers/" + pid + "/" + day).catch(function () { state.online = false; });
+
+  /* today's sessions: the log entries go, and any session running now stops.
+     the streak and lastStudyDay are deliberately left alone. */
+  const per = (state.logs || {})[pid] || {};
+  Object.keys(per).forEach(function (id) {
+    const r = per[id] || {};
+    const d = r.day || (r.ts ? dayKey(r.ts) : "");
+    if (d !== day) return;
+    delete per[id];
+    fdel("logs/" + pid + "/" + id).catch(function () { state.online = false; });
+  });
+  const raw = (state.room.seats || {})[pid];
+  if (raw) {
+    raw.status = "idle"; raw.sessionId = null; raw.startAt = null; raw.breakEndAt = null;
+    raw.todaySec = 0; raw.day = day; raw.lastSessionSec = 0; raw.lastSessionAt = 0;
+  }
+  fpatch("seats/" + pid, { status: "idle", sessionId: null, startAt: null, breakEndAt: null,
+                           todaySec: 0, day: day, lastSessionSec: 0, lastSessionAt: 0 })
+    .catch(function () { state.online = false; });
+
+  toast("اتصفّر · ابدأ مذاكرة", "green");
+  try { renderAll(); } catch (e) {}
+  setTimeout(function () { try { refreshWeeks(); } catch (e) {} }, 400);
+}
+function resetTap(btn) {
+  const now = Date.now();
+  if (state.resetArm && now - state.resetArm < 5000) { state.resetArm = 0; doResetToday(); return; }
+  resetButtons();
+  state.resetArm = now;
+  if (btn) { btn.classList.add("arm"); btn.textContent = "متأكد؟"; }
+  clearTimeout(state._rstT);
+  state._rstT = setTimeout(function () {
+    if (state.resetArm && Date.now() - state.resetArm >= 4800) { state.resetArm = 0; resetButtons(); }
+  }, 5000);
+}
 function prayerMarks(pid, day) {
   const rec = prayerRec(pid, day);
   const out = [];
@@ -4814,7 +4880,8 @@ function renderAdhkar() {
   box.innerHTML =
     '<div class="ak-h"><span class="ak-k">' + K.label + "</span>" +
       '<span class="ak-sub">' + K.sub() + "</span>" +
-      '<b>' + (rec.i + 1) + " من " + list.length + "</b></div>" +
+      '<b>' + (rec.i + 1) + " من " + list.length + "</b>" +
+      '<button class="ak-rst" type="button" data-rst="1" data-lbl="تصفير">تصفير</button></div>' +
     '<div class="ak-t"><div class="ak-tt">' + esc(item.title || "") + "</div>" +
       '<div class="ak-tx">' + esc(item.text || "") + "</div></div>" +
     '<div class="ak-f"><span class="ak-n">التكرار: ' + need + "</span>" +
@@ -5118,6 +5185,8 @@ function initFeatures() {
         if (card) commitTarEdit(card.dataset.pid);
         return;
       }
+      const rst = t.closest ? t.closest("[data-rst]") : null;
+      if (rst) { resetTap(rst); return; }
       const pab = t.closest ? t.closest("[data-pa]") : null;
       if (pab) { answerPrayer(pab.getAttribute("data-pa")); return; }
       const akb = t.closest ? t.closest("[data-ak]") : null;
