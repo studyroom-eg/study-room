@@ -748,30 +748,22 @@
       <button class="btn green" id="signInBtn" type="submit">Sign in</button>
       <button class="btn" id="signUpBtn" type="button">Create account</button>
     </div>
-    <p class="afoot" dir="rtl">أول مرة بس؟ دوس <b>Create account</b>، وبعد كده دايماً <b>Sign in</b>. الحساب هو اللي بيحدد مين انت في الغرفة، ومحدش يقدر يدخل بحساب التاني.</p>
+    <p class="afoot" dir="rtl">أسهل طريقة: <b>Continue with Google</b>. لو الإيميل والباسورد مقفولين في المشروع، الزرار ده هو اللي هيشغّل. الحساب هو اللي بيحدد مين انت في الغرفة، ومحدش يقدر يدخل بحساب التاني.</p>
   </form>
 </div>
 
 <!-- setup gate -->
 <div class="overlay hide" id="setup">
   <div class="modal">
-    <h2 dir="rtl">خطوة واحدة ناقصة</h2>
-    <p dir="rtl">لسه محتاج تحط رابط قاعدة البيانات المجانية في أول الملف، وبعدها الغرفة هتشتغل.</p>
+    <h2 dir="rtl">ناقص حاجتين في Firebase</h2>
+    <p dir="rtl">بيانات المشروع بقت جوه الملف. اللي ناقص إنك تشغّل تسجيل الدخول وتقفل قاعدة البيانات بالقواعد.</p>
     <ol class="steps" dir="rtl">
-      <li>افتح <code>console.firebase.google.com</code> وسجل دخول بحساب جوجل.</li>
-      <li>دوس <b>Create a project</b> واكتب اسم زي <code>study-room</code> وكمل.</li>
-      <li>من القايمة على الشمال اختار <b>Build</b> ثم <b>Realtime Database</b>.</li>
-      <li>دوس <b>Create Database</b> واختار المكان <b>Singapore</b> أو <b>United States</b>.</li>
-      <li>اختار <b>Start in test mode</b> وبعدين <b>Enable</b>.</li>
-      <li>هتلاقي فوق رابط شبه <code>https://study-room-xxxx-default-rtdb.firebaseio.com</code> &mdash; انسخه.</li>
-      <li>من <b>Build</b> اختار <b>Authentication</b> &rarr; <b>Get started</b> &rarr; تبويب <b>Sign-in method</b> &rarr; <b>Email/Password</b> &rarr; <b>Enable</b> &rarr; <b>Save</b>.</li>
-      <li>ونفس المكان &rarr; <b>Google</b> &rarr; <b>Enable</b> &rarr; اختار إيميل الدعم &rarr; <b>Save</b> (ده اللي بيشغّل زرار Continue with Google).</li>
-      <li>من <b>Project settings</b> (الترس) &rarr; <b>General</b> &rarr; انزل لـ <b>Your apps</b> &rarr; انسخ <b>Web API key</b>.</li>
-      <li>افتح ملف <code>index.html</code> بأي محرر (Notepad) وحط الرابط مكان <code>PASTE_YOUR_DATABASE_URL_HERE</code>، والمفتاح مكان <code>PASTE_YOUR_WEB_API_KEY_HERE</code>.</li>
-      <li>في <b>Realtime Database</b> &rarr; تبويب <b>Rules</b>: امسح اللي موجود والصق القواعد اللي جاية مع الملف، وبعدين <b>Publish</b>.</li>
-      <li>احفظ الملف وافتحه، ودوس <b>Create account</b> مرة واحدة بحسابك.</li>
+      <li><b>Authentication</b> &rarr; <b>Get started</b> &rarr; <b>Sign-in method</b> &rarr; <b>Google</b> &rarr; <b>Enable</b> &rarr; اختار إيميل الدعم &rarr; <b>Save</b>.</li>
+      <li><b>Authentication</b> &rarr; <b>Settings</b> &rarr; <b>Authorized domains</b> &rarr; <b>Add domain</b> &rarr; ضيف الدومين اللي فاتح منه الصفحة (لو فاتحها من ملف على الديسكتوب، جوجل مش هيشتغل - لازم لينك على النت).</li>
+      <li><b>Realtime Database</b> &rarr; <b>Rules</b>: امسح اللي موجود والصق القواعد اللي جاية مع الملف &rarr; <b>Publish</b>.</li>
+      <li>افتح الصفحة تاني ودوس <b>Continue with Google</b>.</li>
     </ol>
-    <div class="warnbox" dir="rtl">القواعد هي اللي بتخلي قاعدة البيانات مقفولة: محدش يقرا أو يكتب غير الحسابين المسجلين. المفتاح مش سر، بس القواعد لازم تتحط.</div>
+    <div class="warnbox" dir="rtl">القواعد هي اللي بتخلي قاعدة البيانات مقفولة: محدش يقرا أو يكتب غير الحسابين المسجلين.</div>
     <button class="btn green" id="setupOk" type="button">فهمت</button>
   </div>
 </div>
@@ -785,13 +777,13 @@ const CONFIG = {
   // Paste your database URL here (Firebase → Realtime Database)
   FIREBASE_URL: "https://stydy-room-default-rtdb.firebaseio.com",
 
-  // Paste your Web API key here (Firebase → Project settings → General → Web API key)
-  // It is not a secret: it only lets the page talk to your project, and the rules keep the data closed.
-  API_KEY: "PASTE_YOUR_WEB_API_KEY_HERE",
-
-  // Optional: only needed if Google sign-in complains about the domain.
-  // Leave it empty and the page works it out from the database URL.
-  AUTH_DOMAIN: "",
+  // Firebase web app config (Project settings → General → Your apps)
+  // The API key is not a secret: it only lets the page talk to this project, and the rules keep the data closed.
+  API_KEY: "AIzaSyDMNMdJSB3HLeiedSLM5S5gjb9B2UiqomY",
+  AUTH_DOMAIN: "stydy-room.firebaseapp.com",
+  PROJECT_ID: "stydy-room",
+  STORAGE_BUCKET: "stydy-room.firebasestorage.app",
+  SENDER_ID: "665684270755",
 
   ROOM: "study-room",        // room name inside the database (leave it)
   DAILY_GOAL_MIN: 240,       // daily goal = 4 hours
@@ -985,7 +977,7 @@ function initSdk() {
   if (G.ready) return;
   const fb = window.firebase;
   if (!fb || !fb.initializeApp || !fb.auth) throw authErr("GOOGLE_SDK");
-  const pid = projectIdFromDb();
+  const pid = String(CONFIG.PROJECT_ID || "").trim() || projectIdFromDb();
   const domain = String(CONFIG.AUTH_DOMAIN || "").trim() || (pid ? pid + ".firebaseapp.com" : "");
   const app = (fb.apps && fb.apps.length) ? fb.app() : fb.initializeApp({ apiKey: CONFIG.API_KEY, authDomain: domain, projectId: pid });
   G.auth = fb.auth(app);
@@ -1143,7 +1135,9 @@ function authText(code) {
     WEAK_PASSWORD: "الباسورد لازم 6 حروف أو أرقام على الأقل",
     EMAIL_EXISTS: "الإيميل ده متسجل قبل كده · دوس Sign in",
     TOO_MANY_ATTEMPTS_TRY_LATER: "محاولات كتير · استنى شوية وجرب تاني",
-    OPERATION_NOT_ALLOWED: "لازم تشغّل Email/Password من Firebase Console الأول",
+    OPERATION_NOT_ALLOWED: "الإيميل والباسورد مش متشغّلين في المشروع ده · استخدم Continue with Google فوق",
+    PASSWORD_LOGIN_DISABLED: "الإيميل والباسورد مقفولين في المشروع ده · استخدم Continue with Google فوق",
+    ADMIN_ONLY_OPERATION: "الإيميل والباسورد مقفولين في المشروع ده · استخدم Continue with Google فوق",
     USER_DISABLED: "الحساب ده متوقف",
     API_KEY_INVALID: "مفتاح Firebase غلط · راجع Web API key في أول الملف",
     API_KEY_SERVICE_BLOCKED: "مفتاح Firebase مش مسموح · راجع Web API key",
