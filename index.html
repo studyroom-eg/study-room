@@ -401,8 +401,36 @@
   .challenge .cs{font-size:12px;color:var(--dim);margin-top:2px}
   .challenge .cs b{color:#f0dfc0}
   .challenge .cs b.g{color:var(--green)}
+  .gtar{font-size:11px;font-weight:700;color:#8ea39c;background:#0e1715;border:1px solid var(--line2);
+    border-radius:999px;padding:1px 8px;margin-inline-start:6px;cursor:default}
+  .gtar.mine{cursor:pointer;color:#bcd6cd}
+  .gtar.edit{display:inline-flex;align-items:center;gap:5px;background:#0d1715;border-color:rgba(52,185,138,.32);padding:2px 4px 2px 7px}
+  .gtar .tarIn{width:52px;background:transparent;border:0;color:#eef4f2;font-family:inherit;font-size:11.5px;
+    font-weight:700;text-align:center;outline:none;padding:1px 0}
+  .gtar .tarOk{font-family:inherit;font-size:10.5px;font-weight:700;color:#0c1412;background:#34b98a;
+    border:0;border-radius:999px;padding:2px 8px;cursor:pointer}
+  .gtar .tarOk:hover{background:#3fce9b}
+  @media (hover:hover) and (pointer:fine){ .gtar.mine:hover{color:#fff;background:#131f1c;border-color:rgba(52,185,138,.3)} }
   .challenge .cb{display:flex;gap:8px}
   .challenge .tbn{font-size:12px;font-weight:700;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
+  /* prizes: the trophy is what the winner gets, so it reads as a prize */
+  .prizes{display:flex;gap:8px;flex-wrap:wrap}
+  .pz{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(217,162,74,.09),rgba(217,162,74,.028));
+    border:1px solid rgba(217,162,74,.24);transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .26s ease}
+  .pz .pzi{display:flex;align-items:center;color:#e9b45c}
+  .pz .pzi .ico{width:17px;height:17px}
+  .pz .pzt{display:flex;flex-direction:column;line-height:1.3;text-align:start}
+  .pz .pzt b{font-size:11.5px;font-weight:700;color:#f6e7cd}
+  .pz .pzt i{font-size:9.5px;font-style:normal;color:#9d8d70}
+  .pz .pzc{font-size:11px;font-weight:800;color:#f3cd86;background:rgba(233,180,92,.16);
+    border:1px solid rgba(233,180,92,.22);border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
+  @media (max-width:720px){
+    .prizes{gap:6px}
+    .pz{padding:6px 9px;gap:7px;border-radius:11px}
+    .pz .pzt i{display:none}
+    .pz .pzt b{font-size:11px}
+  }
   .tb{font-size:11px;font-weight:700;color:#f0dfc0;background:rgba(214,160,72,0.119);border:1px solid rgba(214,160,72,0.255);
     border-radius:999px;padding:1px 7px;margin-inline-start:8px;vertical-align:middle}
   .nowweek{font-size:12.5px;color:var(--dim);background:#0b1110;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:12px}
@@ -1666,7 +1694,7 @@ function buildSeats() {
       '<div class="tgoal" dir="rtl"><span class="tgl">هدف النهاردة</span><span class="tgv empty">—</span><button class="tge" type="button">تعديل</button></div>' +
       '<div class="clock idle"><div class="t num">--:--</div><div class="cap" dir="rtl">—</div></div>' +
       '<div class="goal">' +
-        '<div class="row"><span class="glab">Today&rsquo;s goal</span><span class="gpc">0%</span></div>' +
+        '<div class="row"><span class="glab">Today&rsquo;s goal</span><span class="gtar" data-tar="' + pid + '"></span><span class="gpc">0%</span></div>' +
         '<div class="bar"><i style="width:0%"></i></div>' +
       '</div>' +
       '<div class="stats">' +
@@ -1690,6 +1718,7 @@ function buildSeats() {
       faceDef: card.querySelector(".face-def"),
       cam: card.querySelector(".cam"),
       gpc: card.querySelector(".gpc"),
+      gtar: card.querySelector(".gtar"),
       bar: card.querySelector(".bar > i"),
       today: card.querySelector(".today"),
       streak: card.querySelector(".streak"),
@@ -1778,10 +1807,16 @@ function renderSeat(pid) {
     e.cap.textContent = isMe ? "ابدأ مذاكرة عشان النهاردة تتحسب" : "الغرفة مستنية رجوعه";
   }
 
-  const goal = Math.max(60, CONFIG.DAILY_GOAL_MIN * 60);
-  const pct = Math.min(100, Math.round((live / goal) * 100));
-  e.bar.style.width = pct + "%";
+  const goalMin = dailyGoalOf(pid);
+  const goal = Math.max(60, goalMin * 60);
+  const pct = Math.max(0, Math.round((live / goal) * 100));
+  e.bar.style.width = Math.min(100, pct) + "%";
   e.gpc.textContent = pct + "%";
+  if (e.gtar && !(state.tarEdit === pid && isMe)) {
+    e.gtar.className = "gtar" + (isMe ? " mine" : "");
+    e.gtar.textContent = fmtGoalHours(goalMin);
+    e.gtar.title = isMe ? "عدّل هدف اليوم" : "";
+  }
   e.today.textContent = fmtHM(live);
   e.streak.textContent = daysEn(personalStreak(pid));
 
@@ -2530,7 +2565,8 @@ function renderWinner() {
     const name = w.winner ? pname(w.winner) : "";
     const sec = w.winner === "hamza" ? w.h : w.m;
     const verb = w.winner === state.me ? "كسبت" : "كسب";
-    text = "مبروك يا " + name + "! " + verb + " الأسبوع اللي فات بـ " + fmtArabicHours(sec) + " مذاكرة";
+    text = "مبروك يا " + name + "! " + verb + " الأسبوع اللي فات بـ " + fmtArabicHours(sec) +
+           " مذاكرة، وخد كأس الأسبوع";
   }
   el.style.display = "";
   el.innerHTML = '<span class="wb-i">' + ICO.trophy + "</span>" +
@@ -2541,6 +2577,18 @@ function renderWinner() {
     try { localStorage.setItem("studyroom.winnerSeen", w.wk); } catch (e) {}
     el.style.display = "none";
   });
+}
+/* what the winner actually gets: the trophy is the prize, not an icon */
+function prizesHtml(me) {
+  const tr = trophiesOf(me).length, mo = monthTrophiesOf(me).length;
+  return '<div class="prizes">' +
+    '<div class="pz"><span class="pzi">' + ICO.trophy + '</span>' +
+      '<span class="pzt"><b>كأس الأسبوع</b><i>الكسبان بياخده</i></span>' +
+      '<span class="pzc">' + tr + '</span></div>' +
+    '<div class="pz"><span class="pzi">' + ICO.medal + '</span>' +
+      '<span class="pzt"><b>ميدالية الشهر</b><i>لأكتر حد مذاكرة في الشهر</i></span>' +
+      '<span class="pzc">' + mo + '</span></div>' +
+    '</div>';
 }
 function renderChallenge() {
   const el = $("challenge"); if (!el) return;
@@ -2558,7 +2606,8 @@ function renderChallenge() {
     el.className = "challenge";
     el.style.display = "";
     el.innerHTML = '<div class="cl"><div class="ct">' + ICO.trophy +
-      " تحدي الأسبوع</div><div class=\"cs\">الأسبوع 7 أيام، بيبدأ من أول يوم مذاكرة لأي حد فيكم. ابدأ النهاردة وخلّي الأسبوع يبدأ.</div></div>";
+      " تحدي وجوايز</div><div class=\"cs\">الأسبوع 7 أيام، بيبدأ من أول يوم مذاكرة لأي حد فيكم. الكسبان بياخد كأس الأسبوع.</div></div>" +
+      prizesHtml(me);
     return;
   }
   if (mine <= 0 && theirs <= 0 && !trophiesOf("hamza").length && !trophiesOf("mohamed").length) {
@@ -2567,15 +2616,14 @@ function renderChallenge() {
     return;
   }
   el.style.display = "";
-  const tr = trophiesOf(me).length, mo = monthTrophiesOf(me).length;
   el.className = "challenge";
   el.innerHTML =
     '<div class="cl">' +
-      '<div class="ct">' + ICO.trophy + ' تحدي الأسبوع <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
+      '<div class="ct">' + ICO.trophy + ' تحدي وجوايز <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
       '<div class="cs">' + line + ' · فاضل ' + arDays(daysLeftInWeek()) +
         '<span class="more"> · ' + pname(me) + " " + fmtArabicHours(mine) + " س · " + pname(other) + " " + fmtArabicHours(theirs) + " س</span></div>" +
     "</div>" +
-    '<div class="cb"><span class="tbn">' + ICO.trophy + ' ' + tr + '</span><span class="tbn">' + ICO.medal + ' ' + mo + "</span></div>";
+    prizesHtml(me);
 }
 /* ================= speech ================= */
 let voicesCache = [];
@@ -3026,6 +3074,103 @@ function detectChanges(prev) {
   if (os.photoTs && (!cached || os.photoTs > cached.ts)) loadPhoto(other);
 }
 
+/* ---------- live updates: Firebase Realtime REST streaming ----------
+   One long-lived stream on the room root. Every write anywhere in the room
+   comes back as a put/patch event, so chat, cheers, the bell and the start
+   notice all land without asking the server again. */
+const LIVE = { es: null, open: false, gen: 0, retry: 0, timer: null, lastEvent: 0 };
+
+function roomShape(raw) {
+  raw = raw || {};
+  return {
+    seats: raw.seats || {}, msgs: raw.msgs || {}, questions: raw.questions || {},
+    weeks: raw.weeks || {}, events: raw.events || {}, reads: raw.reads || {},
+    goal: raw.goal || {}, restore: raw.restore || {}, tasks: raw.tasks || {},
+    dailygoal: raw.dailygoal || {}
+  };
+}
+function liveStop() {
+  LIVE.gen++;
+  if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
+  if (LIVE.es) { try { LIVE.es.close(); } catch (e) {} }
+  LIVE.es = null; LIVE.open = false;
+}
+/* write one event's value into the local room snapshot */
+function applyStreamPath(root, path, val) {
+  const parts = String(path || "").split("/").filter(Boolean);
+  if (!parts.length) return root;
+  let o = root;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const k = parts[i];
+    if (!o[k] || typeof o[k] !== "object") o[k] = {};
+    o = o[k];
+  }
+  const last = parts[parts.length - 1];
+  if (val === null || val === undefined) delete o[last];
+  else o[last] = val;
+  return root;
+}
+function liveApply(ev, kind) {
+  let d;
+  try { d = JSON.parse(ev.data); } catch (e) { return; }
+  if (d === null || typeof d !== "object") return;
+  const prev = JSON.parse(JSON.stringify(state.room || {}));
+  const path = d.path || "/";
+  if (path === "/" || path === "") {
+    if (kind === "put") state.room = roomShape(d.data);
+    else Object.keys(d.data || {}).forEach(function (k) { applyStreamPath(state.room, "/" + k, d.data[k]); });
+  } else if (kind === "put") {
+    applyStreamPath(state.room, path, d.data);
+  } else {
+    Object.keys(d.data || {}).forEach(function (k) { applyStreamPath(state.room, path + "/" + k, d.data[k]); });
+  }
+  LIVE.lastEvent = Date.now();
+  state.online = true;
+  state.lastPoll = Date.now();
+  detectChanges(prev);
+  renderAll();
+}
+function liveRetry(gen) {
+  if (gen !== LIVE.gen) return;
+  if (LIVE.timer) { clearTimeout(LIVE.timer); LIVE.timer = null; }
+  if (LIVE.es) { try { LIVE.es.close(); } catch (e) {} }
+  LIVE.es = null; LIVE.open = false;
+  LIVE.retry = Math.min(LIVE.retry + 1, 6);
+  const wait = Math.min(800 * LIVE.retry, 6000);
+  LIVE.timer = setTimeout(function () { LIVE.timer = null; liveStart(); }, wait);
+}
+function liveStart() {
+  if (!configured() || !state.me || typeof EventSource === "undefined") return;
+  liveStop();
+  const gen = LIVE.gen;
+  /* a reconnect may be the moment the token expired: force one refresh then */
+  if (LIVE.retry > 0) AUTH.expiresAt = 0;
+  authToken().then(function (t) {
+    if (gen !== LIVE.gen) return;
+    let es;
+    try {
+      es = new EventSource(dbUrl("") + "?auth=" + encodeURIComponent(t) + "&events=put,patch");
+    } catch (e) { liveRetry(gen); return; }
+    LIVE.es = es;
+    es.addEventListener("open", function () {
+      if (gen !== LIVE.gen) return;
+      LIVE.open = true; LIVE.retry = 0;
+      state.live = true;
+      renderStatus();
+    });
+    es.addEventListener("put", function (ev) { if (gen === LIVE.gen) liveApply(ev, "put"); });
+    es.addEventListener("patch", function (ev) { if (gen === LIVE.gen) liveApply(ev, "patch"); });
+    es.addEventListener("auth_revoked", function () { if (gen !== LIVE.gen) return; AUTH.expiresAt = 0; liveRetry(gen); });
+    es.addEventListener("error", function () { liveRetry(gen); });
+  }).catch(function () { liveRetry(gen); });
+}
+/* keep one stream alive: re-open it if it is down, never on every render */
+function liveWatch() {
+  if (!configured() || !state.me) return;
+  if (typeof EventSource === "undefined") return;
+  if (!LIVE.es && !LIVE.timer) liveStart();
+}
+
 let pollBusy = false;
 async function poll() {
   if (!configured() || !state.me || pollBusy) return;
@@ -3042,7 +3187,8 @@ async function poll() {
       reads: room.reads || {},
       goal: room.goal || {},
       restore: room.restore || {},
-      tasks: room.tasks || {}
+      tasks: room.tasks || {},
+      dailygoal: room.dailygoal || {}
     };
     state.online = true;
     state.lastPoll = Date.now();
@@ -3167,14 +3313,23 @@ function startPolling() {
   if (!configured()) return;
   if (!pollingStarted) {
     pollingStarted = true;
-    setInterval(poll, CONFIG.POLL_MS);
+    /* a browser without server-sent events still needs the old refetch loop */
+    if (typeof EventSource === "undefined") setInterval(poll, CONFIG.POLL_MS);
     setInterval(refreshWeeks, 60000);
+    setInterval(liveWatch, 15000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible" || !state.me) return;
+      if (!LIVE.open) { poll(); liveStart(); }
+    });
+    window.addEventListener("online", function () { if (!LIVE.open) { poll(); liveStart(); } });
   }
   syncClock().then(function () {
     loadPhotos();
-    poll();
+    return poll();
+  }).then(function () {
+    liveStart();
     refreshWeeks();
-  });
+  }).catch(function () { liveStart(); });
 }
 async function enterRoom() {
   let slot;
@@ -3753,6 +3908,50 @@ function showCheerBanner(from) {
   if (x) x.addEventListener("click", function () { b.classList.remove("on"); });
 }
 
+/* ---------- the daily hours target (open: he sets it, any number) ---------- */
+function dailyGoalOf(pid) {
+  const d = (state.room.dailygoal || {})[pid];
+  const m = d && Number(d.min) > 0 ? Number(d.min) : CONFIG.DAILY_GOAL_MIN;
+  return Math.max(15, Math.min(24 * 60, Math.round(m)));
+}
+function fmtGoalHours(min) {
+  const h = min / 60;
+  const txt = (Math.round(h * 100) % 100 === 0) ? String(Math.round(h)) : String(Math.round(h * 10) / 10);
+  return txt + "h";
+}
+async function setDailyGoal(pid, hours) {
+  if (!pid || pid !== state.me) return;
+  const min = Math.max(15, Math.min(24 * 60, Math.round(hours * 60)));
+  state.room.dailygoal = state.room.dailygoal || {};
+  state.room.dailygoal[pid] = { min: min, day: dayKey() };
+  state.tarEdit = null;
+  renderAll();
+  try { await fput("dailygoal/" + pid, state.room.dailygoal[pid]); state.online = true; } catch (e) { state.online = false; }
+  toast("هدف اليوم بقى " + fmtGoalHours(min), "green");
+}
+function startTarEdit(pid) {
+  if (pid !== state.me) return;
+  const e = els[pid]; if (!e || !e.gtar) return;
+  state.tarEdit = pid;
+  const h = dailyGoalOf(pid) / 60;
+  e.gtar.className = "gtar edit";
+  e.gtar.innerHTML = '<input class="tarIn" type="text" inputmode="decimal" dir="ltr" value="' +
+    (Math.round(h * 100) / 100) + '" aria-label="هدف اليوم بالساعات"><button class="tarOk" type="button">حفظ</button>';
+  const inp = e.gtar.querySelector(".tarIn");
+  if (inp) { try { inp.focus(); inp.select(); } catch (err) {} }
+}
+function commitTarEdit(pid) {
+  const e = els[pid]; if (!e || !e.gtar) return;
+  const inp = e.gtar.querySelector(".tarIn");
+  const v = inp ? parseFloat(String(inp.value).replace(",", ".")) : NaN;
+  if (!isFinite(v) || v <= 0) { toast("اكتب رقم ساعات صحيح", "amber"); if (inp) { inp.focus(); } return; }
+  setDailyGoal(pid, v);
+}
+function cancelTarEdit(pid) {
+  state.tarEdit = null;
+  renderSeat(pid);
+}
+
 /* ---------- tasks ---------- */
 function tasksOf(pid) {
   const t = (state.room.tasks || {})[pid];
@@ -3776,6 +3975,8 @@ async function addTask(pid, text) {
   const items = tasksOf(pid);
   if (items.length >= 12) { toast("القايمة كفاية كده · امسح حاجة الأول", "amber"); return; }
   await taskWrite(pid, "t" + uid(), { t: text, d: 0, ts: nowMs() });
+  state.taskOpen = state.taskOpen || {};
+  state.taskOpen[pid] = true;
   renderAll();
 }
 async function toggleTask(pid, id) {
@@ -3798,7 +3999,17 @@ function renderTasks(pid) {
     e.note.classList.toggle("has", list.length > 0);
     e.note.title = isMe ? "مهام النهاردة" : "مهام " + shortName(pid);
   }
-  if (!open) return;
+  if (!open) { if (e.taskbox.innerHTML) { e.taskbox.innerHTML = ""; e.taskSig = ""; } return; }
+  /* the room re-renders on every change; rebuilding this box would kill the
+     input the user is typing in, so only redraw when the list itself changed */
+  const sig = (isMe ? "1" : "0") + "|" + list.map(function (t) {
+    return t.id + (t.done ? "1" : "0") + t.text;
+  }).join("~");
+  if (e.taskSig === sig) return;
+  const oldInput = e.taskbox.querySelector(".add input");
+  const typing = !!(oldInput && document.activeElement === oldInput);
+  const typed = typing ? oldInput.value : "";
+  e.taskSig = sig;
   let html = "";
   if (!list.length) html += '<div class="empty">' + (isMe ? "اكتب أول مهمة تحت" : "لسه مفيش مهام") + "</div>";
   html += list.map(function (t) {
@@ -3810,6 +4021,10 @@ function renderTasks(pid) {
     html += '<div class="add"><input type="text" maxlength="60" dir="auto" placeholder="مهمة جديدة"><button type="button" data-addt="1">ضيف</button></div>';
   }
   e.taskbox.innerHTML = html;
+  if (typing) {
+    const ni = e.taskbox.querySelector(".add input");
+    if (ni) { ni.value = typed; try { ni.focus(); } catch (err) {} }
+  }
 }
 
 /* ---------- wiring ---------- */
@@ -3855,6 +4070,17 @@ function initFeatures() {
       }
       const rb = t.closest ? t.closest("[data-restore]") : null;
       if (rb) { doRestore(rb.getAttribute("data-restore")); return; }
+      const tar = t.closest ? t.closest(".gtar") : null;
+      if (tar && !t.closest(".tarOk")) {
+        const card = tar.closest(".seat");
+        if (card && card.dataset.pid === state.me && !tar.classList.contains("edit")) { startTarEdit(card.dataset.pid); return; }
+      }
+      const tok = t.closest ? t.closest(".tarOk") : null;
+      if (tok) {
+        const card = tok.closest(".seat");
+        if (card) commitTarEdit(card.dataset.pid);
+        return;
+      }
       const nb = t.closest ? t.closest(".notebtn") : null;
       if (nb) {
         const card = nb.closest(".seat");
@@ -3888,6 +4114,13 @@ function initFeatures() {
       }
     });
     host.addEventListener("keydown", function (ev) {
+      const ti = ev.target;
+      if (ti && ti.closest && ti.closest(".gtar")) {
+        const card = ti.closest(".seat");
+        if (ev.key === "Enter") { ev.preventDefault(); if (card) commitTarEdit(card.dataset.pid); }
+        else if (ev.key === "Escape") { ev.preventDefault(); if (card) cancelTarEdit(card.dataset.pid); }
+        return;
+      }
       if (ev.key !== "Enter") return;
       const t = ev.target;
       if (!t || !t.closest || !t.closest(".taskbox .add")) return;
@@ -3967,7 +4200,8 @@ window.StudyRoom = {
   dayKey: dayKey, longestStreak: longestStreak, sharedStreak: sharedStreak, sharedStreakInfo: sharedStreakInfo, renderProfile: renderProfile, speak: speak, announceStart: announceStart, renderAll: renderAll,
   SUBJECTS: SUBJECTS, firstReadingDay: firstReadingDay, readWeekStartKey: readWeekStartKey,
   aggregateReadWeeks: aggregateReadWeeks, readTrophiesOf: readTrophiesOf, renderReadChallenge: renderReadChallenge,
-  applySubjectMode: applySubjectMode
+  applySubjectMode: applySubjectMode,
+  sendCheer: sendCheer, addTask: addTask, liveStart: liveStart, LIVE: LIVE, startPolling: startPolling
 };
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
