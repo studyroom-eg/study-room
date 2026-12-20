@@ -3669,6 +3669,16 @@ function startGoalEdit(pid) {
   });
 }
 
+/* ---------- mobile: the fixed action bar must not cover content ---------- */
+function fitActionBar() {
+  const a = document.querySelector(".actions");
+  const w = document.querySelector(".wrap");
+  if (!a || !w) return;
+  const fixed = getComputedStyle(a).position === "fixed";
+  const want = fixed ? (a.offsetHeight + 20) + "px" : "";
+  if (w.style.paddingBottom !== want) w.style.paddingBottom = want;
+}
+
 /* ---------- paint ---------- */
 let featSig = "";
 function renderFeatures() {
@@ -3695,6 +3705,8 @@ function renderFeatures() {
         '<span class="pl">' + fmtClock(left) + '</span>';
     } else fb.style.display = "none";
   }
+
+  fitActionBar();
 
   ["hamza", "mohamed"].forEach(function (pid) {
     const e = els[pid]; if (!e) return;
@@ -3820,6 +3832,8 @@ function initFeatures() {
       if (open) { renderBell(); markBellRead(); setTimeout(paintBell, 10); }
     });
   }
+  window.addEventListener("resize", fitActionBar);
+  window.addEventListener("orientationchange", fitActionBar);
   document.addEventListener("click", function (ev) {
     const pop = $("bellPop"), bell = $("bellBtn");
     if (!pop || !pop.classList.contains("on")) return;
@@ -3959,5 +3973,38 @@ window.StudyRoom = {
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 </script>
-</body>
+<style id="phone-compact">
+@media (max-width:720px){
+  header{margin-bottom:5px;gap:8px;align-items:center}
+  .brandwrap{gap:9px}
+  .brand h1{font-size:22px;line-height:1.2}
+  .brand .sub{display:none}
+  .bellbtn{width:34px;height:34px;border-radius:11px}
+  .linkpill{display:none!important}
+  .hleft{gap:6px}
+  .h2h{padding:4px 8px;border-radius:10px}
+  .h2h .n{font-size:10.5px}
+  .h2h b{font-size:12px}
+  .nav{margin-bottom:6px;padding:4px;border-radius:12px}
+  .nav button{padding:6px 11px;font-size:11.5px;border-radius:9px}
+  .nav{gap:4px}
+  .winbanner{padding:7px 10px;margin-bottom:7px;border-radius:12px;gap:8px}
+  .winbanner .wb-t{font-size:11px;line-height:1.5}
+  .winbanner .wb-i{width:20px;height:20px}
+  .winbanner .wb-i .ico{width:16px;height:16px}
+  .banner{display:none!important}
+  .challenge{padding:7px 10px;margin-bottom:6px;border-radius:12px;gap:7px}
+  .challenge .ct{font-size:11px;line-height:1.45}
+  .challenge .cw{display:none}
+  .challenge .cs{font-size:10px;margin-top:0;line-height:1.45}
+  .challenge .cb{gap:6px}
+  .challenge .tbn{font-size:10px;padding:2px 8px}
+  .qstrip{display:none!important}
+  .prayerbar{margin-bottom:7px;padding:8px 11px;font-size:11px;border-radius:12px}
+  .seats{gap:12px;margin-bottom:12px}
+  .seat{padding:11px 14px 12px;border-radius:16px}
+  .seat .top{margin-bottom:2px}
+  .stage{margin:2px 0 6px;border-radius:13px}
+}
+</style></body>
 </html>
