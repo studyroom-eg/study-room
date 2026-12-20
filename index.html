@@ -270,9 +270,11 @@
   /* ---------- overlays ---------- */
   /* ---------- sign-in screen ---------- */
   body.locked{overflow:hidden}
-  body.locked .wrap{display:none}
+  body.locked .wrap{filter:blur(1.8px) brightness(.6) saturate(.95);pointer-events:none;user-select:none}
   .authwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px 18px;
-    background:radial-gradient(900px 520px at 50% -10%,rgba(52,185,138,.10),transparent 60%),#050807}
+    overflow:auto;
+    background:radial-gradient(760px 460px at 50% 0%,rgba(52,185,138,.10),transparent 62%),rgba(5,8,7,.46)}
+  .authcard{margin:auto}
   .authcard{width:100%;max-width:398px;background:linear-gradient(172deg,#0d1413,#080c0b);border:1px solid var(--line2);
     border-radius:22px;padding:26px 24px 22px;box-shadow:0 40px 90px -50px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.04)}
   .authcard .alog{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
@@ -1359,7 +1361,7 @@ function buildSeats() {
     card.dataset.pid = pid;
     card.innerHTML =
       '<div class="top">' +
-        '<div class="who"><h2>' + p.name + '<span class="tb" style="display:none"></span></h2><p class="st" dir="rtl">—</p></div>' +
+        '<div class="who"><h2><span class="nm">' + p.name + '</span><span class="tb" style="display:none"></span></h2><p class="st" dir="rtl">—</p></div>' +
         '<div class="pill i"><span class="d"></span><span class="pl">Away</span></div>' +
       '</div>' +
       '<div class="stage" data-state="idle">' + sceneSvg(pid) +
@@ -1391,6 +1393,7 @@ function buildSeats() {
       bar: card.querySelector(".bar > i"),
       today: card.querySelector(".today"),
       streak: card.querySelector(".streak"),
+      nm: card.querySelector(".nm"),
       tb: card.querySelector(".tb")
     };
     els[pid].cam.addEventListener("click", function (ev) { ev.stopPropagation(); $("photoInput").click(); });
@@ -1423,6 +1426,8 @@ function renderSeat(pid) {
   const e = els[pid]; if (!e) return;
   const s = seat(pid), t = nowMs();
   const isMe = pid === state.me;
+  /* nobody is signed in yet: the shell shows, the names stay neutral */
+  if (e.nm) e.nm.textContent = state.me ? PEOPLE[pid].name : (pid === "hamza" ? "You" : "Your friend");
   const elapsed = s.status === "study" && s.startAt ? Math.max(0, (t - s.startAt) / 1000) : 0;
   const remainStudy = s.status === "study" ? Math.max(0, s.plannedSec - elapsed) : 0;
   const remainBreak = s.status === "break" && s.breakEndAt ? Math.max(0, (s.breakEndAt - t) / 1000) : 0;
@@ -1457,10 +1462,10 @@ function renderSeat(pid) {
     e.pillTxt.textContent = "Away";
     e.st.textContent = isMe ? "اضغط Start وابدأ مذاكرة" : "قاعد برا الغرفة دلوقتي";
     e.clock.className = "clock idle";
-    const nm = (PEOPLE[pid] && PEOPLE[pid].name) || s.name || "";
+    const nm = state.me ? ((PEOPLE[pid] && PEOPLE[pid].name) || s.name || "") : "";
     e.clockT.className = "t cmsg";
     e.clockT.dir = "rtl";
-    e.clockT.textContent = nm + " مش موجود دلوقتي";
+    e.clockT.textContent = nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي";
     e.cap.textContent = isMe ? "ابدأ مذاكرة عشان النهاردة تتحسب" : "الغرفة مستنية رجوعه";
   }
 
@@ -1520,6 +1525,13 @@ function applySubjectMode() {
 }
 
 function renderBanner() {
+  if (!state.me) {
+    $("sumPrefix").textContent = "الغرفة جاهزة · سجل دخولك وابدأ";
+    $("sumHours").textContent = "";
+    const ss0 = $("sharedStreak"); if (ss0) ss0.style.display = "none";
+    $("lastUpd").textContent = "جاهز";
+    return;
+  }
   const h = todaySecOf(seat("hamza")) + liveExtra("hamza");
   const m = todaySecOf(seat("mohamed")) + liveExtra("mohamed");
   const sumAll = h + m;
@@ -2166,6 +2178,12 @@ function renderH2H() {
   const me = state.me && PEOPLE[state.me] ? state.me : "hamza";
   const other = me === "hamza" ? "mohamed" : "hamza";
   const na = $("h2hNA"), nb = $("h2hNB");
+  if (!state.me) {
+    if (na) na.textContent = "You";
+    if (nb) nb.textContent = "Friend";
+    a.textContent = 0; b.textContent = 0; a.className = ""; b.className = "";
+    return;
+  }
   if (na) na.textContent = PEOPLE[me].short || PEOPLE[me].name;
   if (nb) nb.textContent = PEOPLE[other].short || PEOPLE[other].name;
   const mine = c[me] || 0, theirs = c[other] || 0;
@@ -2305,7 +2323,11 @@ function announceStart(pid) {
 /* ================= global render ================= */
 function renderAll() {
   syncSeatOrder();
-  if (!state.me) { renderSeat("hamza"); renderSeat("mohamed"); renderBanner(); renderChat(); renderQuestions(); renderWinner(); renderH2H(); renderReadChallenge(); return; }
+  if (!state.me) {
+    const md0 = $("modes"); if (md0) md0.setAttribute("data-read", "0");
+    renderSeat("hamza"); renderSeat("mohamed"); renderBanner(); renderChat(); renderQuestions(); renderWinner(); renderH2H(); renderReadChallenge();
+    return;
+  }
   renderSeat("hamza");
   renderSeat("mohamed");
   renderButtons();
