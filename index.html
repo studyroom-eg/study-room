@@ -274,6 +274,25 @@
   .q.done .qt{text-decoration:line-through}
 
   .qstrip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .qform{flex-wrap:wrap}
+  .qatt{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+    border-radius:11px;border:1px solid var(--line2);background:#111a18;color:#cfe0db;cursor:pointer;
+    transition:background .16s,color .16s}
+  .qatt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .qatt:hover{background:#17231f;color:#fff}
+  .qatt.has{color:#9ff0cc;border-color:rgba(52,185,138,.35);background:rgba(52,185,138,.10)}
+  .qprev{flex:0 0 100%;display:none;margin-top:8px}
+  .qprev.on{display:flex;align-items:center;gap:10px}
+  .qprev img{width:78px;height:78px;object-fit:cover;border-radius:11px;border:1px solid var(--line2)}
+  .qprev .x{font-family:inherit;font-size:11.5px;font-weight:700;color:#f0c9c9;background:#1c1214;
+    border:1px solid #3a2226;border-radius:999px;padding:4px 11px;cursor:pointer}
+  .qprev .x:hover{background:#241619}
+  .qthumb{margin-top:9px}
+  .qthumb img{display:block;max-width:230px;max-height:170px;border-radius:12px;border:1px solid var(--line2);cursor:zoom-in}
+  .qview{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+    background:rgba(3,7,6,.93);padding:18px}
+  .qview.on{display:flex}
+  .qview img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 70px -40px #000}
   .qchip{display:inline-flex;align-items:center;gap:8px;background:rgba(214,160,72,0.076);border:1px solid rgba(214,160,72,0.238);
     color:#f0d9b4;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;max-width:100%}
   .qchip span.t{font-weight:400;color:#e9d3b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
@@ -507,12 +526,6 @@
   .adhkarbox .ak-bar{height:3px;border-radius:99px;background:rgba(52,185,138,.14);overflow:hidden}
   .adhkarbox .ak-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2ea87c,#9ff0cc);
     transition:width .4s cubic-bezier(.2,.8,.3,1)}
-  [data-rst]{font-family:inherit;cursor:pointer}
-  .ak-rst{font-size:9.5px;font-weight:800;color:#8ea39c;background:#111a18;border:1px solid var(--line2);
-    border-radius:999px;padding:2px 9px;transition:background .16s,color .16s,border-color .16s}
-  .ak-rst:hover{background:#1a2724;color:#cfe0db}
-  .ak-rst.arm{color:#f0c98d;border-color:rgba(233,180,92,.45);background:rgba(233,180,92,.12)}
-  #profReset.arm{color:#f0c98d;border-color:rgba(233,180,92,.45);background:rgba(233,180,92,.12)}
   .prayerbox .ak-tx{font-size:13.5px;font-weight:700;color:#e7f3ee}
   .prayerbox .ak-tt{font-size:13px;font-weight:800;color:#9ff0cc}
   @media (max-width:720px){
@@ -698,11 +711,28 @@
     border-color:rgba(217,162,74,.24)}
   .logrow .lbody{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
   .luser{border-top:1px solid rgba(38,56,51,.85);padding-top:9px;min-width:0}
+  .logrow .lbody > .luser + .luser{border-inline-start:1px solid rgba(38,56,51,.6);padding-inline-start:14px}
   .luser .lrow1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .luser .ln{font-size:12.5px;font-weight:700;color:#cfdad6}
-  .luser .lv{font-size:13px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;direction:ltr}
+  .luser .lv{font-size:15px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;display:inline-flex;align-items:baseline;gap:6px}
+  .luser .lv em{font-style:normal;font-size:10px;font-weight:600;color:var(--dim2);letter-spacing:0}
   .luser .ls{font-size:11px;color:var(--dim2);margin-top:3px}
   .luser .lchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  #logBody .sdt{display:block;font-size:10px;color:var(--dim2);direction:ltr;unicode-bidi:isolate}
+  #logBody .stm{display:block;direction:rtl;unicode-bidi:isolate}
+  .luser .lsum{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .luser .lsm{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;border-radius:999px;padding:2px 9px;
+    background:#111a18;border:1px solid var(--line2);color:#cfe0db;line-height:1.7}
+  .luser .lsm b{font-weight:600;font-size:10px;color:var(--dim2)}
+  .luser .lsm i{font-style:normal;font-weight:700;color:#dbe9e4;font-variant-numeric:tabular-nums}
+  .luser .lsm i .ico,.luser .lsm .ico{width:11px;height:11px;stroke-width:2.9}
+  .luser .lsm.ok{background:rgba(52,185,138,.1);border-color:rgba(52,185,138,.26)}
+  .luser .lsm.ok i{color:#34b98a;display:inline-flex}
+  .luser .lsm.rd{background:rgba(122,168,214,.08);border-color:rgba(122,168,214,.22)}
+  .luser .lsm.rd i{color:#cfe3f6}
+  .luser .lsm.mid{background:rgba(233,180,92,.07);border-color:rgba(233,180,92,.2)}
+  .luser .lsm.mid i{color:#e2c795;font-weight:600}
+  .luser .lsm.none{opacity:.5}
   .luser .lchip{font-size:10.5px;color:#cfe0db;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
   .luser .ladh{display:flex;flex-direction:column;gap:5px;margin-top:6px}
   .luser .akrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -719,6 +749,7 @@
     .logtot{grid-template-columns:1fr 1fr;gap:8px}
     .logtot .ltot:last-child{grid-column:1 / -1}
     .logrow .lbody{grid-template-columns:1fr;gap:8px}
+    .logrow .lbody > .luser + .luser{border-inline-start:0;padding-inline-start:0}
     .logwrap{max-height:none}
   }
 
@@ -1081,7 +1112,7 @@
       <span class="bcount" id="bellCount" style="display:none">0</span>
     </button>
     <div class="brand">
-      <div class="titlerow"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 7.5c0-1.6-1.9-2.7-4.4-2.7S7.6 5.9 7.6 7.6c0 1.7 1.7 2.4 4.4 3 2.7.6 4.4 1.3 4.4 3 0 1.7-1.9 2.9-4.4 2.9s-4.4-1.1-4.4-2.7" fill="none" stroke="#34b98a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 id="brandTitle" title="Room">Study Room</h1><div class="b1b" id="sharedStreak" style="display:none"></div></div>
+      <div class="titlerow"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 7.5c0-1.6-1.9-2.7-4.4-2.7S7.6 5.9 7.6 7.6c0 1.7 1.7 2.4 4.4 3 2.7.6 4.4 1.3 4.4 3 0 1.7-1.9 2.9-4.4 2.9s-4.4-1.1-4.4-2.7" fill="none" stroke="#34b98a" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 id="brandTitle" title="الغرفة">Study Room</h1><div class="b1b" id="sharedStreak" style="display:none"></div></div>
       <div class="sub"><span id="whoLine">Hamza &amp; Mohamed Hany &middot; علمي رياضة &middot; غرفة خاصة</span></div>
     </div>
     </div>
@@ -1092,17 +1123,17 @@
           <b id="h2hB">0</b><span class="n" id="h2hNB">Mohamed</span>
         </div>
         <div class="linkpill">
-          <button class="copybtn" id="copyBtn" type="button"><i data-i="copy"></i><span>Copy<span class="lk"> link</span></span></button>
+          <button class="copybtn" id="copyBtn" type="button"><i data-i="copy"></i><span>نسخ<span class="lk"> اللينك</span></span></button>
           <div class="linkmeta">
-            <span class="lbl">Room link</span>
+            <span class="lbl">لينك الغرفة</span>
             <span class="u" id="roomUrl">—</span>
           </div>
         </div>
       </div>
     </div>
     <div class="hleft">
-      <button class="btn iconbtn" id="soundBtn" type="button" title="Sound on"></button>
-      <button class="btn iconbtn" id="shareBtn" type="button" title="Copy link"><i data-i="link"></i></button>
+      <button class="btn iconbtn" id="soundBtn" type="button" title="الصوت شغال"></button>
+      <button class="btn iconbtn" id="shareBtn" type="button" title="نسخ اللينك"><i data-i="link"></i></button>
       <div class="acct" id="acct">
         <div class="psw hdrsw" id="hdrSw">
           <button type="button" data-pp="me">Hamza</button>
@@ -1117,7 +1148,7 @@
             <div><div class="pn" id="meLabel">&mdash;</div><div class="pm" id="acctMail2">&mdash;</div></div>
           </div>
           <div class="prov" dir="rtl">داخل بحساب <b id="acctProv">&mdash;</b></div>
-          <button class="btn out" id="acctOut" type="button"><i data-i="out"></i> Sign out</button>
+          <button class="btn out" id="acctOut" type="button"><i data-i="out"></i> تسجيل الخروج</button>
         </div>
       </div>
     </div>
@@ -1125,9 +1156,9 @@
 
   <div class="navrow">
     <div class="nav">
-      <button data-view="room" class="on" type="button">Room</button>
-      <button data-view="profile" type="button">My File</button>
-      <button data-view="questions" type="button">Questions</button>
+      <button data-view="room" class="on" type="button">الغرفة</button>
+      <button data-view="profile" type="button">ملفي</button>
+      <button data-view="questions" type="button">الأسئلة</button>
       <button data-view="log" type="button">السجل</button>
     </div>
     <div class="prayerbar" id="prayerBar" dir="rtl" style="display:none"></div>
@@ -1150,19 +1181,19 @@
 
     <div class="actions">
       <div class="modes" id="modes">
-        <button class="mode" data-mode="25" type="button"><b>25 min</b><span>+ 5 break</span></button>
-        <button class="mode sel" data-mode="50" type="button"><b>50 min</b><span>+ 10 break</span></button>
-        <button class="mode" data-mode="exam" type="button"><b>Exam mode</b><span>3 hours straight</span></button>
-        <button class="mode fmode" data-mode="focus" type="button"><b>Focus 50</b><span>الدردشة مقفولة</span></button>
-        <button class="mode rmode" data-mode="r10" type="button"><b>10 min</b><span>من غير بريك</span></button>
-        <button class="mode rmode" data-mode="r20" type="button"><b>20 min</b><span>من غير بريك</span></button>
-        <button class="mode rmode" data-mode="r30" type="button"><b>30 min</b><span>من غير بريك</span></button>
-        <button class="mode rmode" data-mode="r40" type="button"><b>40 min</b><span>من غير بريك</span></button>
+        <button class="mode" data-mode="25" type="button"><b>25 دقيقة</b><span>+ 5 راحة</span></button>
+        <button class="mode sel" data-mode="50" type="button"><b>50 دقيقة</b><span>+ 10 راحة</span></button>
+        <button class="mode" data-mode="exam" type="button"><b>وضع الامتحان</b><span>3 ساعات متواصلة</span></button>
+        <button class="mode fmode" data-mode="focus" type="button"><b>تركيز 50</b><span>الدردشة مقفولة</span></button>
+        <button class="mode rmode" data-mode="r10" type="button"><b>10 دقايق</b><span>من غير بريك</span></button>
+        <button class="mode rmode" data-mode="r20" type="button"><b>20 دقيقة</b><span>من غير بريك</span></button>
+        <button class="mode rmode" data-mode="r30" type="button"><b>30 دقيقة</b><span>من غير بريك</span></button>
+        <button class="mode rmode" data-mode="r40" type="button"><b>40 دقيقة</b><span>من غير بريك</span></button>
       </div>
       <div class="startwrap">
-        <select class="subj" id="subjSel" title="Subject"></select>
-        <button class="btn green startbtn" id="startBtn" type="button">▶ Start</button>
-        <button class="btn stopbtn" id="stopBtn" type="button" style="display:none">■ Stop</button>
+        <select class="subj" id="subjSel" title="المادة"></select>
+        <button class="btn green startbtn" id="startBtn" type="button">▶ ابدأ</button>
+        <button class="btn stopbtn" id="stopBtn" type="button" style="display:none">■ وقف</button>
       </div>
     </div>
     <div class="hint" id="modeHint" dir="rtl">لو وقفت قبل ما الجلسة تخلص، الوقت اللي عدّى بس هو اللي بيتحسب.</div>
@@ -1171,20 +1202,24 @@
 
     <div class="grid2">
       <div class="panel">
-        <h3><i data-i="chat"></i> Chat <span class="c" id="msgCount">0</span></h3>
+        <h3><i data-i="chat"></i> الشات <span class="c" id="msgCount">0</span></h3>
         <div class="chat">
           <div class="msgs" id="msgs"></div>
           <form id="msgForm" autocomplete="off">
-            <input id="msgInput" type="text" placeholder="Type a message…" maxlength="500">
-            <button class="btn green" type="submit">Send</button>
+            <input id="msgInput" type="text" placeholder="اكتب رسالة…" maxlength="500">
+            <button class="btn green" type="submit">ابعت</button>
           </form>
         </div>
       </div>
       <div class="panel">
-        <h3><i data-i="q"></i> Today&rsquo;s questions <span class="c" id="qCount">0</span></h3>
+        <h3><i data-i="q"></i> أسئلة النهاردة <span class="c" id="qCount">0</span></h3>
         <form class="qform" id="qForm" autocomplete="off">
-          <input id="qInput" type="text" placeholder="A question you don&rsquo;t get…" maxlength="300">
-          <button class="btn green" type="submit">Post</button>
+          <input id="qInput" type="text" placeholder="سؤال مش فاهمه…" maxlength="300">
+          <button class="qatt" type="button" data-qatt="qForm" title="صورة السؤال" aria-label="إضافة صورة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2l1.5-2h6.6l1.5 2H20v11.5H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+          </button>
+          <button class="btn green" type="submit">انشر</button>
+          <div class="qprev" data-qprev="qForm"></div>
         </form>
         <div class="qlist" id="qList"></div>
       </div>
@@ -1202,22 +1237,21 @@
       </div>
       <div style="margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <div class="nameedit" id="nameEdit">
-          <input id="nameIn" type="text" maxlength="24" placeholder="اسمك" aria-label="Your name" dir="auto">
+          <input id="nameIn" type="text" maxlength="24" placeholder="اسمك" aria-label="اسمك" dir="auto">
           <button class="btn sm green" id="nameSave" type="button">حفظ</button>
         </div>
         <div class="psw" id="profSw">
           <button type="button" data-pp="me">Hamza</button>
           <button type="button" data-pp="other">Mohamed Hany</button>
         </div>
-        <button class="btn sm" id="profPhotoBtn" type="button"><i data-i="cam"></i> Change photo</button>
-        <button class="btn sm" id="profReset" type="button" data-rst="1" data-lbl="تصفير اليوم">تصفير اليوم</button>
+        <button class="btn sm" id="profPhotoBtn" type="button"><i data-i="cam"></i> غيّر الصورة</button>
       </div>
     </div>
     <div class="kpis">
-      <div class="kpi"><div class="l">Hours today</div><div class="v g" id="kToday">0:00</div></div>
-      <div class="kpi"><div class="l">Longest streak</div><div class="v" id="kBest">0</div></div>
-      <div class="kpi"><div class="l">Weeks won</div><div class="v a" id="kWeeks">0</div></div>
-      <div class="kpi"><div class="l">Total hours</div><div class="v" id="kTotal">0:00</div></div>
+      <div class="kpi"><div class="l">ساعات النهاردة</div><div class="v g" id="kToday">0:00</div></div>
+      <div class="kpi"><div class="l">أطول سلسلة</div><div class="v" id="kBest">0</div></div>
+      <div class="kpi"><div class="l">أسابيع كسبتها</div><div class="v a" id="kWeeks">0</div></div>
+      <div class="kpi"><div class="l">مجموع الساعات</div><div class="v" id="kTotal">0:00</div></div>
     </div>
     <div id="trophyWrap" dir="rtl" style="margin-bottom:16px"></div>
     <div class="grid2">
@@ -1240,10 +1274,14 @@
   <!-- ================= QUESTIONS ================= -->
   <section id="view-questions" style="display:none">
     <div class="panel">
-      <h3><i data-i="q"></i> All questions <span class="c" id="qCount2">0</span></h3>
+      <h3><i data-i="q"></i> كل الأسئلة <span class="c" id="qCount2">0</span></h3>
       <form class="qform" id="qForm2" autocomplete="off">
-        <input id="qInput2" type="text" placeholder="Type a question and mark it unclear…" maxlength="300">
-        <button class="btn green" type="submit">Post question</button>
+        <input id="qInput2" type="text" placeholder="اكتب سؤال وعلّمه: مش فاهمه…" maxlength="300">
+        <button class="qatt" type="button" data-qatt="qForm2" title="صورة السؤال" aria-label="إضافة صورة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3.2l1.5-2h6.6l1.5 2H20v11.5H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        </button>
+        <button class="btn green" type="submit">انشر السؤال</button>
+        <div class="qprev" data-qprev="qForm2"></div>
       </form>
       <div class="qlist" id="qList2" style="max-height:none"></div>
     </div>
@@ -1272,7 +1310,7 @@
     <p class="asub" dir="rtl">سجل دخول بحسابك، والغرفة هتفتح على اسمك انت.</p>
     <button class="btn gbtn" id="googleBtn" type="button">
       <span class="gm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg></span>
-      Continue with Google
+      كمّل بحساب Google
     </button>
     <div class="aerr" id="authErr" dir="rtl"></div>
     <div class="aonce" dir="rtl"><span class="d"></span> دخول مرة واحدة · الجلسة بتفضل محفوظة على الجهاز ده</div>
@@ -1295,7 +1333,7 @@
       <li><b>Authentication</b> &rarr; <b>Get started</b> &rarr; <b>Sign-in method</b> &rarr; <b>Google</b> &rarr; <b>Enable</b> &rarr; اختار إيميل الدعم &rarr; <b>Save</b>.</li>
       <li><b>Authentication</b> &rarr; <b>Settings</b> &rarr; <b>Authorized domains</b> &rarr; <b>Add domain</b> &rarr; ضيف الدومين اللي فاتح منه الصفحة (لو فاتحها من ملف على الديسكتوب، جوجل مش هيشتغل - لازم لينك على النت).</li>
       <li><b>Realtime Database</b> &rarr; <b>Rules</b>: امسح اللي موجود والصق القواعد اللي جاية مع الملف &rarr; <b>Publish</b>.</li>
-      <li>افتح الصفحة تاني ودوس <b>Continue with Google</b>.</li>
+      <li>افتح الصفحة تاني ودوس <b>كمّل بحساب Google</b>.</li>
     </ol>
     <div class="warnbox" dir="rtl">القواعد هي اللي بتخلي قاعدة البيانات مقفولة: محدش يقرا أو يكتب غير الحسابين المسجلين.</div>
     <button class="btn green" id="setupOk" type="button">فهمت</button>
@@ -1303,6 +1341,8 @@
 </div>
 
 <input type="file" id="photoInput" accept="image/*" style="display:none">
+<input type="file" id="qPhotoInput" accept="image/*" style="display:none">
+<div class="qview" id="qView" dir="rtl"><img id="qViewImg" alt=""></div>
 <script>
 /* =====================================================================
    ⚙️  Settings &mdash; edit the line below only
@@ -1332,8 +1372,8 @@ const CONFIG = {
 /* ===================================================================== */
 
 const PEOPLE = {
-  hamza:   { id: "hamza",   name: "Hamza",        short: "Hamza",   ar: "حمزة",   sub: "Room owner" },
-  mohamed: { id: "mohamed", name: "Mohamed Hany", short: "Mohamed", ar: "محمد",   sub: "Your friend in the room" }
+  hamza:   { id: "hamza",   name: "Hamza",        short: "Hamza",   ar: "حمزة",   sub: "صاحب الغرفة" },
+  mohamed: { id: "mohamed", name: "Mohamed Hany", short: "Mohamed", ar: "محمد",   sub: "صاحبك في الغرفة" }
 };
 
 const MODES = {
@@ -1355,6 +1395,8 @@ const FLAME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
   '</svg>';
 
 const SUBJECTS = ["Physics","Chemistry","Math","Arabic","English","Reading"];
+/* subject names stay English, exactly as they are stored */
+function subjName(k) { return k || "Study"; }
 
 /* inline icons (no emoji, they render everywhere the same) */
 const ICO = {
@@ -1372,12 +1414,13 @@ const ICO = {
   snd:   '<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>',
   sndoff:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.6h3.1L12 5.6v12.8L7.1 14.4H4z"/><path d="M16 9.8l4.4 4.4M20.4 9.8L16 14.2"/></svg>',
   out:   '<svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4.4h3.6a1.7 1.7 0 0 1 1.7 1.7v11.8a1.7 1.7 0 0 1-1.7 1.7h-3.6"/><path d="M9.6 8.2 5.8 12l3.8 3.8"/><path d="M5.8 12h8.4"/></svg>',
+  tick:  '<svg class="ico tk" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
   flame: '<svg class="ico fl" viewBox="0 0 24 24"><path d="M13.4 2s.7 2.5.7 4.5c0 1.9-1.3 3.5-3.2 3.5-1.9 0-3.4-1.6-3.4-3.5l.03-.34C5.6 8.5 4.4 11.4 4.4 14.6c0 4.2 3.4 7.5 7.6 7.5s7.6-3.3 7.6-7.5c0-5-2.5-9.5-6.2-12.6z"/></svg>'
 };
 function paintSoundBtn() {
   const b = $("soundBtn"); if (!b) return;
   b.innerHTML = state.soundOn ? ICO.snd : ICO.sndoff;
-  b.title = state.soundOn ? "Sound on" : "Sound off";
+  b.title = state.soundOn ? "الصوت شغال" : "الصوت مقفول";
   b.setAttribute("aria-pressed", state.soundOn ? "true" : "false");
   b.style.color = state.soundOn ? "" : "var(--dim2)";
 }
@@ -1436,10 +1479,10 @@ function fmtArabicHours(sec) {      // 5 ساعات و15 دقيقة
   if (!r) return arHours(h);
   return arHours(h) + " و" + arMinutes(r);
 }
-function timeOfDay(ms) {            // 1:23 PM
+function timeOfDay(ms) {            // 1:23 م
   const d = new Date(ms);
   let h = d.getHours();
-  const ap = h >= 12 ? "PM" : "AM";
+  const ap = h >= 12 ? "م" : "ص";
   h = h % 12; if (h === 0) h = 12;
   return h + ":" + pad2(d.getMinutes()) + " " + ap;
 }
@@ -1732,6 +1775,9 @@ const state = {
   seenMsg: {},
   seenQ: {},
   seenSession: {},       // pid -> sessionId
+  qPhoto: {},            // form id -> staged question photo
+  qPhotoCache: {},       // question id -> data url
+  qPhotoLoading: {},
   offlineSince: 0,       // when the connection first dropped, for the calm banner
   seenEv: {},
   seededEvents: false,
@@ -1905,22 +1951,22 @@ function buildSeats() {
     card.innerHTML =
       '<div class="top">' +
         '<div class="who"><h2><span class="nm">' + p.name + '</span><span class="tb" style="display:none"></span><span class="lvchip" data-lv="0"></span></h2><p class="st" dir="rtl">—</p></div>' +
-        '<div class="pill i"><span class="d"></span><span class="pl">Away</span></div>' +
+        '<div class="pill i"><span class="d"></span><span class="pl">بره</span></div>' +
       '</div>' +
       '<div class="stage" data-state="idle">' + sceneSvg(pid) +
-        '<button class="cam" type="button" title="Upload your photo">' + ICO.cam + '</button>' +
+        '<button class="cam" type="button" title="صوّر صورتك">' + ICO.cam + '</button>' +
         '<button class="notebtn" type="button" title="مهام النهاردة">' + NOTE_ICO + '</button>' +
       '</div>' +
       '<div class="taskbox" dir="rtl"></div>' +
       '<div class="tgoal" dir="rtl"><span class="tgl">هدف النهاردة</span><span class="tgv empty">—</span><button class="tge" type="button">تعديل</button></div>' +
       '<div class="clock idle"><div class="t num">--:--</div><div class="cap" dir="rtl">—</div></div>' +
       '<div class="goal">' +
-        '<div class="row"><span class="glab">Today&rsquo;s goal</span><span class="gtar" data-tar="' + pid + '"></span><span class="gpc">0%</span></div>' +
+        '<div class="row"><span class="glab">هدف النهاردة</span><span class="gtar" data-tar="' + pid + '"></span><span class="gpc">0%</span></div>' +
         '<div class="bar"><i style="width:0%"></i></div>' +
       '</div>' +
       '<div class="stats">' +
-        '<div class="stat"><div class="l">' + ICO.clock + ' Today</div><div class="v today">0:00</div></div>' +
-        '<div class="stat"><div class="l">' + ICO.flame + ' In a row</div><div class="v streak">0 days</div><div class="restline" dir="rtl"></div></div>' +
+        '<div class="stat"><div class="l">' + ICO.clock + ' النهاردة</div><div class="v today">0:00</div></div>' +
+        '<div class="stat"><div class="l">' + ICO.flame + ' على التوالي</div><div class="v streak">0 days</div><div class="restline" dir="rtl"></div></div>' +
       '</div>' +
       '<div class="seatfoot">' +
         '<button class="cheerbtn" type="button">' + CHEER_ICO + '<span class="chtxt">شجعني</span></button>' +
@@ -1989,7 +2035,7 @@ function renderSeat(pid) {
   const isMe = pid === state.me;                 /* the signed-in account: actions */
   const isYou = !!state.me && pid === persp();    /* the point of view on screen: the "You" label */
   /* nobody is signed in yet: the shell shows, the names stay neutral */
-  if (e.nm) e.nm.textContent = state.me ? (isYou ? "You" : pname(pid)) : (pid === "hamza" ? "You" : "Your friend");
+  if (e.nm) e.nm.textContent = state.me ? (isYou ? "انت" : pname(pid)) : (pid === "hamza" ? "انت" : "صاحبك");
   const elapsed = s.status === "study" && s.startAt ? Math.max(0, (t - s.startAt) / 1000) : 0;
   const remainStudy = s.status === "study" ? Math.max(0, s.plannedSec - elapsed) : 0;
   const remainBreak = s.status === "break" && s.breakEndAt ? Math.max(0, (s.breakEndAt - t) / 1000) : 0;
@@ -2003,7 +2049,7 @@ function renderSeat(pid) {
   if (s.status === "study") {
     e.pill.className = "pill s";
     const isRead = !!(MODES[s.mode] && MODES[s.mode].read);
-    e.pillTxt.textContent = isRead ? "Reading" : "Studying";
+    e.pillTxt.textContent = isRead ? "قراءة" : "مذاكرة";
     e.st.textContent = isRead ? "قاعد يقرا دلوقتي" : (s.mode === "exam" ? "وضع امتحان · 3 ساعات" : "ماسك مذاكرة دلوقتي");
     e.clock.className = "clock";
     e.clockT.dir = "ltr";
@@ -2012,7 +2058,7 @@ function renderSeat(pid) {
     e.cap.textContent = isRead ? "وقت قراءة" : "وقت دراسة";
   } else if (s.status === "break") {
     e.pill.className = "pill b";
-    e.pillTxt.textContent = "On break";
+    e.pillTxt.textContent = "بريك";
     e.st.textContent = "واخد بريك دلوقتي";
     e.clock.className = "clock";
     e.clockT.dir = "ltr";
@@ -2023,7 +2069,7 @@ function renderSeat(pid) {
     const here = isMe || isPresent(pid);
     e.pill.className = "pill " + (here ? "p" : "i");
     e.pillTxt.textContent = here ? "نشط" : "بره";
-    e.st.textContent = isMe ? "اضغط Start وابدأ مذاكرة"
+    e.st.textContent = isMe ? "دوس ابدأ وابدأ مذاكرة"
       : (here ? "قاعد في الغرفة بس مش بيذاكر" : "قاعد برا الغرفة دلوقتي");
     e.clock.className = "clock idle";
     const nm = state.me ? (isYou ? "" : pname(pid)) : "";
@@ -2045,10 +2091,10 @@ function renderSeat(pid) {
     e.gtar.title = isMe ? "عدّل هدف اليوم" : "";
   }
   e.today.textContent = fmtHM(live);
-  e.streak.textContent = daysEn(personalStreak(pid));
+  e.streak.textContent = arDays(personalStreak(pid));
 
   const tr = trophiesOf(pid).length;
-  if (tr > 0) { e.tb.style.display = "inline-block"; e.tb.textContent = "🏆 " + tr; }
+  if (tr > 0) { e.tb.style.display = "inline-block"; e.tb.textContent = tr + " جايزة"; }
   else { e.tb.style.display = "none"; }
 
   setPhoto(pid, state.photoCache[pid] && state.photoCache[pid].data);
@@ -2061,8 +2107,8 @@ function renderButtons() {
   const studying = s.status === "study", breaking = s.status === "break";
   $("startBtn").style.display = (studying || breaking) ? "none" : "inline-flex";
   $("stopBtn").style.display = (studying || breaking) ? "inline-flex" : "none";
-  $("stopBtn").textContent = breaking ? "✓ Break done" : "■ Stop";
-  $("startBtn").textContent = "▶ Start";
+  $("stopBtn").textContent = breaking ? "✓ البريك خلص" : "■ وقف";
+  $("startBtn").textContent = "▶ ابدأ";
   document.querySelectorAll("#modes .mode").forEach(function (b) {
     b.classList.toggle("sel", b.dataset.mode === state.mode);
     b.disabled = studying || breaking;
@@ -2209,12 +2255,62 @@ async function endBreak() {
   renderAll();
 }
 
+/* a finished session is never lost: if the write cannot land it waits on the
+   device and goes in by itself once the connection is back */
+function pendingLogs() {
+  try { return JSON.parse(localStorage.getItem("studyroom.pendingLogs") || "{}"); } catch (e) { return {}; }
+}
+function savePendingLogs(q) {
+  try {
+    if (Object.keys(q).length) localStorage.setItem("studyroom.pendingLogs", JSON.stringify(q));
+    else localStorage.removeItem("studyroom.pendingLogs");
+  } catch (e) {}
+}
+function holdPendingLog(pid, id, entry) {
+  const q = pendingLogs();
+  q[id] = { pid: pid, entry: entry };
+  savePendingLogs(q);
+}
+function dropPendingLog(id) {
+  const q = pendingLogs();
+  if (q[id]) { delete q[id]; savePendingLogs(q); }
+}
+function pendingInto(logs) {
+  const q = pendingLogs();
+  Object.keys(q).forEach(function (id) {
+    const it = q[id];
+    if (!it || !it.entry) return;
+    logs[it.pid] = logs[it.pid] || {};
+    logs[it.pid][id] = it.entry;
+  });
+  return logs;
+}
+async function flushPendingLogs() {
+  if (state._flushing) return;
+  const q = pendingLogs();
+  const ids = Object.keys(q);
+  if (!ids.length) return;
+  state._flushing = true;
+  try {
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i], it = q[id];
+      if (!it || !it.entry) { delete q[id]; savePendingLogs(q); continue; }
+      try { await fput("logs/" + it.pid + "/" + id, it.entry); }
+      catch (e) { break; }
+      delete q[id];
+      savePendingLogs(q);
+    }
+  } finally { state._flushing = false; }
+}
+
 async function finishSession(how) {
   const s = seat(state.me);
   if (s.status !== "study") return;
   const planned = s.plannedSec || 0;
   const elapsed = Math.max(0, (nowMs() - (s.startAt || nowMs())) / 1000);
-  const actualSec = how === "complete" ? planned : Math.min(planned, Math.round(elapsed));
+  /* stopped early: credit the time he actually sat, even if it ran past the plan
+     (a backgrounded tab can miss the timer), never less than the plan when it completed */
+  const actualSec = how === "complete" ? Math.max(planned, Math.round(elapsed)) : Math.max(0, Math.round(elapsed));
   const today = dayKey();
   const yest = yesterdayKey();
   let todaySec = (s.day === today ? s.todaySec : 0) + actualSec;
@@ -2248,11 +2344,20 @@ async function finishSession(how) {
     lastSubject: entry.subject
   };
   seatMutate(patch);
+  const logId = uid();
+  /* the day counts it immediately, even before the write lands */
+  state.logs = state.logs || {};
+  state.logs[state.me] = state.logs[state.me] || {};
+  state.logs[state.me][logId] = entry;
   try {
-    await fput("logs/" + state.me + "/" + uid(), entry);
+    await fput("logs/" + state.me + "/" + logId, entry);
     await fpatch("seats/" + state.me, patch);
     state.online = true;
-  } catch (e) { state.online = false; }
+    dropPendingLog(logId);
+  } catch (e) {
+    state.online = false;
+    holdPendingLog(state.me, logId, entry);
+  }
   if (how === "complete") {
     playEndSound();
     toast("خلصت " + fmtMinutes(actualSec) + " مذاكرة", "green");
@@ -2353,10 +2458,27 @@ function qList() {
     .filter(function (q) { return q.text; })
     .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
 }
+function paintQPhoto(formId) {
+  const box = document.querySelector('[data-qprev="' + formId + '"]');
+  const btn = document.querySelector('[data-qatt="' + formId + '"]');
+  const data = (state.qPhoto || {})[formId] || "";
+  if (btn) btn.classList.toggle("has", !!data);
+  if (!box) return;
+  if (!data) { box.className = "qprev"; box.innerHTML = ""; return; }
+  box.className = "qprev on";
+  box.innerHTML = '<img src="' + data + '" alt=""><button class="x" type="button">شيل الصورة</button>';
+  box.querySelector(".x").addEventListener("click", function () {
+    state.qPhoto[formId] = "";
+    paintQPhoto(formId);
+  });
+}
 function renderQuestions() {
   const all = qList();
   const open = all.filter(function (q) { return !q.done; });
-  const sig = all.map(function (q) { return q.id + (q.done ? "1" : "0"); }).join(",");
+  const sig = all.map(function (q) {
+    return q.id + (q.done ? "1" : "0") + (q.photoTs ? "p" : "") + (state.qPhotoCache[q.id] ? "c" : "");
+  }).join(",");
+  all.forEach(function (q) { if (q.photoTs && !state.qPhotoCache[q.id]) loadQuestionPhoto(q.id); });
   $("qCount").textContent = open.length;
   $("qCount2").textContent = open.length;
 
@@ -2364,7 +2486,7 @@ function renderQuestions() {
   const chips = Object.keys(PEOPLE).map(function (pid) {
     const mine = open.filter(function (q) { return q.from === pid; })[0];
     if (!mine) return "";
-    return '<div class="qchip" dir="rtl" data-view-jump="questions">' + ICO.q + ' <b>' + pname(pid) + ' عنده سؤال</b> <span class="t" dir="auto">' + esc(mine.text) + "</span></div>";
+    return '<div class="qchip" dir="rtl" data-view-jump="questions">' + ICO.q + ' <b>' + pname(pid) + ' عنده سؤال</b> <span class="t" dir="auto">' + esc(mine.text || (mine.photoTs ? "صورة سؤال" : "")) + "</span></div>";
   }).join("");
   if (strip.getAttribute("data-sig") !== chips) {
     strip.setAttribute("data-sig", chips);
@@ -2394,9 +2516,28 @@ function renderQuestions() {
         r.innerHTML = q.done ? '<span class="tag" style="color:#a7d8c4;background:rgba(52,185,138,0.072);border-color:rgba(52,185,138,0.18)">اتجاوب</span>'
                              : '<span class="tag">مش فاهمه</span>';
         head.appendChild(l); head.appendChild(r);
-        const t = document.createElement("div");
-        t.className = "qt"; t.dir = "auto"; t.textContent = q.text;
-        d.appendChild(head); d.appendChild(t);
+        if (q.text) {
+          const t = document.createElement("div");
+          t.className = "qt"; t.dir = "auto"; t.textContent = q.text;
+          d.appendChild(head); d.appendChild(t);
+        } else {
+          d.appendChild(head);
+        }
+        const cached = q.photoTs ? state.qPhotoCache[q.id] : null;
+        if (cached) {
+          const ph = document.createElement("div");
+          ph.className = "qthumb";
+          const im = document.createElement("img");
+          im.src = cached; im.alt = ""; im.loading = "lazy";
+          im.addEventListener("click", function () { openQView(cached); });
+          ph.appendChild(im);
+          d.appendChild(ph);
+        } else if (q.photoTs) {
+          const ph = document.createElement("div");
+          ph.className = "qthumb";
+          ph.innerHTML = '<div class="empty" style="margin:0;padding:8px">بتحميل الصورة…</div>';
+          d.appendChild(ph);
+        }
         const btn = document.createElement("button");
         btn.className = "btn sm ghost";
         btn.type = "button";
@@ -2414,13 +2555,21 @@ function esc(s) {
     return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
   });
 }
-async function askQuestion(text) {
+async function askQuestion(text, photo) {
   text = (text || "").trim();
-  if (!text) return null;
+  if (!text && !photo) return null;
   if (!configured()) { toast("لازم تحط رابط الداتابيز الأول", "amber"); return null; }
   if (!state.me) return null;
   const id = "q" + uid();
+  let photoTs = 0;
+  if (photo) {
+    photoTs = nowMs();
+    state.qPhotoCache[id] = photo;
+    try { await papi("q-" + id, "PUT", { data: photo, ts: photoTs }); }
+    catch (e) { photoTs = 0; delete state.qPhotoCache[id]; toast("الصورة مش اترفعت · السؤال هينشر من غيرها", "amber"); }
+  }
   const obj = { from: state.me, text: text.slice(0, 300), ts: nowMs(), done: false };
+  if (photoTs) obj.photoTs = photoTs;
   state.room.questions = state.room.questions || {};
   state.room.questions[id] = obj;
   state.seenQ[id] = 1;
@@ -2458,6 +2607,29 @@ function fileToSquare(file, size, cb) {
   };
   fr.readAsDataURL(file);
 }
+/* fit the long side into maxSide and hand back a jpeg data url */
+function fileToFit(file, maxSide, quality, cb) {
+  const fr = new FileReader();
+  fr.onerror = function () { cb(null); };
+  fr.onload = function () {
+    const img = new Image();
+    img.onerror = function () { cb(null); };
+    img.onload = function () {
+      try {
+        const k = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * k));
+        const h = Math.max(1, Math.round(img.height * k));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL("image/jpeg", quality || 0.7));
+      } catch (e) { cb(null); }
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
 async function uploadPhoto(file) {
   return new Promise(function (resolve) {
     fileToSquare(file, 420, async function (dataUrl) {
@@ -2489,6 +2661,27 @@ async function loadPhotos() {
     });
     renderAll();
   } catch (e) {}
+}
+async function loadQuestionPhoto(id) {
+  if (!id || state.qPhotoLoading[id]) return;
+  state.qPhotoLoading[id] = 1;
+  try {
+    const ph = await papi("q-" + id);
+    if (ph && ph.data) { state.qPhotoCache[id] = ph.data; state.lastQRender = ""; renderQuestions(); }
+  } catch (e) {}
+  state.qPhotoLoading[id] = 0;
+}
+function openQView(src) {
+  const v = $("qView"), im = $("qViewImg");
+  if (!v || !im) return;
+  im.src = src;
+  v.classList.add("on");
+}
+function closeQView() {
+  const v = $("qView"), im = $("qViewImg");
+  if (!v) return;
+  v.classList.remove("on");
+  if (im) im.src = "";
 }
 async function loadPhoto(pid) {
   try {
@@ -2589,7 +2782,7 @@ function aggregateWeeks(logs) {
 async function refreshWeeks() {
   if (!configured() || !state.me) return;
   try {
-    const logs = (await fget("logs")) || {};
+    const logs = pendingInto((await fget("logs")) || {});
     state.logs = logs;
     state.logsLoaded = true;
     const weeks = aggregateWeeks(logs);
@@ -2772,12 +2965,12 @@ function renderH2H() {
   const other = otherOf(me);
   const na = $("h2hNA"), nb = $("h2hNB");
   if (!state.me) {
-    if (na) na.textContent = "You";
-    if (nb) nb.textContent = "Friend";
+    if (na) na.textContent = "انت";
+    if (nb) nb.textContent = "صاحبك";
     a.textContent = 0; b.textContent = 0; a.className = ""; b.className = "";
     return;
   }
-  if (na) na.textContent = "You";
+  if (na) na.textContent = "انت";
   if (nb) nb.textContent = shortName(other);
   const mine = c[me] || 0, theirs = c[other] || 0;
   a.textContent = mine;
@@ -3219,7 +3412,6 @@ function renderProfile() {
     if (target) b.textContent = pname(target);
   });
   $("profPhotoBtn").style.display = isMe ? "inline-flex" : "none";
-  if ($("profReset")) $("profReset").style.display = isMe ? "inline-flex" : "none";
   const ne = $("nameEdit");
   if (ne) {
     const canEdit = isMe && !!state.me;
@@ -3266,10 +3458,10 @@ function renderProfile() {
   });
   const order = Object.keys(bySubj).sort(function (a, b) { return bySubj[b] - bySubj[a]; });
   const tags = order.map(function (k) {
-    return '<span class="stag" dir="auto">' + esc(k) + " <b>" + fmtHM(bySubj[k]) + "</b></span>";
+    return '<span class="stag" dir="auto">' + esc(subjName(k)) + " <b>" + fmtHM(bySubj[k]) + "</b></span>";
   }).join("");
   const todayLine = Object.keys(todaySubj).length
-    ? '<div style="font-size:11.5px;color:var(--dim2);margin-top:8px">النهاردة: ' + esc(Object.keys(todaySubj).join(" · ")) + "</div>"
+    ? '<div style="font-size:11.5px;color:var(--dim2);margin-top:8px">النهاردة: ' + esc(Object.keys(todaySubj).map(subjName).join(" · ")) + "</div>"
     : '<div style="font-size:11.5px;color:var(--dim2);margin-top:8px">مفيش جلسات النهاردة</div>';
   $("subjTags").innerHTML = (tags || '<div class="empty">مفيش مواد مسجلة لسه</div>') + todayLine;
 
@@ -3280,8 +3472,9 @@ function renderProfile() {
   } else {
     rows.slice(0, 40).forEach(function (r) {
       const tr = document.createElement("tr");
-      const c1 = document.createElement("td"); c1.className = "n"; c1.dir = "ltr"; c1.textContent = timeOfDay(r.ts) + " · " + (r.day || "");
-      const c2 = document.createElement("td"); c2.dir = "auto"; c2.textContent = r.subject || "Study";
+      const c1 = document.createElement("td"); c1.className = "n";
+      c1.innerHTML = '<span class="sdt" dir="ltr">' + esc(r.day || dayKey(r.ts)) + '</span><span class="stm" dir="auto">' + timeOfDay(r.ts) + "</span>";
+      const c2 = document.createElement("td"); c2.dir = "auto"; c2.textContent = subjName(r.subject);
       const c3 = document.createElement("td");
       c3.innerHTML = '<span dir="ltr">' + esc(MODES[r.mode] ? MODES[r.mode].label : (r.mode || "")) + "</span>" + (r.endedBy === "stopped" ? " · وقفت بدري" : "");
       const c4 = document.createElement("td"); c4.className = "n"; c4.textContent = fmtMinutes(r.actualSec || 0);
@@ -3336,8 +3529,8 @@ function renderTrophies(pid) {
 /* ================= history log ================= */
 function enDate(day) {
   try {
-    const f = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric", timeZone: "Africa/Cairo" });
-    return f.format(new Date(day + "T12:00:00Z")).replace(",", "");
+    const f = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" });
+    return f.format(new Date(day + "T12:00:00Z")).replace(/[،,]/g, "");
   } catch (e) { return day; }
 }
 function dayEntries(pid, day) {
@@ -3363,6 +3556,40 @@ function logDays() {
   }
   return days;
 }
+/* ---------- the السجل summary line: one scannable row per person ---------- */
+function chipTime(sec) {
+  const m = Math.round((sec || 0) / 60);
+  if (m <= 0) return "—";
+  if (m < 60) return m + " د";
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + " س" + (r ? " " + r + " د" : "");
+}
+function akChip(label, a) {
+  if (a.done) return '<span class="lsm ok"><b>' + label + "</b><i>" + ICO.tick + "</i></span>";
+  if (!a.touched) return '<span class="lsm none"><b>' + label + '</b><i>—</i></span>';
+  const parts = [];
+  if (a.said) parts.push("قال " + a.said);
+  if (a.skip) parts.push("خطّى " + a.skip);
+  return '<span class="lsm mid"><b>' + label + "</b><i>" + parts.join(" · ") + "</i></span>";
+}
+function adhkarSummary(pid, day) {
+  const all = ((state.room.adhkar || {})[pid] || {})[day] || {};
+  const out = {};
+  ["morning", "evening"].forEach(function (kind) {
+    const r = all[kind] || {};
+    const K = ADHKAR_KINDS[kind];
+    const list = K.list() || [];
+    const said = r.said || 0, skip = r.skip || 0;
+    const sk = (Array.isArray(r.sk) ? r.sk : []).map(function (ix) {
+      const it = list[ix];
+      return it ? (it.title || "") : "";
+    }).filter(Boolean);
+    out[kind] = { label: K.label, total: list.length, said: said, skip: skip,
+      done: !!(r.done && !skip), touched: !!(said || skip || r.done), sk: sk };
+  });
+  return out;
+}
+
 function renderLog() {
   const list = $("logList"); if (!list) return;
   const days = logDays();
@@ -3405,35 +3632,53 @@ function renderLog() {
   list.innerHTML = days.slice(0, shown).map(function (day) {
     const blocks = Object.keys(PEOPLE).map(function (pid) {
       const rows = dayEntries(pid, day);
-      const aks = adhkarMarks(pid, day);
+      const ak = adhkarSummary(pid, day);
       const prs = prayerMarks(pid, day);
+      const name = pname(pid);
+
+      let study = 0, read = 0;
+      rows.forEach(function (r) {
+        const v = r.actualSec || 0;
+        if (r.subject === "Reading") read += v; else study += v;
+      });
+      const prayed = prs.filter(function (x) { return x.ans === "yes"; }).length;
+
+      /* one total for the calendar day, then reading, adhkar, prayers */
+      const total = '<span class="lv"><em>المذاكرة</em>' + chipTime(study) + "</span>";
+      let sum = '<div class="lsum">';
+      sum += '<span class="lsm' + (read ? " rd" : " none") + '"><b>القراءة</b><i>' + chipTime(read) + "</i></span>";
+      sum += akChip("أذكار الصباح", ak.morning);
+      sum += akChip("أذكار المساء", ak.evening);
+      sum += '<span class="lsm' + (prs.length && prayed === 5 ? " ok" : (prs.length ? " mid" : " none")) +
+             '"><b>الصلوات</b><i>' + (prs.length ? prayed + "/5" : "—") + "</i></span>";
+      sum += "</div>";
+
+      const subj = {};
+      rows.forEach(function (r) { const k = r.subject || "Study"; subj[k] = (subj[k] || 0) + (r.actualSec || 0); });
+      const subjList = Object.keys(subj).sort(function (a, b) { return subj[b] - subj[a]; })
+        .map(function (k) { return esc(subjName(k)); }).join(" · ");
+
+      /* what was skipped is the only detail the summary line cannot carry */
+      const skips = [];
+      ["morning", "evening"].forEach(function (k) {
+        if (!ak[k].sk.length) return;
+        skips.push('<div class="akrow"><span class="lask" dir="auto">' + esc(ak[k].label + " · اتخطى: " + ak[k].sk.join(" · ")) + "</span></div>");
+      });
+      const akDetail = skips.length ? '<div class="ladh">' + skips.join("") + "</div>" : "";
+
       const prHtml = prs.length ? '<div class="lpr">' + prs.map(function (x) {
         return '<span class="lprc ' + (x.ans === "yes" ? "ok" : "no") + '" dir="auto">' +
           esc(x.name) + " · " + (x.ans === "yes" ? "صلى" : "مصلتش") + "</span>";
       }).join("") + "</div>" : "";
-      const akHtml = aks.length ? '<div class="ladh">' + aks.map(function (x) {
-        return '<div class="akrow"><span class="lachip" dir="auto">' + esc(x.main) + "</span>" +
-          (x.sk.length ? '<span class="lask" dir="auto">اتخطى: ' + esc(x.sk.join(" · ")) + "</span>" : "") +
-          "</div>";
-      }).join("") + "</div>" : "";
-      const sec = rows.reduce(function (a, r) { return a + (r.actualSec || 0); }, 0);
-      const subj = {};
-      rows.forEach(function (r) { const k = r.subject || "Study"; subj[k] = (subj[k] || 0) + (r.actualSec || 0); });
-      const chips = Object.keys(subj).sort(function (a, b) { return subj[b] - subj[a]; })
-        .map(function (k) { return '<span class="lchip" dir="auto">' + esc(k) + "</span>"; }).join("");
-      const name = pname(pid);
-      if (!rows.length) {
-        if (!aks.length && !prs.length) {
-          return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
-            '</span><span class="lv">مفيش مذاكرة</span></div></div>';
-        }
+
+      const anyAk = ak.morning.touched || ak.evening.touched;
+      if (!rows.length && !anyAk && !prs.length) {
         return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
-          '</span><span class="lv">مفيش مذاكرة</span></div>' + prHtml + akHtml + "</div>";
+          '</span><span class="lv">مفيش حاجة النهاردة</span></div></div>';
       }
-      return '<div class="luser"><div class="lrow1"><span class="ln">' + esc(name) +
-        '</span><span class="lv">' + fmtArabicHours(sec) + "</span></div>" +
-        '<div class="ls">' + sessionsWord(rows.length) + "</div>" +
-        '<div class="lchips">' + chips + "</div>" + prHtml + akHtml + "</div>";
+      return '<div class="luser"><div class="lrow1"><span class="ln">' + esc(name) + "</span>" + total + "</div>" +
+        sum + '<div class="ls">' + (rows.length ? sessionsWord(rows.length) + (subjList ? " · " + subjList : "") : "مفيش مذاكرة") + "</div>" +
+        akDetail + prHtml + "</div>";
     }).join("");
     const w = wins[day];
     const win = w ? '<span class="lwin">كسب ميدالية الأسبوع: ' + esc(pname(w)) + "</span>" : "";
@@ -3650,6 +3895,7 @@ async function poll() {
       adhkar: room.adhkar || {}, prayers: room.prayers || {}, presence: room.presence || {}
     };
     markOnline();
+    flushPendingLogs();
     state.lastPoll = Date.now();
     detectChanges(prev);
     renderAll();
@@ -3725,7 +3971,7 @@ function paintHdrSw() {
   const cur = persp();
   sw.querySelectorAll("button").forEach(function (b) {
     const target = b.dataset.pp === "other" ? other : me;
-    b.textContent = target ? shortName(target) : (b.dataset.pp === "other" ? "Friend" : "You");
+    b.textContent = target ? shortName(target) : (b.dataset.pp === "other" ? "صاحبك" : "انت");
     b.classList.toggle("on", !!me && target === cur);
   });
 }
@@ -3873,7 +4119,7 @@ async function authResume() {
       try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {}
       /* the SDK or the network hiccuped: keep the saved session so the next load can resume it */
       if (saved && saved.sdk && saved.uid) {
-        authError("مش قادر أوصل لجوجل دلوقتي · جرب تاني بعد لحظة، أو دوس Continue with Google");
+        authError("مش قادر أوصل لجوجل دلوقتي · جرب تاني بعد لحظة، أو دوس «كمّل بحساب Google»");
         return false;
       }
     }
@@ -3912,20 +4158,39 @@ function wire() {
     $(formId).addEventListener("submit", function (e) {
       e.preventDefault();
       const v = $(inputId).value;
+      const photo = state.qPhoto[formId] || "";
       $(inputId).value = "";
-      askQuestion(v);
+      state.qPhoto[formId] = "";
+      paintQPhoto(formId);
+      askQuestion(v, photo);
     });
   }
   bindQ("qForm", "qInput");
   bindQ("qForm2", "qInput2");
 
+  let qPhotoFor = "";
+  document.querySelectorAll("[data-qatt]").forEach(function (b) {
+    b.addEventListener("click", function () { qPhotoFor = b.getAttribute("data-qatt"); $("qPhotoInput").click(); });
+  });
+  $("qPhotoInput").addEventListener("change", function () {
+    const f = this.files && this.files[0];
+    const formId = qPhotoFor;
+    this.value = "";
+    if (!f || !formId) return;
+    fileToFit(f, 1000, 0.7, function (dataUrl) {
+      if (!dataUrl) { toast("مش عارف أقرا الصورة دي، جرّب صورة تانية", "amber"); return; }
+      state.qPhoto[formId] = dataUrl;
+      paintQPhoto(formId);
+    });
+  });
+  const qv = $("qView");
+  if (qv) qv.addEventListener("click", closeQView);
   $("photoInput").addEventListener("change", function () {
     const f = this.files && this.files[0];
     if (f) uploadPhoto(f);
     this.value = "";
   });
   $("profPhotoBtn").addEventListener("click", function () { $("photoInput").click(); });
-  if ($("profReset")) $("profReset").addEventListener("click", function () { resetTap(this); });
   document.querySelectorAll("#profSw button, #hdrSw button").forEach(function (b) {
     b.addEventListener("click", function () {
       if (!state.me) return;
@@ -4835,8 +5100,7 @@ function renderPrayer() {
   box.setAttribute("data-sig", sig);
   box.innerHTML =
     '<div class="ak-h"><span class="ak-k">الصلاة</span><span class="ak-sub">' + esc(name) + " · " + hhmm(run.ms) + "</span>" +
-      (total > 1 ? "<b>" + pos + " من " + total + "</b>" : "") +
-      '<button class="ak-rst" type="button" data-rst="1" data-lbl="تصفير">تصفير</button></div>' +
+      (total > 1 ? "<b>" + pos + " من " + total + "</b>" : "") + "</div>" +
     '<div class="ak-t"><div class="ak-tt">' + esc(name) + (run.early ? " قرّب" : " أذن") + "</div>" +
       '<div class="ak-tx">صليت ولا مصلتش؟</div></div>' +
     '<div class="ak-f"><span class="ak-n">' + (run.early ? "لسه شوية على الأذان" : "أذن خلاص") + "</span>" +
@@ -4867,61 +5131,6 @@ setInterval(function () {
   } catch (e) {}
 }, 20000);
 /* ---------- reset today's adhkar + prayer answers for the signed-in person ---------- */
-function resetButtons() {
-  Array.prototype.forEach.call(document.querySelectorAll("[data-rst]"), function (b) {
-    b.classList.remove("arm");
-    b.textContent = b.getAttribute("data-lbl") || "تصفير";
-  });
-}
-function doResetToday() {
-  const pid = state.me;
-  if (!pid) return;
-  const day = dayKey(nowMs());
-  /* adhkar + prayers */
-  try {
-    if (state.room.adhkar && state.room.adhkar[pid]) delete state.room.adhkar[pid][day];
-    if (state.room.prayers && state.room.prayers[pid]) delete state.room.prayers[pid][day];
-  } catch (e) {}
-  state.adhkarFloor = {}; state.adhkarDone = {}; state.prayerSeq = null;
-  closeAdhkar(); closePrayer();
-  resetButtons();
-  fdel("adhkar/" + pid + "/" + day).catch(function () { state.online = false; });
-  fdel("prayers/" + pid + "/" + day).catch(function () { state.online = false; });
-
-  /* today's sessions: the log entries go, and any session running now stops.
-     the streak and lastStudyDay are deliberately left alone. */
-  const per = (state.logs || {})[pid] || {};
-  Object.keys(per).forEach(function (id) {
-    const r = per[id] || {};
-    const d = r.day || (r.ts ? dayKey(r.ts) : "");
-    if (d !== day) return;
-    delete per[id];
-    fdel("logs/" + pid + "/" + id).catch(function () { state.online = false; });
-  });
-  const raw = (state.room.seats || {})[pid];
-  if (raw) {
-    raw.status = "idle"; raw.sessionId = null; raw.startAt = null; raw.breakEndAt = null;
-    raw.todaySec = 0; raw.day = day; raw.lastSessionSec = 0; raw.lastSessionAt = 0;
-  }
-  fpatch("seats/" + pid, { status: "idle", sessionId: null, startAt: null, breakEndAt: null,
-                           todaySec: 0, day: day, lastSessionSec: 0, lastSessionAt: 0 })
-    .catch(function () { state.online = false; });
-
-  toast("اتصفّر · ابدأ مذاكرة", "green");
-  try { renderAll(); } catch (e) {}
-  setTimeout(function () { try { refreshWeeks(); } catch (e) {} }, 400);
-}
-function resetTap(btn) {
-  const now = Date.now();
-  if (state.resetArm && now - state.resetArm < 5000) { state.resetArm = 0; doResetToday(); return; }
-  resetButtons();
-  state.resetArm = now;
-  if (btn) { btn.classList.add("arm"); btn.textContent = "متأكد؟"; }
-  clearTimeout(state._rstT);
-  state._rstT = setTimeout(function () {
-    if (state.resetArm && Date.now() - state.resetArm >= 4800) { state.resetArm = 0; resetButtons(); }
-  }, 5000);
-}
 function prayerMarks(pid, day) {
   const rec = prayerRec(pid, day);
   const out = [];
@@ -5086,8 +5295,7 @@ function renderAdhkar() {
   box.innerHTML =
     '<div class="ak-h"><span class="ak-k">' + K.label + "</span>" +
       '<span class="ak-sub">' + K.sub() + "</span>" +
-      '<b>' + (rec.i + 1) + " من " + list.length + "</b>" +
-      '<button class="ak-rst" type="button" data-rst="1" data-lbl="تصفير">تصفير</button></div>' +
+      '<b>' + (rec.i + 1) + " من " + list.length + "</b>" + "</div>" +
     '<div class="ak-t"><div class="ak-tt">' + esc(item.title || "") + "</div>" +
       '<div class="ak-tx">' + esc(item.text || "") + "</div></div>" +
     '<div class="ak-f"><span class="ak-n">التكرار: ' + need + "</span>" +
@@ -5391,8 +5599,6 @@ function initFeatures() {
         if (card) commitTarEdit(card.dataset.pid);
         return;
       }
-      const rst = t.closest ? t.closest("[data-rst]") : null;
-      if (rst) { resetTap(rst); return; }
       const pab = t.closest ? t.closest("[data-pa]") : null;
       if (pab) { answerPrayer(pab.getAttribute("data-pa")); return; }
       const akb = t.closest ? t.closest("[data-ak]") : null;
@@ -5454,7 +5660,7 @@ function boot() {
   const sel = $("subjSel");
   SUBJECTS.forEach(function (s) {
     const o = document.createElement("option");
-    o.value = s; o.textContent = s;
+    o.value = s; o.textContent = subjName(s);
     sel.appendChild(o);
   });
   sel.value = "Physics";
