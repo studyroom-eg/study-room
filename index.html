@@ -306,6 +306,9 @@
   .psw button:hover{color:var(--txt)}
 
   /* ---------- nav ---------- */
+  .navrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:nowrap}
+  .navrow .nav{margin-bottom:0}
+  .navrow .prayerbar{margin-bottom:0}
   .nav{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;padding:4px;border-radius:14px;width:fit-content;
     background:linear-gradient(180deg,#0b1211,#070c0b);border:1px solid var(--line2);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 30px -26px rgba(0,0,0,.95)}
@@ -469,6 +472,45 @@
   @media (hover:hover) and (pointer:fine){ .gtar.mine:hover{color:#fff;background:#131f1c;border-color:rgba(52,185,138,.3)} }
   .challenge .cb{display:flex;gap:8px}
   .challenge .tbn{font-size:12px;font-weight:700;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
+  /* adhkar sits on the drawn desk, not over the whole page */
+  .adhkarbox{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:12px 13px;
+    border-radius:14px;background:linear-gradient(180deg,rgba(9,15,14,.94),rgba(6,10,9,.96));
+    backdrop-filter:blur(3px);border:1px solid rgba(52,185,138,.26);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -30px rgba(0,0,0,.9)}
+  .adhkarbox .ak-h{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#8ea39c;font-weight:700}
+  .adhkarbox .ak-h .ak-sub{flex:1 1 auto;font-size:9.5px;color:#7f948d}
+  .adhkarbox .ak-k{font-size:10.5px;font-weight:800;color:#062018;border-radius:999px;padding:2px 10px;
+    background:linear-gradient(180deg,#41d29e,#2ea87c);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .adhkarbox .ak-h b{font-size:10px;font-weight:800;color:#9ff0cc;background:rgba(52,185,138,.14);
+    border:1px solid rgba(52,185,138,.24);border-radius:999px;padding:1px 8px}
+  .adhkarbox .ak-t{flex:1 1 auto;overflow:auto;text-align:center;padding:2px 4px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .adhkarbox .ak-tt{font-size:11px;font-weight:800;color:#9ff0cc;letter-spacing:.2px}
+  .adhkarbox .ak-tx{font-size:12.5px;line-height:1.85;color:#e7f3ee}
+  .adhkarbox .ak-p{font-size:10.5px;font-weight:800;color:#9ff0cc;background:rgba(52,185,138,.12);
+    border:1px solid rgba(52,185,138,.24);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+  .adhkarbox .ak-f{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .adhkarbox .ak-n{font-size:10px;color:#8ea39c}
+  .adhkarbox .ak-b{font-family:inherit;font-size:12px;font-weight:800;color:#062018;cursor:pointer;border:0;
+    border-radius:10px;padding:7px 22px;background:linear-gradient(180deg,#41d29e,#2ea87c);
+    box-shadow:0 10px 22px -16px rgba(52,185,138,.95),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .18s cubic-bezier(.2,.8,.3,1),filter .2s}
+  .adhkarbox .ak-b:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .adhkarbox .ak-bar{height:3px;border-radius:99px;background:rgba(52,185,138,.14);overflow:hidden}
+  .adhkarbox .ak-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2ea87c,#9ff0cc);
+    transition:width .4s cubic-bezier(.2,.8,.3,1)}
+  @media (max-width:720px){
+    .adhkarbox{padding:10px 11px;gap:6px;border-radius:12px}
+    .adhkarbox .ak-tx{font-size:11.5px;line-height:1.7}
+    .adhkarbox .ak-tt{font-size:10.5px}
+    .adhkarbox .ak-h .ak-sub{display:none}
+    .adhkarbox .ak-b{padding:6px 16px;font-size:11.5px}
+    .adhkarbox .ak-b.gh{padding:6px 12px}
+  }
+  .adhkarbox .ak-btns{display:flex;align-items:center;gap:7px}
+  .adhkarbox .ak-b.gh{background:#111a18;color:#cfe0db;border:1px solid var(--line2);box-shadow:none;
+    padding:7px 15px;font-weight:700}
+  .adhkarbox .ak-b.gh:hover{background:#17231f;transform:translateY(-1px);filter:none}
   /* prizes: the trophy is what the winner gets, so it reads as a prize */
   .chside{display:flex;flex-direction:column;gap:7px;align-items:flex-start;flex:0 0 auto}
   .rdc{display:flex;flex-direction:column;gap:4px;padding:7px 11px;border-radius:12px;min-width:210px;
@@ -643,6 +685,11 @@
   .luser .ls{font-size:11px;color:var(--dim2);margin-top:3px}
   .luser .lchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
   .luser .lchip{font-size:10.5px;color:#cfe0db;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+  .luser .ladh{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+  .luser .akrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .luser .lachip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;color:#bfe8d8;
+    background:rgba(52,185,138,.09);border:1px solid rgba(52,185,138,.22);border-radius:999px;padding:1px 9px}
+  .luser .lask{font-size:10px;color:#8ea39c;line-height:1.6}
   .luser.empty .lv{color:var(--dim2);font-weight:400}
   @media (max-width:720px){
     .logtot{grid-template-columns:1fr 1fr;gap:8px}
@@ -738,6 +785,33 @@
   .prayerbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
   .prayerbar b{font-weight:700;color:#ffe2b4}
   .prayerbar .pl{margin-inline-start:auto;font-size:12px;font-weight:700;color:#f3cd86}
+  /* live prayer strip: five times, the next one lit */
+  .prayerbar{display:flex;align-items:center;gap:6px;margin-bottom:12px;padding:7px 10px;border-radius:14px;flex-wrap:wrap;
+    background:linear-gradient(180deg,#0c1513,#080e0d);border:1px solid var(--line2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+  .prayerbar .pr-t{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#7d908a;
+    padding-inline-end:4px}
+  .prayerbar .pr-t svg{width:13px;height:13px;stroke:#7d908a}
+  .prayerbar .pr{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+    background:#0b1311;border:1px solid var(--line2);transition:background .2s,border-color .2s,transform .2s}
+  .prayerbar .pr i{font-style:normal;font-size:10.5px;color:#93a6a0}
+  .prayerbar .pr b{font-size:11px;font-weight:800;color:#dff5ec;font-variant-numeric:tabular-nums;letter-spacing:0}
+  .prayerbar .pr.nx{background:linear-gradient(180deg,rgba(52,185,138,.2),rgba(52,185,138,.07));
+    border-color:rgba(52,185,138,.34);box-shadow:0 8px 18px -16px rgba(52,185,138,.9)}
+  .prayerbar .pr.nx i{color:#bdf3dd}
+  .prayerbar .pr.nx b{color:#eafff6}
+  .prayerbar .pr.now{background:linear-gradient(180deg,rgba(217,162,74,.22),rgba(217,162,74,.07));
+    border-color:rgba(217,162,74,.42)}
+  .prayerbar .pr.now i{color:#f3cd86}
+  .prayerbar .pr.now b{color:#ffe9c4}
+  .prayerbar .pr-cd{margin-inline-start:auto;font-size:11px;font-weight:700;color:#9fb3ad;
+    font-variant-numeric:tabular-nums}
+  .prayerbar .pr-cd.now{color:#f3cd86}
+  .prayerbar .pr-s{display:inline-flex;align-items:center;gap:6px}
+  .prayerbar .pr-s i{font-style:normal;font-size:9.5px;color:#7d908a}
+  .prayerbar .pr-s b{font-size:10.5px;font-weight:800;color:#cfe0db;font-variant-numeric:tabular-nums}
+  .prayerbar .pr-s b.on{color:#eafff6;background:rgba(52,185,138,.2);border-radius:6px;padding:0 5px}
+  .prayerbar .pr-s b.now{color:#ffe9c4;background:rgba(217,162,74,.22);border-radius:6px;padding:0 5px}
   .focusbar{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:11px 14px;border-radius:14px;flex-wrap:wrap;
     background:rgba(52,185,138,.07);border:1px solid rgba(52,185,138,.25);font-size:13px;color:#a9e9d1}
   .focusbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;flex:0 0 auto}
@@ -1025,11 +1099,14 @@
     </div>
   </header>
 
-  <div class="nav">
-    <button data-view="room" class="on" type="button">Room</button>
-    <button data-view="profile" type="button">My File</button>
-    <button data-view="questions" type="button">Questions</button>
-    <button data-view="log" type="button">السجل</button>
+  <div class="navrow">
+    <div class="nav">
+      <button data-view="room" class="on" type="button">Room</button>
+      <button data-view="profile" type="button">My File</button>
+      <button data-view="questions" type="button">Questions</button>
+      <button data-view="log" type="button">السجل</button>
+    </div>
+    <div class="prayerbar" id="prayerBar" dir="rtl" style="display:none"></div>
   </div>
 
   <!-- ================= ROOM ================= -->
@@ -1044,8 +1121,6 @@
     <div id="rchallenge"></div>
 
     <div class="qstrip" id="qstrip"></div>
-
-    <div class="prayerbar" id="prayerBar" dir="rtl" style="display:none"></div>
 
     <div class="seats" id="seats"></div>
 
@@ -1856,6 +1931,7 @@ function setPhoto(pid, dataUrl) {
 
 function renderSeat(pid) {
   const e = els[pid]; if (!e) return;
+  if (state.adhkarRun && pid === state.me) setTimeout(function () { try { renderAdhkar(); } catch (err) {} }, 0);
   const s = seat(pid), t = nowMs();
   const isMe = pid === state.me;                 /* the signed-in account: actions */
   const isYou = !!state.me && pid === persp();    /* the point of view on screen: the "You" label */
@@ -2025,6 +2101,7 @@ async function startSession() {
   if (s.status !== "idle") return;
   const pw = prayerNow();
   if (pw && pw.active) { toast("وقت صلاة " + pw.name + " · الغرفة هترجع بعد " + fmtMinutes(pw.left), "amber"); return; }
+  if (adhkarPending()) { openAdhkar(); return; }
   const mode = MODES[state.mode] || MODES["50"];
   const today = dayKey();
   const payload = {
@@ -3116,6 +3193,12 @@ function renderLog() {
   list.innerHTML = days.slice(0, shown).map(function (day) {
     const blocks = Object.keys(PEOPLE).map(function (pid) {
       const rows = dayEntries(pid, day);
+      const aks = adhkarMarks(pid, day);
+      const akHtml = aks.length ? '<div class="ladh">' + aks.map(function (x) {
+        return '<div class="akrow"><span class="lachip" dir="auto">' + esc(x.main) + "</span>" +
+          (x.sk.length ? '<span class="lask" dir="auto">اتخطى: ' + esc(x.sk.join(" · ")) + "</span>" : "") +
+          "</div>";
+      }).join("") + "</div>" : "";
       const sec = rows.reduce(function (a, r) { return a + (r.actualSec || 0); }, 0);
       const subj = {};
       rows.forEach(function (r) { const k = r.subject || "Study"; subj[k] = (subj[k] || 0) + (r.actualSec || 0); });
@@ -3123,13 +3206,17 @@ function renderLog() {
         .map(function (k) { return '<span class="lchip" dir="auto">' + esc(k) + "</span>"; }).join("");
       const name = pname(pid);
       if (!rows.length) {
+        if (!aks.length) {
+          return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
+            '</span><span class="lv">مفيش مذاكرة</span></div></div>';
+        }
         return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
-          '</span><span class="lv">مفيش مذاكرة</span></div></div>';
+          '</span><span class="lv">مفيش مذاكرة</span></div>' + akHtml + "</div>";
       }
       return '<div class="luser"><div class="lrow1"><span class="ln">' + esc(name) +
         '</span><span class="lv">' + fmtArabicHours(sec) + "</span></div>" +
         '<div class="ls">' + sessionsWord(rows.length) + "</div>" +
-        '<div class="lchips">' + chips + "</div></div>";
+        '<div class="lchips">' + chips + "</div>" + akHtml + "</div>";
     }).join("");
     const w = wins[day];
     const win = w ? '<span class="lwin">كسب ميدالية الأسبوع: ' + esc(pname(w)) + "</span>" : "";
@@ -3226,7 +3313,7 @@ function roomShape(raw) {
     seats: raw.seats || {}, msgs: raw.msgs || {}, questions: raw.questions || {},
     weeks: raw.weeks || {}, events: raw.events || {}, reads: raw.reads || {},
     goal: raw.goal || {}, restore: raw.restore || {}, tasks: raw.tasks || {},
-    dailygoal: raw.dailygoal || {}
+    dailygoal: raw.dailygoal || {}, adhkar: raw.adhkar || {}
   };
 }
 function liveStop() {
@@ -3328,7 +3415,8 @@ async function poll() {
       goal: room.goal || {},
       restore: room.restore || {},
       tasks: room.tasks || {},
-      dailygoal: room.dailygoal || {}
+      dailygoal: room.dailygoal || {},
+      adhkar: room.adhkar || {}
     };
     state.online = true;
     state.lastPoll = Date.now();
@@ -3456,6 +3544,8 @@ function startPolling() {
     /* a browser without server-sent events still needs the old refetch loop */
     if (typeof EventSource === "undefined") setInterval(poll, CONFIG.POLL_MS);
     setInterval(refreshWeeks, 60000);
+  setInterval(paintPrayer, 1000);
+  setInterval(function () { loadPrayerTimes(); }, 60000);
     setInterval(liveWatch, 15000);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible" || !state.me) return;
@@ -3463,6 +3553,7 @@ function startPolling() {
     });
     window.addEventListener("online", function () { if (!LIVE.open) { poll(); liveStart(); } });
   }
+  loadPrayerTimes();
   syncClock().then(function () {
     loadPhotos();
     return poll();
@@ -3706,6 +3797,274 @@ const CHEER_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 11.
 const MOSQUE_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c1.9 1.4 3 3 3 4.6 0 1.4-1.3 2.4-3 2.4s-3-1-3-2.4c0-1.6 1.1-3.2 3-4.6z"/><path d="M5 20.8v-6.1c0-1.6 1.6-2.9 3.5-2.9h7c1.9 0 3.5 1.3 3.5 2.9v6.1"/><path d="M3.2 20.8h17.6"/></svg>';
 const FOCUS_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/></svg>';
 
+/* ============================================================
+   ADHKAR — data block. أذكار الصباح والمساء
+   Source: his page (خلاصة أذكار الصباح والمساء).
+   Replace text / count here only; nothing else needs touching.
+   ============================================================ */
+const ADHKAR = {
+  "morning": [
+    {
+      "title": "آية الكرسي",
+      "text": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "سيد الاستغفار",
+      "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أصبحنا وأصبح الملك لله",
+      "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِير، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَر، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أصبحنا وأصبح الملك لله رب العالمين",
+      "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أصبحنا على فطرة الإسلام",
+      "text": "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَام، وَعَلَى كَلِمَةِ الْإِخْلَاص، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم بك أصبحنا",
+      "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُور.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم ما أصبح بي من نعمة",
+      "text": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم إني أسألك العفو والعافية",
+      "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَة، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم إني أسألك علما نافعا",
+      "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم فاطر السماوات والأرض",
+      "text": "اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَة، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِم.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "يا حي يا قيوم",
+      "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْن.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "سورة الإخلاص والمعوذتين",
+      "text": "قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.\n\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.\n\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "بسم الله الذي لا يضر مع اسمه شيء",
+      "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيم.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "رضيت بالله ربا",
+      "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "سبحان الله وبحمده عدد خلقه",
+      "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِه.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "اللهم عافني في بدني",
+      "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْر، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْر، لَا إِلَهَ إِلَّا أَنْتَ.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "اللهم إني أصبحت أشهدك",
+      "text": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُك.",
+      "count": 4,
+      "group": "أربع مرات"
+    },
+    {
+      "title": "حسبي الله لا إله إلا هو",
+      "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيم.",
+      "count": 7,
+      "group": "سبع مرات"
+    },
+    {
+      "title": "لا إله إلا الله وحده لا شريك له",
+      "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِير. (فَإِنْ زَادَهَا إِلَى مِائَةِ مَرَّةٍ فَأَفْضَل)",
+      "count": 10,
+      "group": "عشر مرات"
+    },
+    {
+      "title": "اللهم صل وسلم على نبينا محمد",
+      "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد.",
+      "count": 10,
+      "group": "عشر مرات"
+    }
+  ],
+  "evening": [
+    {
+      "title": "آية الكرسي",
+      "text": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "سيد الاستغفار",
+      "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أمسينا وأمسى الملك لله",
+      "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِير، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَر، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أمسينا وأمسى الملك لله رب العالمين",
+      "text": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "أمسينا على فطرة الإسلام",
+      "text": "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَام، وَعَلَى كَلِمَةِ الْإِخْلَاص، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم بك أمسينا",
+      "text": "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِير.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم ما أمسى بي من نعمة",
+      "text": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْر.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم إني أسألك العفو والعافية",
+      "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَة، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم إني أسألك علما نافعا",
+      "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "اللهم فاطر السماوات والأرض",
+      "text": "اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَة، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِم.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "يا حي يا قيوم",
+      "text": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْن.",
+      "count": 1,
+      "group": "مرة واحدة"
+    },
+    {
+      "title": "سورة الإخلاص والمعوذتين",
+      "text": "قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ.\n\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.\n\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "بسم الله الذي لا يضر مع اسمه شيء",
+      "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيم.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "رضيت بالله ربا",
+      "text": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "اللهم عافني في بدني",
+      "text": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْر، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْر، لَا إِلَهَ إِلَّا أَنْتَ.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "أعوذ بكلمات الله التامات",
+      "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَق.",
+      "count": 3,
+      "group": "ثلاث مرات"
+    },
+    {
+      "title": "اللهم إني أمسيت أشهدك",
+      "text": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُك.",
+      "count": 4,
+      "group": "أربع مرات"
+    },
+    {
+      "title": "حسبي الله لا إله إلا هو",
+      "text": "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيم.",
+      "count": 7,
+      "group": "سبع مرات"
+    },
+    {
+      "title": "لا إله إلا الله وحده لا شريك له",
+      "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِير. (فَإِنْ زَادَهَا إِلَى مِائَةِ مَرَّةٍ فَأَفْضَل)",
+      "count": 10,
+      "group": "عشر مرات"
+    },
+    {
+      "title": "اللهم صل وسلم على نبينا محمد",
+      "text": "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد.",
+      "count": 10,
+      "group": "عشر مرات"
+    }
+  ]
+};
+
+/* ================================================================
+   مواعيد الأذكار — هنا بس
+   الصباح: من الفجر لحد ADHKAR_MORNING_END
+   المساء: من العصر لحد قبل المغرب بـ ADHKAR_EVENING_BEFORE_MAGHRIB دقيقة
+   (المغرب بيتحسب من نفس مواعيد الصلاة الحية، فالميعاد بيتحرك مع الفصول)
+   ================================================================ */
+const ADHKAR_MORNING_END = "08:00";
+const ADHKAR_EVENING_BEFORE_MAGHRIB = 60;
+/* ================================================================
+   تشغيل تجريبي — بيتشال لوحده
+   لحد اليوم ده (شامل): الشخص ده بس، والفترة دي بس
+   من بكره: السويتش بيبقى ملغي، والاتنين بياخدوا الصبح والمساء عادي
+   ================================================================ */
+const ADHKAR_TEST = { untilDay: "2026-12-20", onlyPerson: "hamza", onlyPeriod: "evening" };
+/* ================================================================ */
+
 const FEAT = {
   LAT: 30.0131, LNG: 31.2089,
   PRAYER_MIN: 20, FAJR_MIN: 30,
@@ -3766,9 +4125,101 @@ function prayerTimes(key) {
   push("isha", "العشاء", hi === null ? null : noon + hi / 15);
   return out;
 }
+/* ---------- live prayer times for Giza (Aladhan, Egyptian method) ----------
+   One request per day, cached in localStorage, and the last good set is kept
+   as the fallback. The local solar calculation stays only as a last resort
+   when nothing has ever been fetched. */
+const PRAYER = { day: "", list: [], src: "", at: 0, busy: false };
+const PRAYER_LS = "studyroom.prayer.v1";
+const PRAYER_API = "https://api.aladhan.com/v1/timingsByCity?city=Giza&country=Egypt&method=5&date=";
+
+function zoneOffsetMs(ts) {
+  try {
+    const dtf = new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", hour12: false,
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const o = {};
+    dtf.formatToParts(new Date(ts)).forEach(function (x) { o[x.type] = x.value; });
+    const asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+    return asUTC - ts;
+  } catch (e) { return 2 * 3600000; }
+}
+/* "05:13" on a Cairo day -> absolute ms */
+function cairoMs(day, hhmm) {
+  const d = String(day).split("-").map(Number);
+  const t = String(hhmm).split(":").map(Number);
+  const base = Date.UTC(d[0], d[1] - 1, d[2], t[0], t[1], 0);
+  let ts = base - zoneOffsetMs(base);
+  ts = base - zoneOffsetMs(ts);
+  return ts;
+}
+function hhmm(ms) {
+  try {
+    return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false })
+      .format(new Date(ms));
+  } catch (e) {
+    const d = new Date(ms);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+}
+function readPrayerCache() {
+  try {
+    const r = JSON.parse(localStorage.getItem(PRAYER_LS) || "null");
+    return (r && r.day && r.list && r.list.length) ? r : null;
+  } catch (e) { return null; }
+}
+function writePrayerCache(rec) { try { localStorage.setItem(PRAYER_LS, JSON.stringify(rec)); } catch (e) {} }
+function localPrayerList(day) { try { return prayerTimes(day) || []; } catch (e) { return []; } }
+function usePrayerList(day, list, src) {
+  PRAYER.day = day; PRAYER.list = list; PRAYER.src = src; PRAYER.at = Date.now();
+  paintPrayer();
+}
+function cleanTime(v) {
+  const m = String(v || "").match(/(\d{1,2}):(\d{2})/);
+  return m ? (m[1].length < 2 ? "0" + m[1] : m[1]) + ":" + m[2] : "";
+}
+function loadPrayerTimes(force) {
+  const day = dayKey(nowMs());
+  if (!force && PRAYER.day === day && PRAYER.list.length) return;
+  const cached = readPrayerCache();
+  if (cached && cached.day === day) { usePrayerList(day, cached.list, "cache"); return; }
+  /* nothing for today yet: show the local calculation while the request runs */
+  if (!PRAYER.list.length || PRAYER.day !== day) usePrayerList(day, localPrayerList(day), "calc");
+  if (PRAYER.busy) return;
+  PRAYER.busy = true;
+  const dm = day.split("-");
+  fetch(PRAYER_API + dm[2] + "-" + dm[1] + "-" + dm[0], { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      const t = j && j.data && j.data.timings;
+      if (!t) throw new Error("no timings");
+      const rows = [["fajr", "الفجر", t.Fajr], ["dhuhr", "الظهر", t.Dhuhr], ["asr", "العصر", t.Asr],
+                    ["maghrib", "المغرب", t.Maghrib], ["isha", "العشاء", t.Isha]];
+      const list = [];
+      rows.forEach(function (r) {
+        const h = cleanTime(r[2]);
+        if (h) list.push({ id: r[0], name: r[1], ms: cairoMs(day, h) });
+      });
+      if (!list.length) throw new Error("empty");
+      writePrayerCache({ day: day, list: list, ts: Date.now() });
+      usePrayerList(day, list, "net");
+      renderFeatures();
+    })
+    .catch(function () {
+      /* keep the last good set if we have one, otherwise the local calculation */
+      const last = readPrayerCache();
+      if (last && last.list && last.list.length) usePrayerList(day, last.list, "last");
+      PRAYER.busy = false;
+      setTimeout(function () { loadPrayerTimes(true); }, 10 * 60000);
+      return;
+    })
+    .then(function () { PRAYER.busy = false; });
+}
+function prayerList() {
+  return (PRAYER.list && PRAYER.list.length) ? PRAYER.list : localPrayerList(dayKey(nowMs()));
+}
 function prayerNow() {
   let list;
-  try { list = prayerTimes(dayKey(nowMs())); } catch (e) { return null; }
+  try { list = prayerList(); } catch (e) { return null; }
   if (!list || !list.length) return null;
   const now = nowMs();
   for (let i = 0; i < list.length; i++) {
@@ -3975,17 +4426,42 @@ function fitActionBar() {
 }
 
 /* ---------- paint ---------- */
+function paintPrayer() {
+  const pb = $("prayerBar");
+  if (!pb) return;
+  const list = prayerList();
+  if (!list || !list.length || state.view !== "room") { pb.style.display = "none"; return; }
+  const now = nowMs();
+  const st = prayerNow() || {};
+  const compact = (window.matchMedia && window.matchMedia("(max-width:720px)").matches);
+  let html = "";
+  if (compact) {
+    /* phones get one short line: the five times, the next one lit */
+    html = '<span class="pr-s"><i>الصلاة</i>';
+    list.forEach(function (p) {
+      const isNow = !!(st.active && st.id === p.id);
+      const isNext = !!(st.next && st.next.id === p.id && !st.active);
+      html += "<b" + (isNow ? ' class="now"' : (isNext ? ' class="on"' : "")) + ">" + hhmm(p.ms) + "</b>";
+    });
+    html += "</span>";
+  } else {
+    html = '<span class="pr-t">' + MOSQUE_ICO + " الجيزة</span>";
+    list.forEach(function (p) {
+      const isNow = !!(st.active && st.id === p.id);
+      const isNext = !!(st.next && st.next.id === p.id && !st.active);
+      html += '<span class="pr' + (isNow ? " now" : "") + (isNext ? " nx" : "") + '">' +
+        "<i>" + p.name + "</i><b>" + hhmm(p.ms) + "</b></span>";
+    });
+  }
+  if (st.active) html += '<span class="pr-cd now">وقت ' + st.name + " · باقي " + fmtMinutes(st.left) + "</span>";
+  else if (st.next) html += '<span class="pr-cd">باقي ' + fmtMinutes(Math.max(0, Math.round((st.next.ms - now) / 1000))) + " على " + st.next.name + "</span>";
+  if (pb.getAttribute("data-sig") !== html) { pb.setAttribute("data-sig", html); pb.innerHTML = html; }
+  pb.style.display = "";
+}
+
 let featSig = "";
 function renderFeatures() {
-  const pi = prayerNow();
-  const pb = $("prayerBar");
-  if (pb) {
-    if (pi && pi.active) {
-      pb.style.display = "";
-      pb.innerHTML = MOSQUE_ICO + '<span>وقت صلاة <b>' + pi.name + '</b> · الغرفة بترتاح للصلاة وبترجع لوحدها</span>' +
-        '<span class="pl">باقي ' + fmtMinutes(pi.left) + '</span>';
-    } else pb.style.display = "none";
-  }
+  paintPrayer();
 
   const mySeat = state.me ? seat(state.me) : null;
   const myMode = mySeat && MODES[mySeat.mode];
@@ -4046,6 +4522,218 @@ function showCheerBanner(from) {
   state._cheerT = setTimeout(function () { b.classList.remove("on"); }, 9000);
   const x = b.querySelector(".cx");
   if (x) x.addEventListener("click", function () { b.classList.remove("on"); });
+}
+
+/* ---------- adhkar: morning (Fajr -> 08:00) and evening (Asr -> 04:00) ----------
+   Each one runs once a day, on the first Start press inside its window.
+   "تم" counts: it adds one repeat and only moves on when the dhikr's count is
+   reached. "تخطي" skips the dhikr and moves on. The day record keeps both. */
+const ADHKAR_KINDS = {
+  morning: { label: "أذكار الصباح", done: "خلصت أذكار الصباح · بالتوفيق",
+             sub: function () { return "من الفجر لـ " + ADHKAR_MORNING_END; },
+             list: function () { return (typeof ADHKAR !== "undefined" && ADHKAR.morning) || []; } },
+  evening: { label: "أذكار المساء", done: "خلصت أذكار المساء · بالتوفيق",
+             sub: function () { return "من العصر لـ قبل المغرب بـ " + ADHKAR_EVENING_BEFORE_MAGHRIB + " دقيقة"; },
+             list: function () { return (typeof ADHKAR !== "undefined" && ADHKAR.evening) || []; } }
+};
+function hhmmToMin(v) {
+  const m = String(v || "").match(/^(\d{1,2}):(\d{2})$/);
+  return m ? (+m[1]) * 60 + (+m[2]) : null;
+}
+function prayerMin(id) {
+  const p = (prayerList() || []).filter(function (x) { return x.id === id; })[0];
+  return p ? hhmmToMin(hhmm(p.ms)) : null;
+}
+/* the two windows, in minutes of the day, from the day's live prayer times */
+function adhkarWindows() {
+  const f = prayerMin("fajr"), a = prayerMin("asr"), mg = prayerMin("maghrib");
+  return {
+    fajr: f, asr: a, maghrib: mg,
+    morningEnd: hhmmToMin(ADHKAR_MORNING_END),
+    eveningEnd: (mg === null ? null : mg - ADHKAR_EVENING_BEFORE_MAGHRIB)
+  };
+}
+/* which adhkar window is open right now, and which day it belongs to */
+function adhkarNow() {
+  const t = hhmmToMin(hhmm(nowMs()));
+  if (t === null) return null;
+  const w = adhkarWindows();
+  if (w.fajr !== null && w.morningEnd !== null && t >= w.fajr && t < w.morningEnd)
+    return { kind: "morning", day: dayKey(nowMs()) };
+  if (w.asr !== null && w.eveningEnd !== null && w.eveningEnd > w.asr && t >= w.asr && t < w.eveningEnd)
+    return { kind: "evening", day: dayKey(nowMs()) };
+  return null;
+}
+function adhkarRec(pid, kind, day) {
+  const list = ADHKAR_KINDS[kind].list();
+  const all = (state.room.adhkar || {})[pid] || {};
+  const r = (all[day] || {})[kind] || {};
+  const sk = Array.isArray(r.sk) ? r.sk.filter(function (x) { return typeof x === "number"; }) : [];
+  return {
+    pid: pid, kind: kind, day: day,
+    i: Math.max(0, Math.min(list.length, r.i || 0)),
+    done: !!r.done,
+    said: r.said || 0,
+    skip: r.skip || 0,
+    sk: sk,
+    c: r.c || 0,
+    mk: typeof r.mk === "string" ? r.mk : ""
+  };
+}
+function adhkarStore(pid, rec) {
+  const val = { done: !!rec.done, i: rec.i || 0, said: rec.said || 0, skip: rec.skip || 0,
+                sk: rec.sk || [], c: rec.c || 0, mk: rec.mk || "" };
+  state.room.adhkar = state.room.adhkar || {};
+  const mine = state.room.adhkar[pid] = state.room.adhkar[pid] || {};
+  const d = mine[rec.day] = mine[rec.day] || {};
+  d[rec.kind] = val;
+  return val;
+}
+function adhkarSave(pid, rec) {
+  const val = adhkarStore(pid, rec);
+  fpatch("adhkar/" + pid + "/" + rec.day + "/" + rec.kind, val).catch(function () { state.online = false; });
+}
+let adhkarCT = null;
+function adhkarSaveSoon(pid, rec) {
+  clearTimeout(adhkarCT);
+  adhkarCT = setTimeout(function () { adhkarSave(pid, rec); }, 1200);
+}
+/* the test switch only exists up to and including untilDay; after that it is inert */
+function adhkarTest() {
+  const T = ADHKAR_TEST;
+  if (!T || !T.untilDay) return null;
+  if (dayKey(nowMs()) > T.untilDay) return null;
+  return T;
+}
+function adhkarPending() {
+  if (window.__SKIP_ADHKAR) return false;
+  if (!state.me) return false;
+  const w = adhkarNow();
+  if (!w) return false;
+  const T = adhkarTest();
+  if (T) {
+    if (T.onlyPerson && T.onlyPerson !== state.me) return false;
+    if (T.onlyPeriod && T.onlyPeriod !== w.kind) return false;
+  }
+  if (!ADHKAR_KINDS[w.kind].list().length) return false;
+  if (adhkarRec(state.me, w.kind, w.day).done) return false;
+  state.adhkarKind = w.kind; state.adhkarDay = w.day;
+  return true;
+}
+function openAdhkar() {
+  const w = adhkarNow();
+  if (!w) return;
+  state.adhkarKind = w.kind;
+  state.adhkarDay = w.day;
+  state.adhkarRun = true;
+  renderAdhkar();
+  renderSeat(state.me);
+}
+function closeAdhkar() {
+  state.adhkarRun = false;
+  const e = els[state.me];
+  const box = e && e.stage ? e.stage.querySelector(".adhkarbox") : null;
+  if (box) box.remove();
+}
+function renderAdhkar() {
+  const pid = state.me;
+  const e = pid ? els[pid] : null;
+  if (!e || !e.stage) return;
+  const kind = state.adhkarKind || "morning";
+  const K = ADHKAR_KINDS[kind];
+  const list = K.list();
+  const rec = adhkarRec(pid, kind, state.adhkarDay || dayKey(nowMs()));
+  if (!state.adhkarRun || rec.done || !list.length) { closeAdhkar(); return; }
+  const item = list[Math.min(rec.i, list.length - 1)];
+  const need = item.count || 1;
+  const got = Math.max(0, Math.min(need, rec.c || 0));
+  let box = e.stage.querySelector(".adhkarbox");
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "adhkarbox";
+    box.setAttribute("dir", "rtl");
+    e.stage.appendChild(box);
+  }
+  box.innerHTML =
+    '<div class="ak-h"><span class="ak-k">' + K.label + "</span>" +
+      '<span class="ak-sub">' + K.sub() + "</span>" +
+      '<b>' + (rec.i + 1) + " من " + list.length + "</b></div>" +
+    '<div class="ak-t"><div class="ak-tt">' + esc(item.title || "") + "</div>" +
+      '<div class="ak-tx">' + esc(item.text || "") + "</div></div>" +
+    '<div class="ak-f"><span class="ak-n">التكرار: ' + need + "</span>" +
+      '<span class="ak-p">' + got + " من " + need + "</span>" +
+      '<span class="ak-btns"><button class="ak-b gh" type="button" data-ak="skip">تخطي</button>' +
+      '<button class="ak-b" type="button" data-ak="said">تم</button></span></div>' +
+    '<div class="ak-bar"><i style="width:' + Math.round((rec.i / list.length) * 100) + '%"></i></div>';
+}
+function adhkarNext(skip) {
+  const pid = state.me;
+  if (!pid) return;
+  clearTimeout(adhkarCT);
+  const kind = state.adhkarKind || "morning";
+  const K = ADHKAR_KINDS[kind];
+  const list = K.list();
+  const day = state.adhkarDay || dayKey(nowMs());
+  const rec = adhkarRec(pid, kind, day);
+  if (rec.done || !list.length) { closeAdhkar(); return; }
+  const item = list[Math.min(rec.i, list.length - 1)];
+  const need = item.count || 1;
+  if (skip) {
+    rec.skip = (rec.skip || 0) + 1;
+    rec.sk = (rec.sk || []).concat([rec.i]);
+    rec.mk = (rec.mk || "") + "k";
+  } else {
+    rec.c = (rec.c || 0) + 1;
+    if (rec.c < need) {                      /* still counting this dhikr */
+      adhkarStore(pid, rec);
+      renderAdhkar();
+      adhkarSaveSoon(pid, rec);
+      return;
+    }
+    rec.said = (rec.said || 0) + 1;           /* the count is complete */
+    rec.mk = (rec.mk || "") + "s";
+  }
+  rec.c = 0;
+  const next = rec.i + 1;
+  if (next >= list.length) {
+    rec.i = list.length;
+    rec.done = true;
+    adhkarSave(pid, rec);
+    closeAdhkar();
+    toast(K.done, "green");
+    startSession();
+    return;
+  }
+  rec.i = next;
+  adhkarSave(pid, rec);
+  renderAdhkar();
+}
+/* what a day's adhkar record looks like in السجل */
+function adhkarMarks(pid, day) {
+  const all = ((state.room.adhkar || {})[pid] || {})[day] || {};
+  const out = [];
+  ["morning", "evening"].forEach(function (kind) {
+    const r = all[kind];
+    if (!r) return;
+    const said = r.said || 0, skip = r.skip || 0;
+    if (!said && !skip && !r.done) return;
+    const K = ADHKAR_KINDS[kind];
+    const list = K.list();
+    const titles = (Array.isArray(r.sk) ? r.sk : []).map(function (ix) {
+      const it = list[ix];
+      return it ? (it.title || "") : "";
+    }).filter(Boolean);
+    let txt;
+    if (r.done && !skip) txt = K.label + " · كاملة (" + list.length + ")";
+    else {
+      const parts = [];
+      if (said) parts.push("قال " + said);
+      if (skip) parts.push("خطّى " + skip);
+      txt = K.label + " · " + parts.join(" · ") + (r.done ? "" : " · ما كملش");
+    }
+    out.push({ main: txt, sk: titles });
+  });
+  return out;
 }
 
 /* ---------- the daily hours target (open: he sets it, any number) ---------- */
@@ -4260,6 +4948,8 @@ function initFeatures() {
         if (card) commitTarEdit(card.dataset.pid);
         return;
       }
+      const akb = t.closest ? t.closest("[data-ak]") : null;
+      if (akb) { adhkarNext(akb.getAttribute("data-ak") === "skip"); return; }
       const nb = t.closest ? t.closest(".notebtn") : null;
       if (nb) {
         const card = nb.closest(".seat");
@@ -4420,7 +5110,9 @@ else boot();
   .psw.hdrsw button{padding:2px 5px;font-size:8.5px;border-radius:6px}
 
   /* tabs */
-  .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%;margin-bottom:8px;padding:4px;border-radius:12px}
+  .navrow{flex-direction:column;align-items:stretch;gap:6px;margin-bottom:8px}
+  .navrow .prayerbar{width:100%}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%;margin-bottom:0;padding:4px;border-radius:12px}
   .nav button{height:32px;padding:0;font-size:11.5px;border-radius:9px}
 
   /* room */
@@ -4436,7 +5128,15 @@ else boot();
   .challenge .cb{gap:6px}
   .challenge .tbn{font-size:10px;padding:2px 8px}
   .qstrip{display:none!important}
-  .prayerbar{margin-bottom:7px;padding:8px 11px;font-size:11px;border-radius:12px}
+  .prayerbar{margin-bottom:7px;padding:5px 7px;border-radius:11px;gap:4px;flex-wrap:nowrap;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .prayerbar::-webkit-scrollbar{display:none}
+  .prayerbar .pr-t{font-size:9px;gap:4px}
+  .prayerbar .pr-t svg{width:11px;height:11px}
+  .prayerbar .pr{padding:2px 6px;gap:3px}
+  .prayerbar .pr i{font-size:9px}
+  .prayerbar .pr b{font-size:9.5px}
+  .prayerbar .pr-cd{font-size:9.5px;white-space:nowrap}
   .seats{gap:12px;margin-bottom:12px}
   .seat{padding:11px 14px 12px;border-radius:16px}
   .seat .top{margin-bottom:2px}
