@@ -282,21 +282,15 @@
     color:var(--green);font-size:24px;font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
   .authcard h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.4px}
   .authcard .asub{color:var(--dim);font-size:12.5px;margin:5px 0 18px;line-height:1.7}
-  .authcard .alab{display:block;font-size:11.5px;font-weight:700;color:var(--dim2);margin:0 0 6px;letter-spacing:.2px}
-  .authcard .ain{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;color:var(--txt);background:#0a1211;
-    border:1px solid var(--line2);border-radius:12px;padding:12px 13px;margin:0 0 13px;outline:none;transition:border-color .16s,background .16s}
-  .authcard .ain::placeholder{color:#4d5f5a}
-  .authcard .ain:focus{border-color:rgba(52,185,138,.5);background:#0c1614}
   .authcard .gbtn{width:100%;justify-content:center;gap:9px;font-size:14px;font-weight:700;padding:12px;margin:0 0 12px;
     background:linear-gradient(180deg,#131d1a,#0f1716);border:1px solid rgba(52,185,138,.34);color:#eaf3f0}
   .authcard .gbtn:hover{border-color:rgba(52,185,138,.58);background:linear-gradient(180deg,#17231f,#111a18)}
   .authcard .gbtn:disabled{opacity:.55;cursor:default}
   .authcard .gbtn .gm{display:inline-flex;width:17px;height:17px;flex:0 0 17px}
-  .authcard .aor{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:#4f625d;font-size:11px}
-  .authcard .aor:before,.authcard .aor:after{content:"";height:1px;background:var(--line2);flex:1}
+  .authcard .aonce{display:flex;align-items:center;gap:8px;justify-content:center;font-size:11.5px;color:var(--dim2);
+    border:1px solid var(--line);background:#0a1110;border-radius:11px;padding:9px 12px;line-height:1.5}
+  .authcard .aonce .d{width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 6px;box-shadow:0 0 8px rgba(52,185,138,.5)}
   .authcard .aerr{min-height:17px;font-size:12px;font-weight:700;color:#f2a08a;margin:0 0 12px;line-height:1.5}
-  .authcard .abtns{display:flex;gap:9px}
-  .authcard .abtns .btn{flex:1;justify-content:center;font-size:14px;padding:11px 12px}
   .authcard .afoot{color:var(--dim2);font-size:11.5px;line-height:1.75;margin:15px 0 0}
   .authcard .afoot b{color:var(--dim);font-weight:700}
   @media (max-width:420px){ .authcard{padding:22px 18px 18px} .authcard h1{font-size:21px} }
@@ -568,6 +562,38 @@
   /* hover-demo-end */
 
   .banner,.challenge,.winbanner{transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .22s ease,box-shadow .26s ease,background .26s ease}
+
+  /* ---------- account chip (who am I signed in as) ---------- */
+  .acct{position:relative}
+  body.locked .acct{display:none}
+  .acctbtn{display:flex;align-items:center;gap:9px;background:#0f1615;border:1px solid var(--line);
+    border-radius:13px;padding:6px 9px 6px 7px;cursor:pointer;font-family:inherit;color:var(--txt);text-align:left}
+  .acctbtn:hover{transform:translateY(-1px);border-color:rgba(52,185,138,.32);background:#121b19}
+  .acctav,.acctpop .pav{border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    color:#04231a;background:linear-gradient(180deg,#43c79b,#2a9d78);border:1px solid rgba(52,185,138,.45);
+    background-size:cover;background-position:center;font-weight:700}
+  .acctav{width:29px;height:29px;flex:0 0 29px;font-size:13px}
+  .accttx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .accttx b{font-size:12.5px;font-weight:700;color:var(--txt);white-space:nowrap}
+  .accttx span{font-size:10.5px;color:var(--dim2);max-width:158px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;direction:ltr;text-align:left}
+  .acct .chev{width:12px;height:12px;stroke:var(--dim2);fill:none;stroke-width:2.2;flex:0 0 12px}
+  .acctpop{position:absolute;top:calc(100% + 9px);inset-inline-end:0;z-index:70;width:268px;
+    background:linear-gradient(172deg,#0e1615,#080c0b);border:1px solid var(--line2);border-radius:16px;
+    padding:14px;box-shadow:0 26px 60px -30px rgba(0,0,0,.92),0 0 0 1px rgba(52,185,138,.05)}
+  .acctpop[hidden]{display:none}
+  .acctpop .ph{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+  .acctpop .pav{width:40px;height:40px;flex:0 0 40px;font-size:16px}
+  .acctpop .pn{font-size:13.5px;font-weight:700;line-height:1.35}
+  .acctpop .pm{font-size:11.5px;color:var(--dim);direction:ltr;text-align:left;word-break:break-all;line-height:1.4}
+  .acctpop .prov{font-size:11px;color:var(--dim2);border-top:1px solid var(--line);padding-top:9px;margin:0 0 11px}
+  .acctpop .prov b{color:#8ff5c9;font-weight:700}
+  .acctpop .out{width:100%;justify-content:center;font-size:13px;padding:10px 12px}
+  .acctpop .out:hover{background:#221313;border-color:#5d2a2a}
+  @media (max-width:720px){
+    .accttx span{display:none}
+    .acctpop{width:238px}
+  }
 </style>
 </head>
 <body>
@@ -596,7 +622,21 @@
       </div>
       <button class="btn iconbtn" id="soundBtn" type="button" title="Sound on"></button>
       <button class="btn iconbtn" id="shareBtn" type="button" title="Copy link"><i data-i="link"></i></button>
-      <button class="btn" id="switchBtn" type="button" title="تسجيل الخروج"><i data-i="out"></i> <span id="meLabel">Sign out</span></button>
+      <div class="acct" id="acct">
+        <button class="acctbtn" id="acctBtn" type="button" aria-haspopup="true" aria-expanded="false" title="حسابك">
+          <span class="acctav" id="acctAv">?</span>
+          <span class="accttx"><b id="meLabel">&mdash;</b><span id="acctMail">&mdash;</span></span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="acctpop" id="acctPop" hidden>
+          <div class="ph">
+            <span class="pav" id="acctAv2">?</span>
+            <div><div class="pn" id="acctName2">&mdash;</div><div class="pm" id="acctMail2">&mdash;</div></div>
+          </div>
+          <div class="prov" dir="rtl">داخل بحساب <b id="acctProv">&mdash;</b></div>
+          <button class="btn out" id="acctOut" type="button"><i data-i="out"></i> Sign out</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -741,16 +781,8 @@
       Continue with Google
     </button>
     <div class="aerr" id="authErr" dir="rtl"></div>
-    <div class="aor" dir="rtl"><span>أو بالإيميل والباسورد</span></div>
-    <label class="alab" for="authEmail">Email</label>
-    <input class="ain" id="authEmail" type="email" dir="ltr" inputmode="email" autocomplete="username" placeholder="you@example.com" required>
-    <label class="alab" for="authPw">Password</label>
-    <input class="ain" id="authPw" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••" required>
-    <div class="abtns">
-      <button class="btn green" id="signInBtn" type="submit">Sign in</button>
-      <button class="btn" id="signUpBtn" type="button">Create account</button>
-    </div>
-    <p class="afoot" dir="rtl">أسهل طريقة: <b>Continue with Google</b>. لو الإيميل والباسورد مقفولين في المشروع، الزرار ده هو اللي هيشغّل. الحساب هو اللي بيحدد مين انت في الغرفة، ومحدش يقدر يدخل بحساب التاني.</p>
+    <div class="aonce" dir="rtl"><span class="d"></span> دخول مرة واحدة · الجلسة بتفضل محفوظة على الجهاز ده</div>
+    <p class="afoot" dir="rtl">أول حساب يدخل الغرفة بياخد مكان <b>Hamza</b>، والتاني مكان <b>Mohamed Hany</b>، وأي حساب تالت مش هيدخل. الحساب هو اللي بيحدد مين انت، ومحدش يقدر يدخل بحساب التاني.</p>
   </form>
 </div>
 
@@ -959,14 +991,9 @@ function dbUrl(path) {
   const base = CONFIG.FIREBASE_URL.replace(/\/+$/, "");
   return base + "/" + CONFIG.ROOM + (path ? "/" + path : "") + ".json";
 }
-/* ---------- sign in (Firebase Authentication, Email/Password) ---------- */
-const AUTH_URLS = {
-  signUp: "https://identitytoolkit.googleapis.com/v1/accounts:signUp",
-  signIn: "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword",
-  token:  "https://securetoken.googleapis.com/v1/token"
-};
+/* ---------- sign in (Firebase Authentication, Google only) ---------- */
 const SESSION_LS = "studyroom.session";
-const AUTH = { idToken: null, refreshToken: null, expiresAt: 0, uid: null, email: null };
+const AUTH = { idToken: null, expiresAt: 0, uid: null, email: null, sdk: false };
 
 /* ---------- Google sign-in (the only part that uses the Firebase SDK) ---------- */
 const G = { ready: false, failed: false, auth: null, provider: null, loading: null };
@@ -983,12 +1010,18 @@ function initSdk() {
   const domain = String(CONFIG.AUTH_DOMAIN || "").trim() || (pid ? pid + ".firebaseapp.com" : "");
   const app = (fb.apps && fb.apps.length) ? fb.app() : fb.initializeApp({ apiKey: CONFIG.API_KEY, authDomain: domain, projectId: pid });
   G.auth = fb.auth(app);
+  /* keep the sign-in on this device: a reload or a new tab must not ask again */
+  try { if (fb.auth.Auth && fb.auth.Auth.Persistence) G.auth.setPersistence(fb.auth.Auth.Persistence.LOCAL); } catch (e) {}
   G.provider = new fb.auth.GoogleAuthProvider();
   try { G.provider.setCustomParameters({ prompt: "select_account" }); } catch (e) {}
   G.ready = true;
 }
 function loadGoogleSdk() {
   if (G.ready) return Promise.resolve();
+  /* if the SDK is already on the page, use it instead of downloading it again */
+  if (window.firebase && window.firebase.initializeApp && window.firebase.auth) {
+    try { initSdk(); return Promise.resolve(); } catch (e) {}
+  }
   if (G.failed) return Promise.reject(authErr("GOOGLE_SDK"));
   if (G.loading) return G.loading;
   G.loading = new Promise(function (resolve, reject) {
@@ -1024,7 +1057,7 @@ async function googleSignIn() {
   authError("");
   if (!configured()) { authError("لسه محتاج تحط رابط القاعدة والمفتاح في أول الملف"); return; }
   if (location.protocol === "file:") {
-    authError("تسجيل جوجل بيحتاج الصفحة تتفتح من لينك على النت، مش من الملف اللي على الديسكتوب · استخدم الإيميل والباسورد تحت");
+    authError("تسجيل جوجل بيحتاج الصفحة تتفتح من لينك على النت، مش من الملف اللي على الديسكتوب");
     return;
   }
   if (b) { b.disabled = true; }
@@ -1041,58 +1074,36 @@ async function googleSignIn() {
       /* fire and forget: the page leaves for Google, so never sit on a disabled button */
       Promise.resolve(G.auth.signInWithRedirect(G.provider)).catch(function () {
         try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {}
-        authError("مقدرتش أفتح جوجل · استخدم الإيميل والباسورد تحت");
+        authError("مقدرتش أفتح جوجل · جرب تاني");
       });
       return;
     } else if (/popup-closed-by-user/i.test(code)) {
-      authError("قفلت نافذة جوجل قبل ما تخلص · جرب تاني أو استخدم الإيميل والباسورد تحت");
+      authError("قفلت نافذة جوجل قبل ما تخلص · جرب تاني");
     } else if (/unauthorized-domain/i.test(code)) {
       authError("اللينك اللي فاتح منه الصفحة مش مسموح في Firebase · ضيفه من Authentication ← Settings ← Authorized domains");
     } else if (/operation-not-allowed|admin-restricted/i.test(code)) {
       authError("جوجل مش متشغّل في Firebase · شغّله من Authentication ← Sign-in method ← Google");
     } else if (/GOOGLE_SDK|network-request-failed|Failed to fetch/i.test(code)) {
-      authError("مش قادر أوصل لجوجل من هنا · استخدم الإيميل والباسورد تحت");
+      authError("مش قادر أوصل لجوجل من هنا · جرب تاني بعد لحظة");
     } else {
-      authError("تسجيل جوجل مش نافع دلوقتي · استخدم الإيميل والباسورد تحت");
+      authError("تسجيل جوجل مش نافع دلوقتي · جرب تاني");
     }
   } finally {
     if (b) { b.disabled = false; }
   }
 }
 
-function authKey() { return encodeURIComponent(String(CONFIG.API_KEY || "").trim()); }
 function authErr(code) { const e = new Error(code); e.code = code; return e; }
 
-async function idpPost(url, body, form) {
-  const opt = { method: "POST", cache: "no-store" };
-  if (form) { opt.headers = { "Content-Type": "application/x-www-form-urlencoded" }; opt.body = body; }
-  else { opt.headers = { "Content-Type": "application/json" }; opt.body = JSON.stringify(body); }
-  let r;
-  try { r = await fetch(url + (url.indexOf("?") > -1 ? "&" : "?") + "key=" + authKey(), opt); }
-  catch (e) { throw authErr("NETWORK"); }
-  let data = null;
-  try { const txt = await r.text(); data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
-  if (!r.ok) throw authErr((data && data.error && data.error.message) || ("HTTP " + r.status));
-  return data || {};
-}
-function applyAuth(d) {
-  AUTH.idToken = d.idToken || d.access_token || AUTH.idToken;
-  AUTH.refreshToken = d.refreshToken || d.refresh_token || AUTH.refreshToken;
-  const sec = parseInt(d.expiresIn || d.expires_in || "3600", 10) || 3600;
-  AUTH.expiresAt = Date.now() + sec * 1000;
-  AUTH.uid = d.localId || d.user_id || AUTH.uid;
-  AUTH.email = d.email || AUTH.email;
-  saveSession();
-}
 function saveSession() {
-  try { localStorage.setItem(SESSION_LS, JSON.stringify({ r: AUTH.refreshToken, uid: AUTH.uid, email: AUTH.email, sdk: !!AUTH.sdk })); } catch (e) {}
+  try { localStorage.setItem(SESSION_LS, JSON.stringify({ uid: AUTH.uid, email: AUTH.email, sdk: !!AUTH.sdk })); } catch (e) {}
 }
 function readSession() {
   try {
     const raw = localStorage.getItem(SESSION_LS);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    return (s && (s.r || s.sdk)) ? s : null;
+    return (s && s.sdk && s.uid) ? s : null;
   } catch (e) { return null; }
 }
 function loadSession() {
@@ -1100,46 +1111,28 @@ function loadSession() {
     const raw = localStorage.getItem(SESSION_LS);
     if (!raw) return false;
     const s = JSON.parse(raw);
-    if (!s || !s.r) return false;
-    AUTH.refreshToken = s.r; AUTH.uid = s.uid || null; AUTH.email = s.email || null;
+    if (!s || !s.sdk || !s.uid) return false;
+    AUTH.uid = s.uid || null;
+    AUTH.email = s.email || null;
+    AUTH.sdk = !!s.sdk;
     return true;
   } catch (e) { return false; }
 }
 function clearSession() {
-  AUTH.idToken = null; AUTH.refreshToken = null; AUTH.expiresAt = 0; AUTH.uid = null; AUTH.email = null; AUTH.sdk = false;
+  AUTH.idToken = null; AUTH.expiresAt = 0; AUTH.uid = null; AUTH.email = null; AUTH.sdk = false;
   try { localStorage.removeItem(SESSION_LS); } catch (e) {}
 }
-async function authSignIn(email, pw) {
-  applyAuth(await idpPost(AUTH_URLS.signIn, { email: email, password: pw, returnSecureToken: true }));
-}
-async function authSignUp(email, pw) {
-  applyAuth(await idpPost(AUTH_URLS.signUp, { email: email, password: pw, returnSecureToken: true }));
-}
-async function authRefresh() {
-  if (!AUTH.refreshToken) throw authErr("NO_SESSION");
-  applyAuth(await idpPost(AUTH_URLS.token, "grant_type=refresh_token&refresh_token=" + encodeURIComponent(AUTH.refreshToken), true));
-}
 async function authToken() {
-  if (AUTH.sdk && G.ready && G.auth && G.auth.currentUser) {
+  if (G.ready && G.auth && G.auth.currentUser) {
     try { return await G.auth.currentUser.getIdToken(); } catch (e) {}
   }
   if (AUTH.idToken && Date.now() < AUTH.expiresAt - 60000) return AUTH.idToken;
-  await authRefresh();
-  return AUTH.idToken;
+  throw authErr("NO_SESSION");
 }
 function authText(code) {
   const map = {
-    EMAIL_NOT_FOUND: "الإيميل ده مش متسجل · دوس Create account",
-    INVALID_PASSWORD: "الباسورد غلط",
-    INVALID_LOGIN_CREDENTIALS: "الإيميل أو الباسورد غلط",
-    INVALID_EMAIL: "الإيميل مش مظبوط",
-    MISSING_PASSWORD: "اكتب الباسورد",
-    WEAK_PASSWORD: "الباسورد لازم 6 حروف أو أرقام على الأقل",
-    EMAIL_EXISTS: "الإيميل ده متسجل قبل كده · دوس Sign in",
-    TOO_MANY_ATTEMPTS_TRY_LATER: "محاولات كتير · استنى شوية وجرب تاني",
-    OPERATION_NOT_ALLOWED: "الإيميل والباسورد مش متشغّلين في المشروع ده · استخدم Continue with Google فوق",
-    PASSWORD_LOGIN_DISABLED: "الإيميل والباسورد مقفولين في المشروع ده · استخدم Continue with Google فوق",
-    ADMIN_ONLY_OPERATION: "الإيميل والباسورد مقفولين في المشروع ده · استخدم Continue with Google فوق",
+    OPERATION_NOT_ALLOWED: "تسجيل الدخول مش متشغّل في المشروع ده · راجع Authentication في Firebase",
+    ADMIN_ONLY_OPERATION: "تسجيل الدخول مش متشغّل في المشروع ده · راجع Authentication في Firebase",
     USER_DISABLED: "الحساب ده متوقف",
     API_KEY_INVALID: "مفتاح Firebase غلط · راجع Web API key في أول الملف",
     API_KEY_SERVICE_BLOCKED: "مفتاح Firebase مش مسموح · راجع Web API key",
@@ -1165,7 +1158,7 @@ async function apiUrl(url, method, body, retried) {
   const r = await fetch(full, opt);
   if (r.status === 401 && !retried) {
     AUTH.expiresAt = 0;
-    try { await authRefresh(); } catch (e) { throw authErr("NO_SESSION"); }
+    try { await authToken(); } catch (e) { throw authErr("NO_SESSION"); }
     return apiUrl(url, method, body, true);
   }
   if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1427,7 +1420,7 @@ function renderSeat(pid) {
   const s = seat(pid), t = nowMs();
   const isMe = pid === state.me;
   /* nobody is signed in yet: the shell shows, the names stay neutral */
-  if (e.nm) e.nm.textContent = state.me ? PEOPLE[pid].name : (pid === "hamza" ? "You" : "Your friend");
+  if (e.nm) e.nm.textContent = state.me ? (isMe ? "You" : PEOPLE[pid].name) : (pid === "hamza" ? "You" : "Your friend");
   const elapsed = s.status === "study" && s.startAt ? Math.max(0, (t - s.startAt) / 1000) : 0;
   const remainStudy = s.status === "study" ? Math.max(0, s.plannedSec - elapsed) : 0;
   const remainBreak = s.status === "break" && s.breakEndAt ? Math.max(0, (s.breakEndAt - t) / 1000) : 0;
@@ -1462,10 +1455,10 @@ function renderSeat(pid) {
     e.pillTxt.textContent = "Away";
     e.st.textContent = isMe ? "اضغط Start وابدأ مذاكرة" : "قاعد برا الغرفة دلوقتي";
     e.clock.className = "clock idle";
-    const nm = state.me ? ((PEOPLE[pid] && PEOPLE[pid].name) || s.name || "") : "";
+    const nm = state.me ? (isMe ? "" : ((PEOPLE[pid] && PEOPLE[pid].name) || s.name || "")) : "";
     e.clockT.className = "t cmsg";
     e.clockT.dir = "rtl";
-    e.clockT.textContent = nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي";
+    e.clockT.textContent = !state.me ? "مش موجود دلوقتي" : (isMe ? "انت مش موجود دلوقتي" : (nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي"));
     e.cap.textContent = isMe ? "ابدأ مذاكرة عشان النهاردة تتحسب" : "الغرفة مستنية رجوعه";
   }
 
@@ -2184,7 +2177,7 @@ function renderH2H() {
     a.textContent = 0; b.textContent = 0; a.className = ""; b.className = "";
     return;
   }
-  if (na) na.textContent = PEOPLE[me].short || PEOPLE[me].name;
+  if (na) na.textContent = "You";
   if (nb) nb.textContent = PEOPLE[other].short || PEOPLE[other].name;
   const mine = c[me] || 0, theirs = c[other] || 0;
   a.textContent = mine;
@@ -2739,8 +2732,43 @@ async function resolveIdentity() {
   await rapi("ids/" + AUTH.uid, "PUT", slot);
   return slot;
 }
+function acctInitial(n) {
+  const t = String(n || "").trim();
+  return t ? t.slice(0, 1).toUpperCase() : "?";
+}
+function acctPhoto() {
+  const pid = state.me;
+  const c = pid && state.photoCache ? state.photoCache[pid] : null;
+  return (c && c.data) ? c.data : "";
+}
+function paintAcct() {
+  const nm = state.me ? PEOPLE[state.me].name : "";
+  const mail = (AUTH && AUTH.email) || "";
+  const prov = AUTH.sdk ? "Google" : (mail ? "Email" : "");
+  const ph = acctPhoto();
+  ["acctAv", "acctAv2"].forEach(function (id) {
+    const el = $(id); if (!el) return;
+    el.textContent = ph ? "" : acctInitial(nm);
+    el.style.backgroundImage = ph ? "url(\"" + ph + "\")" : "";
+  });
+  const set = function (id, v) { const el = $(id); if (el) el.textContent = v; };
+  set("meLabel", nm || "—");
+  set("acctMail", mail || "—");
+  set("acctName2", nm || "—");
+  set("acctMail2", mail || "—");
+  set("acctProv", prov || "—");
+  const chip = $("acctBtn");
+  if (chip) chip.title = nm ? (nm + (mail ? " · " + mail : "")) : "حسابك";
+}
+function openAcct(on) {
+  const pop = $("acctPop"), btn = $("acctBtn");
+  if (!pop || !btn) return;
+  if (on) { pop.removeAttribute("hidden"); btn.setAttribute("aria-expanded", "true"); }
+  else { pop.setAttribute("hidden", ""); btn.setAttribute("aria-expanded", "false"); }
+}
 function setLocked(on) {
   document.body.classList.toggle("locked", !!on);
+  if (on) openAcct(false);
   const g = $("authGate");
   if (g) g.style.display = (on && configured()) ? "flex" : "none";
 }
@@ -2763,43 +2791,23 @@ async function enterRoom() {
   let slot;
   try { slot = await resolveIdentity(); }
   catch (e) {
-    authError(authText(e.code || e.message));
-    clearSession();
+    const code = String(e.code || e.message || "");
+    authError(authText(code));
+    /* only a real refusal ends the session; a network error keeps it for the next load */
+    if (code !== "NETWORK") clearSession();
     setLocked(true);
     return false;
   }
   state.me = slot;
   state.profilePid = null;
   $("meLabel").textContent = PEOPLE[slot].name;
+  paintAcct();
   authError("");
-  const pw = $("authPw"); if (pw) pw.value = "";
   setLocked(false);
   audioCtx();
   renderAll();
   startPolling();
   return true;
-}
-async function submitAuth(create) {
-  const email = String(($("authEmail").value || "")).trim();
-  const pw = String($("authPw").value || "");
-  if (!email || !pw) { authError("اكتب الإيميل والباسورد"); return; }
-  const b = create ? $("signUpBtn") : $("signInBtn");
-  const other = create ? $("signInBtn") : $("signUpBtn");
-  b.disabled = true; other.disabled = true;
-  const label = b.textContent;
-  b.textContent = create ? "بفتح الحساب…" : "بدخل…";
-  authError("");
-  try {
-    if (create) await authSignUp(email, pw);
-    else await authSignIn(email, pw);
-    await enterRoom();
-  } catch (e) {
-    authError(authText(e.code || e.message));
-    if (e.code !== "ROOM_FULL") { try { if (!AUTH.refreshToken) clearSession(); } catch (x) {} }
-  } finally {
-    b.disabled = false; other.disabled = false;
-    b.textContent = label;
-  }
 }
 function signOutNow() {
   const sdkOut = (G.ready && G.auth) ? Promise.resolve(G.auth.signOut()).catch(function () {}) : Promise.resolve();
@@ -2812,12 +2820,28 @@ function signOutNow() {
   state.readWeeks = {};
   state.firstReadDay = "";
   state.online = false;
-  const pw = $("authPw"); if (pw) pw.value = "";
   authError("");
-  $("meLabel").textContent = "Sign out";
+  openAcct(false);
+  paintAcct();
   setLocked(true);
   renderAll();
   return sdkOut;
+}
+/* the Firebase SDK restores a saved user asynchronously: currentUser is empty until it does */
+function sdkUser() {
+  return new Promise(function (res) {
+    if (!G.ready || !G.auth) return res(null);
+    if (G.auth.currentUser) return res(G.auth.currentUser);
+    let done = false, un = null;
+    function fin(u) {
+      if (done) return;
+      done = true;
+      try { if (typeof un === "function") un(); } catch (e) {}
+      res(u || G.auth.currentUser || null);
+    }
+    try { un = G.auth.onAuthStateChanged(function (u) { fin(u); }); } catch (e) { fin(null); }
+    setTimeout(function () { fin(G.auth.currentUser || null); }, 6000);
+  });
 }
 async function authResume() {
   setLocked(true);
@@ -2827,26 +2851,31 @@ async function authResume() {
   if ((saved && saved.sdk) || pending) {
     try {
       await loadGoogleSdk();
-      let user = G.auth.currentUser;
+      let user = await sdkUser();
       if (!user) {
         const r = await G.auth.getRedirectResult();
-        user = r && r.user;
+        user = (r && r.user) || G.auth.currentUser || null;
       }
       try { localStorage.removeItem("studyroom.googlePending"); } catch (e) {}
       if (user) { await afterGoogle(user); return true; }
-    } catch (e) { try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {} }
+    } catch (e) {
+      try { localStorage.removeItem("studyroom.googlePending"); } catch (x) {}
+      /* the SDK or the network hiccuped: keep the saved session so the next load can resume it */
+      if (saved && saved.sdk && saved.uid) {
+        authError("مش قادر أوصل لجوجل دلوقتي · جرب تاني بعد لحظة، أو دوس Continue with Google");
+        return false;
+      }
+    }
   }
-  if (saved && saved.r) {
-    try {
-      await authRefresh();
-      return enterRoom();
-    } catch (e) {}
+  if (saved && saved.sdk && saved.uid) {
+    setLocked(true);
+    authError("الجلسة مش موجودة في المتصفح ده · سجل دخول تاني");
+    return false;
   }
   clearSession();
   setLocked(true);
   return false;
 }
-
 function wire() {
   $("startBtn").addEventListener("click", startSession);
   $("stopBtn").addEventListener("click", stopSession);
@@ -2914,17 +2943,21 @@ function wire() {
   $("copyBtn").addEventListener("click", copyLink);
   $("shareBtn").addEventListener("click", copyLink);
 
-  $("switchBtn").addEventListener("click", function () { signOutNow(); });
+  $("acctBtn").addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    const pop = $("acctPop");
+    openAcct(pop.hasAttribute("hidden"));
+  });
+  $("acctOut").addEventListener("click", function () { openAcct(false); signOutNow(); });
+  document.addEventListener("click", function (ev) {
+    const a = $("acct");
+    if (a && !a.contains(ev.target)) openAcct(false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") openAcct(false);
+  });
   $("googleBtn").addEventListener("click", function () { audioCtx(); googleSignIn(); });
-  $("authForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    audioCtx();
-    submitAuth(false);
-  });
-  $("signUpBtn").addEventListener("click", function () {
-    audioCtx();
-    submitAuth(true);
-  });
+
   $("setupOk").addEventListener("click", function () { $("setup").classList.add("hide"); });
 
   document.querySelectorAll(".nav button").forEach(function (b) {
@@ -3003,7 +3036,7 @@ function boot() {
   try { const sv = localStorage.getItem("studyroom.sound"); if (sv === "0") state.soundOn = false; if (sv === "1") state.soundOn = true; } catch (e) {}
   try { localStorage.removeItem("studyroom.me"); } catch (e) {}
 
-  $("meLabel").textContent = "Sign out";
+  paintAcct();
   $("whoLine").textContent = "Hamza & Mohamed Hany · علمي رياضة · غرفة خاصة";
 
   state.booted = true;
@@ -3025,10 +3058,10 @@ function boot() {
 
 /* testing only: window.StudyRoom exposes the app for the headless checks */
 window.StudyRoom = {
-  AUTH: AUTH, G: G, submitAuth: submitAuth, signOutNow: signOutNow, authResume: authResume,
+  AUTH: AUTH, G: G, signOutNow: signOutNow, authResume: authResume,
   googleSignIn: googleSignIn, loadGoogleSdk: loadGoogleSdk,
   enterRoom: enterRoom, resolveIdentity: resolveIdentity, authText: authText,
-  setLocked: setLocked, rapi: rapi,
+  setLocked: setLocked, rapi: rapi, paintAcct: paintAcct, openAcct: openAcct,
   CONFIG: CONFIG, PEOPLE: PEOPLE, MODES: MODES, state: state,
   startSession: startSession, stopSession: stopSession, finishSession: finishSession,
   sendMsg: sendMsg, askQuestion: askQuestion, setQDone: setQDone,
