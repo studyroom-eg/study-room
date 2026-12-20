@@ -3529,8 +3529,8 @@ function renderTrophies(pid) {
 /* ================= history log ================= */
 function enDate(day) {
   try {
-    const f = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" });
-    return f.format(new Date(day + "T12:00:00Z")).replace(/[،,]/g, "");
+    const f = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Cairo" });
+    return f.format(new Date(day + "T12:00:00Z")).replace(",", "");
   } catch (e) { return day; }
 }
 function dayEntries(pid, day) {
@@ -4043,6 +4043,64 @@ function startPolling() {
     refreshWeeks();
   }).catch(function () { liveStart(); });
 }
+/* ================= one-off cleanup of the trial day =================
+   2026-12-20 was a trial run of adhkar, prayers and reading. It is cleared once,
+   for hamza only, on the first load of this build on his device: the adhkar and
+   prayer answers for that day go, the reading session goes, and the day keeps a
+   single Physics session of 1 h 41 m. Nothing else in the data or the UI moves. */
+const TRIAL_DAY = "2026-12-20";
+const TRIAL_KEY = "studyroom.cleanup." + TRIAL_DAY;
+const TRIAL_PHYSICS_SEC = 6060;                 /* 1 س 41 د */
+const TRIAL_TS = new Date("2026-12-20T18:00:00+02:00").getTime();
+async function cleanupTrialDay() {
+  if (window.__SKIP_TRIAL) return;
+  if (!configured() || !state.me || state.me !== "hamza") return;
+  if (state._trialDone) return;
+  state._trialDone = true;
+  try { if (localStorage.getItem(TRIAL_KEY) === "1") return; } catch (e) {}
+  let logs;
+  try { logs = (await fget("logs/hamza")) || {}; }
+  catch (e) { state._trialDone = false; return; }      /* offline: try on the next load */
+  const ids = Object.keys(logs).filter(function (id) {
+    const r = logs[id] || {};
+    return (r.day || (r.ts ? dayKey(r.ts) : "")) === TRIAL_DAY;
+  });
+  const done = ids.length === 1 && logs[ids[0]].subject === "Physics" &&
+               Math.round(logs[ids[0]].actualSec || 0) === TRIAL_PHYSICS_SEC;
+  if (!done) {
+    for (let i = 0; i < ids.length; i++) {
+      try { await fdel("logs/hamza/" + ids[i]); } catch (e) {}
+      if (state.logs && state.logs.hamza) delete state.logs.hamza[ids[i]];
+    }
+    const entry = { ts: TRIAL_TS, day: TRIAL_DAY, subject: "Physics", mode: "50",
+                    plannedMin: 50, actualSec: TRIAL_PHYSICS_SEC, endedBy: "complete" };
+    const id = uid();
+    try {
+      await fput("logs/hamza/" + id, entry);
+      state.logs = state.logs || {};
+      state.logs.hamza = state.logs.hamza || {};
+      state.logs.hamza[id] = entry;
+    } catch (e) { state._trialDone = false; return; }
+  }
+  try { await fdel("adhkar/hamza/" + TRIAL_DAY); } catch (e) {}
+  try { await fdel("prayers/hamza/" + TRIAL_DAY); } catch (e) {}
+  try {
+    if (state.room.adhkar && state.room.adhkar.hamza) delete state.room.adhkar.hamza[TRIAL_DAY];
+    if (state.room.prayers && state.room.prayers.hamza) delete state.room.prayers.hamza[TRIAL_DAY];
+  } catch (e) {}
+  /* the card's "today" number, only while that day is today and no session is running */
+  try {
+    const seatRaw = (state.room.seats || {}).hamza || {};
+    if (seatRaw.day === TRIAL_DAY && seatRaw.status !== "study") {
+      seatRaw.todaySec = TRIAL_PHYSICS_SEC;
+      seatRaw.lastSessionSec = TRIAL_PHYSICS_SEC;
+      await fpatch("seats/hamza", { todaySec: TRIAL_PHYSICS_SEC, lastSessionSec: TRIAL_PHYSICS_SEC });
+    }
+  } catch (e) {}
+  try { localStorage.setItem(TRIAL_KEY, "1"); } catch (e) {}
+  try { refreshWeeks(); renderAll(); } catch (e) {}
+}
+
 async function enterRoom() {
   let slot;
   try { slot = await resolveIdentity(); }
@@ -4064,6 +4122,7 @@ async function enterRoom() {
   renderAll();
   startPolling();
   presenceStart();
+  cleanupTrialDay().catch(function () {});
   return true;
 }
 function signOutNow() {
