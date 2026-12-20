@@ -52,7 +52,10 @@
   .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 
   /* ---------- header ---------- */
-  header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .htop{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
+  .hmid{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-inline-start:auto;
+    padding-inline-start:12px;border-inline-start:1px solid rgba(255,255,255,.055)}
   .brand{display:flex;flex-direction:column;gap:2px}
   .brand h1{margin:0;font-size:28px;font-weight:700;letter-spacing:-.4px;line-height:1.35;cursor:pointer;transition:opacity .15s}
   .brand h1:hover{opacity:.82}
@@ -62,7 +65,42 @@
   .brand .sub{color:var(--dim);font-size:12.5px;display:flex;align-items:center;gap:7px}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);display:inline-block;flex:0 0 auto}
   .dot.off{background:var(--red);box-shadow:0 0 10px var(--red)}
-  .hleft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .hleft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto;
+    padding-inline-start:12px;border-inline-start:1px solid rgba(255,255,255,.055)}
+  /* one row, one height, one weight: bell, brand, score, copy */
+  .h2h{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:11px;
+    background:linear-gradient(180deg,#0c1513,#0a1110);border:1px solid var(--line2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:transform .2s cubic-bezier(.2,.8,.3,1),border-color .2s,box-shadow .24s}
+  .h2h .n{font-size:10px;font-weight:600;color:#7d908a;letter-spacing:0}
+  .h2h b{font-size:13px;font-weight:800;color:#eef4f2;letter-spacing:-.2px;line-height:1}
+  .h2h .dash{font-style:normal;color:#3d4f4a;font-size:11px}
+  .copybtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:11px;border:0;
+    font-family:inherit;font-size:12px;font-weight:700;color:#062018;cursor:pointer;
+    background:linear-gradient(180deg,#41d29e,#2ea87c);
+    box-shadow:0 10px 24px -16px rgba(52,185,138,.95),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .18s cubic-bezier(.2,.8,.3,1),box-shadow .22s ease,filter .2s ease}
+  .copybtn .ico{width:15px;height:15px}
+  .copybtn:hover{transform:translateY(-1px);filter:brightness(1.05);
+    box-shadow:0 16px 30px -18px rgba(52,185,138,1),inset 0 1px 0 rgba(255,255,255,.34)}
+  .copybtn:active{transform:translateY(0);filter:brightness(.97)}
+  /* the score reads as a scoreboard */
+  .h2h{font-variant-numeric:tabular-nums}
+  .h2h b:first-of-type{color:#eafff6}
+  .h2h .dash{opacity:.7}
+  /* the sound toggle is a quiet action next to the primary one */
+  #soundBtn{width:34px;height:34px;border-radius:11px;background:#0b1311;border:1px solid var(--line2);color:#9fb3ad}
+  #soundBtn:hover{background:#101a17;color:#fff;border-color:rgba(52,185,138,.3)}
+  #soundBtn .ico{width:15px;height:15px}
+  /* the person switch reads as a switch: a track with one side lit */
+  .psw.hdrsw{background:#080e0d;border:1px solid var(--line2);border-radius:10px;padding:2px;gap:2px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+  .psw.hdrsw button{border-radius:8px;color:#7d908a;transition:background .18s,color .18s,box-shadow .2s}
+  .psw.hdrsw button.on{color:#eafff6;background:linear-gradient(180deg,rgba(52,185,138,.28),rgba(52,185,138,.12));
+    box-shadow:inset 0 0 0 1px rgba(52,185,138,.32)}
+  /* the account chip reads as a person */
+  .acctbtn{background:linear-gradient(180deg,#131e1b,#0b1210);border:1px solid rgba(52,185,138,.22)}
+  .acctbtn:hover{border-color:rgba(52,185,138,.42);box-shadow:0 10px 22px -18px rgba(52,185,138,.9)}
+  .acctav{background:linear-gradient(180deg,#2ea87c,#1d6f52);color:#eafff6;font-weight:800}
   .linkpill{display:flex;align-items:center;gap:8px;background:#0f1615;border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 10px}
   .linkpill .u{font-size:12px;color:var(--dim);max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
   .linkpill .lbl{font-size:11px;color:var(--dim2);display:block;text-align:left;line-height:1.2}
@@ -268,9 +306,17 @@
   .psw button:hover{color:var(--txt)}
 
   /* ---------- nav ---------- */
-  .nav{display:flex;gap:6px;margin-bottom:14px;background:#0a0f0e;border:1px solid var(--line);border-radius:14px;padding:5px;width:fit-content}
-  .nav button{font-family:inherit;font-size:13px;font-weight:700;color:var(--dim);background:transparent;border:0;border-radius:10px;padding:8px 15px;cursor:pointer}
-  .nav button.on{background:#13201c;color:var(--green)}
+  .nav{display:inline-flex;align-items:center;gap:4px;margin-bottom:14px;padding:4px;border-radius:14px;width:fit-content;
+    background:linear-gradient(180deg,#0b1211,#070c0b);border:1px solid var(--line2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 14px 30px -26px rgba(0,0,0,.95)}
+  .nav button{position:relative;font-family:inherit;font-size:12.5px;font-weight:700;color:#8b9c97;background:transparent;
+    border:0;border-radius:10px;height:34px;padding:0 17px;cursor:pointer;letter-spacing:0;white-space:nowrap;
+    transition:color .2s ease,background .22s ease,box-shadow .24s ease,transform .2s cubic-bezier(.2,.8,.3,1)}
+  .nav button:hover{color:#dff5ec;background:rgba(255,255,255,.035)}
+  .nav button.on{color:#eafff6;
+    background:linear-gradient(180deg,rgba(52,185,138,.24),rgba(52,185,138,.09));
+    box-shadow:inset 0 0 0 1px rgba(52,185,138,.34),0 10px 20px -16px rgba(52,185,138,.9)}
+  .nav button.on:hover{background:linear-gradient(180deg,rgba(52,185,138,.28),rgba(52,185,138,.12))}
 
   /* ---------- overlays ---------- */
   /* ---------- sign-in screen ---------- */
@@ -424,6 +470,20 @@
   .challenge .cb{display:flex;gap:8px}
   .challenge .tbn{font-size:12px;font-weight:700;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
   /* prizes: the trophy is what the winner gets, so it reads as a prize */
+  .chside{display:flex;flex-direction:column;gap:7px;align-items:flex-start;flex:0 0 auto}
+  .rdc{display:flex;flex-direction:column;gap:4px;padding:7px 11px;border-radius:12px;min-width:210px;
+    background:linear-gradient(180deg,rgba(122,168,214,.085),rgba(122,168,214,.022));
+    border:1px solid rgba(122,168,214,.2)}
+  .rdc .rdh{display:flex;align-items:center;gap:8px}
+  .rdc .rdt{font-size:11.5px;font-weight:700;color:#dbe8f4}
+  .rdc .rdw{font-size:9.5px;color:#8ea3b8;margin-inline-start:auto}
+  .rdc .rdl{font-size:10.5px;color:#9fb3c6;line-height:1.45}
+  .rdc .rdl b{color:#dce9f5}
+  .rdc .rdl b.g{color:#8ff5c9}
+  .rdc .rdbar{height:4px;border-radius:99px;background:rgba(122,168,214,.16);overflow:hidden}
+  .rdc .rdbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7aa8d6,#9ff0cc);
+    transition:width .5s cubic-bezier(.2,.8,.3,1)}
+  .rdc.empty .rdl{color:#7f93a6}
   .prizes{display:flex;gap:8px;flex-wrap:wrap}
   .pz{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:12px;
     background:linear-gradient(180deg,rgba(217,162,74,.09),rgba(217,162,74,.028));
@@ -436,6 +496,10 @@
   .pz .pzc{font-size:11px;font-weight:800;color:#f3cd86;background:rgba(233,180,92,.16);
     border:1px solid rgba(233,180,92,.22);border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
   @media (max-width:720px){
+    .chside{width:100%;gap:6px}
+    .rdc{min-width:0;width:100%;padding:6px 9px;gap:3px}
+    .rdc .rdt{font-size:11px}
+    .rdc .rdl{font-size:10px}
     .prizes{gap:6px}
     .pz{padding:6px 9px;gap:7px;border-radius:11px}
     .pz .pzt i{display:none}
@@ -912,6 +976,7 @@
   <div id="offline" class="offline" dir="rtl" style="display:none">مش قادر أوصل لقاعدة البيانات… بتأكد من النت ومن رابط Firebase. المحاولة مستمرة.</div>
 
   <header>
+    <div class="htop">
     <div class="brandwrap">
     <button class="bellbtn" id="bellBtn" type="button" aria-label="الإشعارات" aria-expanded="false">
       <svg class="bico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 15.4V10a6.2 6.2 0 1 0-12.4 0v5.4L4 18.1h16z"/><path d="M9.7 20.4a2.4 2.4 0 0 0 4.6 0"/></svg>
@@ -922,19 +987,22 @@
       <div class="sub"><span id="whoLine">Hamza &amp; Mohamed Hany &middot; علمي رياضة &middot; غرفة خاصة</span></div>
     </div>
     </div>
-    <div class="hleft">
-      <div class="linkpill">
-        <button class="btn sm green" id="copyBtn" type="button"><i data-i="copy"></i> Copy link</button>
-        <div>
-          <span class="lbl">Room link</span>
-          <span class="u" id="roomUrl">—</span>
+      <div class="hmid">
+        <div class="h2h" id="h2h" dir="ltr" title="أسابيع مكسوبة">
+          <span class="n" id="h2hNA">Hamza</span><b id="h2hA">0</b>
+          <i class="dash">—</i>
+          <b id="h2hB">0</b><span class="n" id="h2hNB">Mohamed</span>
+        </div>
+        <div class="linkpill">
+          <button class="copybtn" id="copyBtn" type="button"><i data-i="copy"></i><span>Copy<span class="lk"> link</span></span></button>
+          <div class="linkmeta">
+            <span class="lbl">Room link</span>
+            <span class="u" id="roomUrl">—</span>
+          </div>
         </div>
       </div>
-      <div class="h2h" id="h2h" dir="ltr" title="أسابيع مكسوبة">
-        <span class="n" id="h2hNA">Hamza</span><b id="h2hA">0</b>
-        <i class="dash">—</i>
-        <b id="h2hB">0</b><span class="n" id="h2hNB">Mohamed</span>
-      </div>
+    </div>
+    <div class="hleft">
       <button class="btn iconbtn" id="soundBtn" type="button" title="Sound on"></button>
       <button class="btn iconbtn" id="shareBtn" type="button" title="Copy link"><i data-i="link"></i></button>
       <div class="acct" id="acct">
@@ -2609,7 +2677,32 @@ function renderWinner() {
     el.style.display = "none";
   });
 }
-/* the reading side of the same block, so there is only ever one challenge row */
+/* the reading challenge, inside the same block, with its own progress */
+function readChallengeHtml(me) {
+  const other = me === "hamza" ? "mohamed" : "hamza";
+  if (!state.firstReadDay) {
+    return '<div class="rdc empty">' +
+      '<div class="rdh"><span class="rdt">تحدي القراءة</span></div>' +
+      '<div class="rdl">اختار <b>Reading</b> من المواد وابدأ تقرا · الأسبوع بيبدأ من أول جلسة قراءة</div>' +
+      '</div>';
+  }
+  const wk = readWeekStartKey(nowMs());
+  const w = (state.readWeeks || {})[wk] || { h: 0, m: 0 };
+  const mine = (me === "hamza" ? w.h : w.m) + liveReadExtra(me);
+  const theirs = (other === "hamza" ? w.h : w.m) + liveReadExtra(other);
+  const total = mine + theirs;
+  const pct = total > 0 ? Math.max(4, Math.min(100, Math.round((mine / total) * 100))) : 0;
+  let line;
+  if (mine > theirs) line = '<b class="g">انت متقدم بـ ' + fmtRead(mine - theirs) + "</b>";
+  else if (mine < theirs) line = "<b>" + pname(other) + " متقدم عليك بـ " + fmtRead(theirs - mine) + "</b>";
+  else line = total > 0 ? "<b>متعادلين</b>" : "لسه مفيش قراءة الأسبوع ده";
+  return '<div class="rdc">' +
+    '<div class="rdh"><span class="rdt">تحدي القراءة</span>' +
+      '<span class="rdw">فاضل ' + arDays(readDaysLeft()) + "</span></div>" +
+    '<div class="rdl">' + line + '</div>' +
+    '<div class="rdbar"><i style="width:' + pct + '%"></i></div>' +
+    '</div>';
+}
 function readBit(me) {
   if (!state.firstReadDay) return "";
   const other = me === "hamza" ? "mohamed" : "hamza";
@@ -2646,7 +2739,7 @@ function renderChallenge() {
     el.style.display = "";
     el.innerHTML = '<div class="cl"><div class="ct">' +
       "تحدي وجوايز</div><div class=\"cs\">الأسبوع 7 أيام، بيبدأ من أول يوم مذاكرة لأي حد فيكم. الكسبان بياخد ميدالية الأسبوع.</div></div>" +
-      prizesHtml(me);
+      '<div class="chside">' + prizesHtml(me) + readChallengeHtml(me) + "</div>";
     return;
   }
   if (mine <= 0 && theirs <= 0 && !trophiesOf("hamza").length && !trophiesOf("mohamed").length) {
@@ -2662,7 +2755,7 @@ function renderChallenge() {
       '<div class="cs">' + line + ' · فاضل ' + arDays(daysLeftInWeek()) +
         '<span class="more"> · ' + pname(me) + " " + fmtArabicHours(mine) + " س · " + pname(other) + " " + fmtArabicHours(theirs) + " س" + readBit(me) + "</span></div>" +
     "</div>" +
-    prizesHtml(me);
+    '<div class="chside">' + prizesHtml(me) + readChallengeHtml(me) + "</div>";
 }
 /* ================= speech ================= */
 let voicesCache = [];
@@ -4295,19 +4388,42 @@ else boot();
 </script>
 <style id="phone-compact">
 @media (max-width:720px){
-  header{margin-bottom:5px;gap:8px;align-items:center}
-  .brandwrap{gap:9px}
-  .brand h1{font-size:22px;line-height:1.2}
+  /* header: one row, every control in it */
+  header{display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:4px;margin-bottom:6px}
+  .htop{display:contents}
+  .brandwrap{gap:4px;min-width:0;flex:0 0 auto}
+  .brand h1{font-size:12.5px;line-height:1.15;white-space:nowrap}
+  .titlerow{gap:4px;flex-wrap:nowrap}
   .brand .sub{display:none}
-  .bellbtn{width:34px;height:34px;border-radius:11px}
-  .linkpill{display:none!important}
-  .hleft{gap:6px}
-  .h2h{padding:4px 8px;border-radius:10px}
-  .h2h .n{font-size:10.5px}
-  .h2h b{font-size:12px}
-  .nav{margin-bottom:6px;padding:4px;border-radius:12px}
-  .nav button{padding:6px 11px;font-size:11.5px;border-radius:9px}
-  .nav{gap:4px}
+  #sharedStreak{display:none!important}
+  .logo{width:16px;height:16px}
+  .bellbtn{width:28px;height:28px;border-radius:9px}
+  .bellbtn .bico{width:15px;height:15px}
+  .bcount{min-width:16px;height:16px;font-size:10px;line-height:16px;top:-5px;inset-inline-start:-5px}
+  .hmid{gap:4px;margin-inline-start:auto;padding-inline-start:0;border-inline-start:0}
+  .hleft{gap:4px;padding-inline-start:0;border-inline-start:0;flex-wrap:nowrap}
+  .h2h{height:26px;padding:0 6px;gap:3px;border-radius:9px}
+  .h2h .n{display:none}
+  .h2h b{font-size:11px}
+  .h2h .dash{font-size:8px}
+  .linkpill{gap:0}
+  .linkpill > .linkmeta{display:none}
+  .copybtn{height:26px;padding:0 7px;font-size:9px;border-radius:9px;gap:4px}
+  .copybtn .ico{width:12px;height:12px}
+  .copybtn .lk{display:none}
+  #shareBtn{display:none}
+  #soundBtn{width:26px;height:26px;border-radius:9px}
+  #soundBtn .ico{width:13px;height:13px}
+  .acctbtn{width:26px;height:26px}
+  .acctav{width:22px;height:22px;font-size:9.5px}
+  .psw.hdrsw{padding:2px;gap:1px;border-radius:8px}
+  .psw.hdrsw button{padding:2px 5px;font-size:8.5px;border-radius:6px}
+
+  /* tabs */
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%;margin-bottom:8px;padding:4px;border-radius:12px}
+  .nav button{height:32px;padding:0;font-size:11.5px;border-radius:9px}
+
+  /* room */
   .winbanner{padding:7px 10px;margin-bottom:7px;border-radius:12px;gap:8px}
   .winbanner .wb-t{font-size:11px;line-height:1.5}
   .winbanner .wb-i{width:20px;height:20px}
