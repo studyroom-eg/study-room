@@ -4062,7 +4062,7 @@ const ADHKAR_EVENING_BEFORE_MAGHRIB = 60;
    لحد اليوم ده (شامل): الشخص ده بس، والفترة دي بس
    من بكره: السويتش بيبقى ملغي، والاتنين بياخدوا الصبح والمساء عادي
    ================================================================ */
-const ADHKAR_TEST = { untilDay: "2026-12-20", onlyPerson: "hamza", onlyPeriod: "evening" };
+const ADHKAR_TEST = { untilDay: "2026-12-20", onlyPerson: "hamza", onlyPeriod: "evening", ignoreWindow: true };
 /* ================================================================ */
 
 const FEAT = {
@@ -4555,6 +4555,9 @@ function adhkarWindows() {
 }
 /* which adhkar window is open right now, and which day it belongs to */
 function adhkarNow() {
+  /* during the test day the window is ignored so the panel can be seen any time */
+  const T = adhkarTest();
+  if (T && T.ignoreWindow && T.onlyPeriod) return { kind: T.onlyPeriod, day: dayKey(nowMs()) };
   const t = hhmmToMin(hhmm(nowMs()));
   if (t === null) return null;
   const w = adhkarWindows();
