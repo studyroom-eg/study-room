@@ -410,6 +410,16 @@
   .gtar .tarOk{font-family:inherit;font-size:10.5px;font-weight:700;color:#0c1412;background:#34b98a;
     border:0;border-radius:999px;padding:2px 8px;cursor:pointer}
   .gtar .tarOk:hover{background:#3fce9b}
+  .goal.open .bar,.goal.open .gpc{display:none}
+  .pfgoal{font-family:inherit;font-size:11.5px;font-weight:700;color:#bcd6cd;background:#0e1715;
+    border:1px solid var(--line2);border-radius:999px;padding:2px 9px;margin-inline-start:2px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .pfgoal:hover{background:#131f1c;color:#fff;border-color:rgba(52,185,138,.3)}
+  .pfgoal-edit{display:inline-flex;align-items:center;gap:5px;background:#0d1715;border:1px solid rgba(52,185,138,.32);
+    border-radius:999px;padding:2px 4px 2px 8px}
+  .pfgoal-edit .tarIn{width:52px;background:transparent;border:0;color:#eef4f2;font-family:inherit;font-size:11.5px;
+    font-weight:700;text-align:center;outline:none;padding:1px 0}
+  .pfgoal-edit .tarOk{font-family:inherit;font-size:10.5px;font-weight:700;color:#0c1412;background:#34b98a;
+    border:0;border-radius:999px;padding:2px 8px;cursor:pointer}
   @media (hover:hover) and (pointer:fine){ .gtar.mine:hover{color:#fff;background:#131f1c;border-color:rgba(52,185,138,.3)} }
   .challenge .cb{display:flex;gap:8px}
   .challenge .tbn{font-size:12px;font-weight:700;background:#111a18;border:1px solid var(--line2);border-radius:999px;padding:4px 11px}
@@ -555,6 +565,12 @@
   .logrow .lwin{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#f0dfc0;
     background:rgba(214,160,72,.11);border:1px solid rgba(214,160,72,.3);border-radius:999px;padding:2px 9px}
   .logrow .lwin .ico{width:12px;height:12px;color:#e9b45c}
+  /* prize cards: a quiet colour block where the trophy glyph used to sit */
+  .tcard .ti{display:block;flex:0 0 auto;width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(180deg,rgba(52,185,138,.16),rgba(52,185,138,.05));
+    border:1px solid rgba(52,185,138,.2)}
+  .tcard.gold .ti{background:linear-gradient(180deg,rgba(217,162,74,.18),rgba(217,162,74,.05));
+    border-color:rgba(217,162,74,.24)}
   .logrow .lbody{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
   .luser{border-top:1px solid rgba(38,56,51,.85);padding-top:9px;min-width:0}
   .luser .lrow1{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -720,10 +736,21 @@
   .notebtn.has{color:#8ff5c9;border-color:rgba(52,185,138,.42)}
   .taskbox{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#0a1210;border:1px solid #16201e}
   .taskbox.on{display:block}
-  .taskbox .ti{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:12.5px;color:#dff5ec}
-  .taskbox .ti input{accent-color:#34b98a;width:15px;height:15px;flex:0 0 auto;cursor:pointer}
-  .taskbox .ti span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .taskbox .ti.done span{color:#65756f;text-decoration:line-through}
+  .taskbox .ti{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:0 0 5px;font-size:12.5px;color:#dff5ec;
+    border-radius:10px;background:linear-gradient(180deg,rgba(52,185,138,.075),rgba(52,185,138,.022));
+    border:1px solid rgba(52,185,138,.16);transition:background .2s,border-color .2s}
+  .taskbox .ti .tn{flex:0 0 auto;width:17px;height:17px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-size:9.5px;font-weight:800;color:#9ff0cc;background:rgba(52,185,138,.16);border:1px solid rgba(52,185,138,.22)}
+  .taskbox .ti .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .taskbox .ti.done{background:linear-gradient(180deg,rgba(217,162,74,.055),rgba(217,162,74,.018));
+    border-color:rgba(217,162,74,.16)}
+  .taskbox .ti.done .tn{color:#e9c489;background:rgba(217,162,74,.14);border-color:rgba(217,162,74,.2)}
+  .taskbox .ti.done .tx{color:#7f8f89;text-decoration:line-through}
+  .taskbox .tk{flex:0 0 auto;width:19px;height:19px;padding:0;border-radius:7px;display:flex;align-items:center;justify-content:center;
+    background:#0d1715;border:1px solid #2b3d38;color:transparent;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+  .taskbox .tk svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .taskbox .tk[aria-pressed="true"],.taskbox .tk.on{background:#34b98a;border-color:#34b98a;color:#08120e}
+  .taskbox .tk.ro{cursor:default;opacity:.9}
   .taskbox .ti .del{flex:0 0 auto;background:none;border:0;color:#5d6d68;font-size:15px;line-height:1;cursor:pointer;padding:0 2px;font-family:inherit}
   .taskbox .ti .del:hover{color:#e0483f}
   .taskbox .add{display:flex;gap:7px;margin-top:8px}
@@ -904,7 +931,6 @@
         </div>
       </div>
       <div class="h2h" id="h2h" dir="ltr" title="أسابيع مكسوبة">
-        <span class="h2h-i"><i data-i="trophy"></i></span>
         <span class="n" id="h2hNA">Hamza</span><b id="h2hA">0</b>
         <i class="dash">—</i>
         <b id="h2hB">0</b><span class="n" id="h2hNB">Mohamed</span>
@@ -1719,6 +1745,7 @@ function buildSeats() {
       cam: card.querySelector(".cam"),
       gpc: card.querySelector(".gpc"),
       gtar: card.querySelector(".gtar"),
+      goalbox: card.querySelector(".goal"),
       bar: card.querySelector(".bar > i"),
       today: card.querySelector(".today"),
       streak: card.querySelector(".streak"),
@@ -1808,13 +1835,14 @@ function renderSeat(pid) {
   }
 
   const goalMin = dailyGoalOf(pid);
-  const goal = Math.max(60, goalMin * 60);
-  const pct = Math.max(0, Math.round((live / goal) * 100));
-  e.bar.style.width = Math.min(100, pct) + "%";
-  e.gpc.textContent = pct + "%";
+  const goal = goalMin ? Math.max(60, goalMin * 60) : 0;
+  const pct = goal ? Math.max(0, Math.round((live / goal) * 100)) : 0;
+  e.bar.style.width = (goal ? Math.min(100, pct) : 0) + "%";
+  e.gpc.textContent = goal ? pct + "%" : "";
+  if (e.goalbox) e.goalbox.classList.toggle("open", !goal);
   if (e.gtar && !(state.tarEdit === pid && isMe)) {
     e.gtar.className = "gtar" + (isMe ? " mine" : "");
-    e.gtar.textContent = fmtGoalHours(goalMin);
+    e.gtar.textContent = goalText(pid);
     e.gtar.title = isMe ? "عدّل هدف اليوم" : "";
   }
   e.today.textContent = fmtHM(live);
@@ -2429,6 +2457,10 @@ function prevReadWeek() {
 function fmtRead(sec) { return sec > 0 ? fmtMinutes(sec) : "0"; }
 function renderReadChallenge() {
   const el = $("rchallenge"); if (!el) return;
+  /* one challenge block only: the reading numbers ride inside it now */
+  if (el.innerHTML) el.innerHTML = "";
+  el.style.display = "none";
+  if (true) return;
   const wk = readWeekStartKey(nowMs());
   const w = (state.readWeeks || {})[wk] || { h: 0, m: 0 };
   const me = state.me || "hamza";
@@ -2566,11 +2598,10 @@ function renderWinner() {
     const sec = w.winner === "hamza" ? w.h : w.m;
     const verb = w.winner === state.me ? "كسبت" : "كسب";
     text = "مبروك يا " + name + "! " + verb + " الأسبوع اللي فات بـ " + fmtArabicHours(sec) +
-           " مذاكرة، وخد كأس الأسبوع";
+           " مذاكرة، وخد ميدالية الأسبوع";
   }
   el.style.display = "";
-  el.innerHTML = '<span class="wb-i">' + ICO.trophy + "</span>" +
-                 '<span class="wb-t">' + esc(text) + "</span>" +
+  el.innerHTML = '<span class="wb-t">' + esc(text) + "</span>" +
                  '<button class="wb-x" type="button" aria-label="إغلاق">✕</button>';
   const x = el.querySelector(".wb-x");
   if (x) x.addEventListener("click", function () {
@@ -2578,15 +2609,23 @@ function renderWinner() {
     el.style.display = "none";
   });
 }
-/* what the winner actually gets: the trophy is the prize, not an icon */
+/* the reading side of the same block, so there is only ever one challenge row */
+function readBit(me) {
+  if (!state.firstReadDay) return "";
+  const other = me === "hamza" ? "mohamed" : "hamza";
+  const wk = readWeekStartKey(nowMs());
+  const w = (state.readWeeks || {})[wk] || { h: 0, m: 0 };
+  const mine = (me === "hamza" ? w.h : w.m) + liveReadExtra(me);
+  const theirs = (other === "hamza" ? w.h : w.m) + liveReadExtra(other);
+  return " · قراءة: " + pname(me) + " " + fmtRead(mine) + " · " + pname(other) + " " + fmtRead(theirs);
+}
+/* what the winner actually gets: the prize is named, never drawn as a trophy */
 function prizesHtml(me) {
   const tr = trophiesOf(me).length, mo = monthTrophiesOf(me).length;
   return '<div class="prizes">' +
-    '<div class="pz"><span class="pzi">' + ICO.trophy + '</span>' +
-      '<span class="pzt"><b>كأس الأسبوع</b><i>الكسبان بياخده</i></span>' +
+    '<div class="pz"><span class="pzt"><b>ميدالية الأسبوع</b><i>للكسبان آخر كل أسبوع</i></span>' +
       '<span class="pzc">' + tr + '</span></div>' +
-    '<div class="pz"><span class="pzi">' + ICO.medal + '</span>' +
-      '<span class="pzt"><b>ميدالية الشهر</b><i>لأكتر حد مذاكرة في الشهر</i></span>' +
+    '<div class="pz"><span class="pzt"><b>كأس الشهر</b><i>لأكتر حد مذاكرة في الشهر</i></span>' +
       '<span class="pzc">' + mo + '</span></div>' +
     '</div>';
 }
@@ -2605,8 +2644,8 @@ function renderChallenge() {
   if (!state.firstDay) {
     el.className = "challenge";
     el.style.display = "";
-    el.innerHTML = '<div class="cl"><div class="ct">' + ICO.trophy +
-      " تحدي وجوايز</div><div class=\"cs\">الأسبوع 7 أيام، بيبدأ من أول يوم مذاكرة لأي حد فيكم. الكسبان بياخد كأس الأسبوع.</div></div>" +
+    el.innerHTML = '<div class="cl"><div class="ct">' +
+      "تحدي وجوايز</div><div class=\"cs\">الأسبوع 7 أيام، بيبدأ من أول يوم مذاكرة لأي حد فيكم. الكسبان بياخد ميدالية الأسبوع.</div></div>" +
       prizesHtml(me);
     return;
   }
@@ -2619,9 +2658,9 @@ function renderChallenge() {
   el.className = "challenge";
   el.innerHTML =
     '<div class="cl">' +
-      '<div class="ct">' + ICO.trophy + ' تحدي وجوايز <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
+      '<div class="ct">تحدي وجوايز <span class="cw">' + wk + " → " + weekEndKey(wk) + "</span></div>" +
       '<div class="cs">' + line + ' · فاضل ' + arDays(daysLeftInWeek()) +
-        '<span class="more"> · ' + pname(me) + " " + fmtArabicHours(mine) + " س · " + pname(other) + " " + fmtArabicHours(theirs) + " س</span></div>" +
+        '<span class="more"> · ' + pname(me) + " " + fmtArabicHours(mine) + " س · " + pname(other) + " " + fmtArabicHours(theirs) + " س" + readBit(me) + "</span></div>" +
     "</div>" +
     prizesHtml(me);
 }
@@ -2810,9 +2849,17 @@ function renderProfile() {
 
   $("profName").textContent = pname(pid);
   const myStreak = streakOf(s);
-  $("profSub").textContent = "علمي رياضة · " + (myStreak
-    ? arDays(myStreak) + " ورا بعض"
-    : "لسه مفيش سلسلة") + " · هدف النهاردة " + fmtArabicHours(CONFIG.DAILY_GOAL_MIN * 60);
+  const gEdit = state.pfGoalEdit && $("pfGoalIn");
+  if (!gEdit) {
+    const gHtml = state.pfGoalEdit
+      ? '<span class="pfgoal-edit"><input id="pfGoalIn" class="tarIn" type="text" inputmode="decimal" dir="ltr" placeholder="مثال 4" value="' +
+        (dailyGoalOf(state.me) ? (dailyGoalOf(state.me) / 60) : "") + '"><button id="pfGoalOk" class="tarOk" type="button">حفظ</button></span>'
+      : '<button class="pfgoal" id="pfGoal" type="button">' + goalText(pid) + "</button>";
+    $("profSub").innerHTML = "علمي رياضة · " + (myStreak
+      ? arDays(myStreak) + " ورا بعض"
+      : "لسه مفيش سلسلة") + " · هدف النهاردة " + gHtml;
+    if (state.pfGoalEdit) { const gi = $("pfGoalIn"); if (gi) { try { gi.focus(); } catch (e) {} } }
+  }
   const av = $("profAv");
   const pc = state.photoCache[pid];
   av.innerHTML = pc && pc.data ? '<img alt="" src="' + pc.data + '">'
@@ -2872,7 +2919,7 @@ function renderTrophies(pid) {
   const wk = weekStartKey(nowMs());
   const cur = (state.room.weeks || {})[wk] || { h: 0, m: 0 };
 
-  let html = '<div class="panel"><h3>' + ICO.trophy + ' التحدي والتروفي <span class="c">' + weeksWord(weeks.length) + " · " + monthsWord(months.length) + "</span></h3>";
+  let html = '<div class="panel"><h3>تحدي وجوايز <span class="c">' + weeksWord(weeks.length) + " · " + monthsWord(months.length) + "</span></h3>";
   html += '<div class="nowweek">تحدي الأسبوع الحالي: <b>' + fmtArabicHours((pid === "hamza" ? cur.h : cur.m) + Math.round(liveExtra(pid))) + "</b> vs <b>" +
           fmtArabicHours((other === "hamza" ? cur.h : cur.m) + Math.round(liveExtra(other))) + "</b> س · فاضل " + arDays(daysLeftInWeek()) + "</div>";
 
@@ -2882,22 +2929,22 @@ function renderTrophies(pid) {
     html += '<div class="nowweek">تحدي القراءة الحالي: <b>' + fmtRead((pid === "hamza" ? rc.h : rc.m) + liveReadExtra(pid)) + "</b> vs <b>" +
             fmtRead((other === "hamza" ? rc.h : rc.m) + liveReadExtra(other)) + "</b> · فاضل " + arDays(readDaysLeft()) + "</div>";
   }
-  html += '<div class="th">جوايز الأسابيع</div><div class="tgrid">';
-  if (!weeks.length) html += '<div class="empty">لسه مفيش تروفيات · التحدي بيبدأ يوم الجمعة</div>';
+  html += '<div class="th">ميداليات الأسابيع</div><div class="tgrid">';
+  if (!weeks.length) html += '<div class="empty">لسه مفيش ميداليات · التحدي بيبدأ يوم الجمعة</div>';
   weeks.forEach(function (w) {
     const x = state.room.weeks[w] || {};
     const mine = pid === "hamza" ? x.h : x.m;
     const theirs = pid === "hamza" ? x.m : x.h;
-    html += '<div class="tcard"><div class="ti">' + ICO.trophy + '</div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
+    html += '<div class="tcard"><div class="ti"></div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
             '<div class="ts">' + w + " → " + weekEndKey(w) + "</div>" +
             '<div class="tn">' + fmtArabicHours(mine) + " مقابل " + fmtArabicHours(theirs) + "</div></div></div>";
   });
   html += "</div>";
 
-  html += '<div class="th">جوايز الشهور</div><div class="tgrid">';
+  html += '<div class="th">كؤوس الشهور</div><div class="tgrid">';
   if (!months.length) html += '<div class="empty">مفيش جايزة شهر لسه · بتتحسب آخر كل شهر</div>';
   months.forEach(function (m) {
-    html += '<div class="tcard gold"><div class="ti">' + ICO.medal + '</div><div><div class="tt">كسبت شهر ' + monthName(m.month) + "</div>" +
+    html += '<div class="tcard gold"><div class="ti"></div><div><div class="tt">كسبت كأس شهر ' + monthName(m.month) + "</div>" +
             '<div class="ts">' + m.mine + " " + weeksWord(m.mine) + " مقابل " + m.theirs + " لـ " + pname(other) + "</div></div></div>";
   });
   html += "</div></div>";
@@ -2992,7 +3039,7 @@ function renderLog() {
         '<div class="lchips">' + chips + "</div></div>";
     }).join("");
     const w = wins[day];
-    const win = w ? '<span class="lwin">' + ICO.trophy + " كسب تحدي الأسبوع: " + esc(pname(w)) + "</span>" : "";
+    const win = w ? '<span class="lwin">كسب ميدالية الأسبوع: ' + esc(pname(w)) + "</span>" : "";
     const rw = readWins[day];
     const rwin = rw ? '<span class="lwin rd">' + ICO.book + " كسب تحدي القراءة: " + esc(pname(rw)) + "</span>" : "";
     return '<div class="logrow" dir="rtl"><div class="lhead"><span class="ldate">' + enDate(day) + "</span>" + win + rwin + "</div>" +
@@ -3909,15 +3956,29 @@ function showCheerBanner(from) {
 }
 
 /* ---------- the daily hours target (open: he sets it, any number) ---------- */
+/* 0 means "no number set": the goal is open, so nothing is measured against it */
 function dailyGoalOf(pid) {
   const d = (state.room.dailygoal || {})[pid];
-  const m = d && Number(d.min) > 0 ? Number(d.min) : CONFIG.DAILY_GOAL_MIN;
-  return Math.max(15, Math.min(24 * 60, Math.round(m)));
+  const m = d && Number(d.min) > 0 ? Number(d.min) : 0;
+  return m ? Math.max(15, Math.min(24 * 60, Math.round(m))) : 0;
+}
+function goalText(pid) {
+  const m = dailyGoalOf(pid);
+  return m ? fmtGoalHours(m) : "لا نهائية";
 }
 function fmtGoalHours(min) {
   const h = min / 60;
   const txt = (Math.round(h * 100) % 100 === 0) ? String(Math.round(h)) : String(Math.round(h * 10) / 10);
   return txt + "h";
+}
+async function clearDailyGoal(pid) {
+  if (!pid || pid !== state.me) return;
+  state.room.dailygoal = state.room.dailygoal || {};
+  delete state.room.dailygoal[pid];
+  state.tarEdit = null;
+  renderAll();
+  try { await fdel("dailygoal/" + pid); state.online = true; } catch (e) { state.online = false; }
+  toast("هدف اليوم مفتوح · لا نهائية", "green");
 }
 async function setDailyGoal(pid, hours) {
   if (!pid || pid !== state.me) return;
@@ -3933,17 +3994,20 @@ function startTarEdit(pid) {
   if (pid !== state.me) return;
   const e = els[pid]; if (!e || !e.gtar) return;
   state.tarEdit = pid;
-  const h = dailyGoalOf(pid) / 60;
+  const g = dailyGoalOf(pid);
+  const h = g / 60;
   e.gtar.className = "gtar edit";
-  e.gtar.innerHTML = '<input class="tarIn" type="text" inputmode="decimal" dir="ltr" value="' +
-    (Math.round(h * 100) / 100) + '" aria-label="هدف اليوم بالساعات"><button class="tarOk" type="button">حفظ</button>';
+  e.gtar.innerHTML = '<input class="tarIn" type="text" inputmode="decimal" dir="ltr" placeholder="مثال 4" value="' +
+    (g ? (Math.round(h * 100) / 100) : "") + '" aria-label="هدف اليوم بالساعات"><button class="tarOk" type="button">حفظ</button>';
   const inp = e.gtar.querySelector(".tarIn");
   if (inp) { try { inp.focus(); inp.select(); } catch (err) {} }
 }
 function commitTarEdit(pid) {
   const e = els[pid]; if (!e || !e.gtar) return;
   const inp = e.gtar.querySelector(".tarIn");
-  const v = inp ? parseFloat(String(inp.value).replace(",", ".")) : NaN;
+  const raw = inp ? String(inp.value).trim() : "";
+  if (!raw) { clearDailyGoal(pid); return; }
+  const v = parseFloat(raw.replace(",", "."));
   if (!isFinite(v) || v <= 0) { toast("اكتب رقم ساعات صحيح", "amber"); if (inp) { inp.focus(); } return; }
   setDailyGoal(pid, v);
 }
@@ -4012,10 +4076,18 @@ function renderTasks(pid) {
   e.taskSig = sig;
   let html = "";
   if (!list.length) html += '<div class="empty">' + (isMe ? "اكتب أول مهمة تحت" : "لسه مفيش مهام") + "</div>";
-  html += list.map(function (t) {
-    return '<div class="ti' + (t.done ? " done" : "") + '"><input type="checkbox" data-tid="' + t.id + '"' +
-      (t.done ? " checked" : "") + (isMe ? "" : " disabled") + '><span>' + esc(t.text) + "</span>" +
-      (isMe ? '<button class="del" type="button" data-delt="' + t.id + '">&times;</button>' : "") + "</div>";
+  html += list.map(function (t, i) {
+    const n = i + 1;
+    const tick = isMe
+      ? '<button class="tk" type="button" data-tid="' + t.id + '" aria-pressed="' + (t.done ? "true" : "false") +
+        '" title="خلصتها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></button>'
+      : '<span class="tk ro' + (t.done ? " on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>';
+    return '<div class="ti' + (t.done ? " done" : "") + '">' +
+      '<span class="tn">' + n + "</span>" +
+      '<span class="tx">' + esc(t.text) + "</span>" +
+      tick +
+      (isMe ? '<button class="del" type="button" data-delt="' + t.id + '" title="امسحها">&times;</button>' : "") +
+      "</div>";
   }).join("");
   if (isMe) {
     html += '<div class="add"><input type="text" maxlength="60" dir="auto" placeholder="مهمة جديدة"><button type="button" data-addt="1">ضيف</button></div>';
@@ -4050,6 +4122,20 @@ function initFeatures() {
   window.addEventListener("resize", fitActionBar);
   window.addEventListener("orientationchange", fitActionBar);
   document.addEventListener("click", function (ev) {
+    const pg = ev.target.closest ? ev.target.closest("#pfGoal") : null;
+    if (pg) { state.pfGoalEdit = true; renderProfile(); return; }
+    const pok = ev.target.closest ? ev.target.closest("#pfGoalOk") : null;
+    if (pok) {
+      const gi = $("pfGoalIn");
+      const raw = gi ? String(gi.value).trim() : "";
+      state.pfGoalEdit = false;
+      if (!raw) { clearDailyGoal(state.me); renderProfile(); return; }
+      const v = parseFloat(raw.replace(",", "."));
+      if (!isFinite(v) || v <= 0) { toast("اكتب رقم ساعات صحيح", "amber"); renderProfile(); return; }
+      setDailyGoal(state.me, v);
+      renderProfile();
+      return;
+    }
     const pop = $("bellPop"), bell = $("bellBtn");
     if (!pop || !pop.classList.contains("on")) return;
     if (pop.contains(ev.target) || (bell && bell.contains(ev.target))) return;
@@ -4099,18 +4185,17 @@ function initFeatures() {
         if (card && inp) addTask(card.dataset.pid, inp.value);
         return;
       }
+      const tkb = t.closest ? t.closest(".tk[data-tid]") : null;
+      if (tkb) {
+        const card = tkb.closest(".seat");
+        if (card) toggleTask(card.dataset.pid, tkb.getAttribute("data-tid"));
+        return;
+      }
       const delb = t.closest ? t.closest("[data-delt]") : null;
       if (delb) {
         const card = delb.closest(".seat");
         if (card) delTask(card.dataset.pid, delb.getAttribute("data-delt"));
         return;
-      }
-    });
-    host.addEventListener("change", function (ev) {
-      const t = ev.target;
-      if (t && t.matches && t.matches('input[type="checkbox"][data-tid]')) {
-        const card = t.closest(".seat");
-        if (card) toggleTask(card.dataset.pid, t.getAttribute("data-tid"));
       }
     });
     host.addEventListener("keydown", function (ev) {
@@ -4121,6 +4206,7 @@ function initFeatures() {
         else if (ev.key === "Escape") { ev.preventDefault(); if (card) cancelTarEdit(card.dataset.pid); }
         return;
       }
+      if (ev.key === "Escape" && state.pfGoalEdit) { state.pfGoalEdit = false; renderProfile(); return; }
       if (ev.key !== "Enter") return;
       const t = ev.target;
       if (!t || !t.closest || !t.closest(".taskbox .add")) return;
