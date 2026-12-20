@@ -138,37 +138,26 @@
   /* ---------- person scene: chair, desk, face ---------- */
   .stage .glow{opacity:0;transition:opacity .6s}
   .stage .glow-a{opacity:0}
-  .stage[data-state="study"] .glow-g{opacity:1;animation:glowPulse 3.6s ease-in-out infinite}
-  .stage[data-state="break"] .glow-a{opacity:1;animation:glowPulse 2.6s ease-in-out infinite}
+  .stage[data-state="study"] .glow-g{opacity:1}
+  .stage[data-state="break"] .glow-a{opacity:1}
   .stage .dim{opacity:0}
-  .stage[data-state="idle"] .dim{animation:dimIn .4s ease-out forwards}
-  @keyframes dimIn{from{opacity:0}to{opacity:.5}}
+  .stage[data-state="idle"] .dim{opacity:.5}
   .stage .head{transform-box:view-box;transform-origin:240px 96px;transition:transform .55s cubic-bezier(.2,1.4,.4,1)}
   .stage[data-state="break"] .head{transform:rotate(-7deg) translateY(-2px)}
   .stage .offmark{opacity:0;transition:opacity .35s}
   .stage[data-state="idle"] .offmark{opacity:1}
-  .stage .offmark{animation:none}
-  .stage[data-state="idle"] .offmark{animation:offBlink 3.4s ease-in-out infinite}
   .stage .laugh{opacity:0}
-  .stage[data-state="break"] .laugh{opacity:1;animation:laughBob 1.8s ease-in-out infinite}
-  @keyframes laughBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+  .stage[data-state="break"] .laugh{opacity:1}
   .stage .cup,.stage .sparks{opacity:0;transition:opacity .4s}
   .stage[data-state="break"] .cup,.stage[data-state="break"] .sparks{opacity:1}
   .stage .pencil{opacity:0;transition:opacity .3s}
-  .stage[data-state="study"] .pencil{opacity:1;animation:write 1.5s ease-in-out infinite}
+  .stage[data-state="study"] .pencil{opacity:1}
   .stage .book{opacity:.45;transition:opacity .4s}
   .stage[data-state="study"] .book{opacity:1}
   .stage .steam{opacity:0}
-  .stage[data-state="break"] .steam{animation:steam 2.6s ease-in-out infinite}
-  .stage[data-state="break"] .steam.s2{animation-delay:.9s}
-  .stage[data-state="break"] .sparks{animation:twinkle 2.4s ease-in-out infinite}
+  .stage[data-state="break"] .steam{opacity:.35}
   .stage .eye{transition:.3s}
   .stage[data-state="break"] .mouth{transform:scaleY(1.6)}
-  @keyframes glowPulse{0%,100%{opacity:.72}50%{opacity:1}}
-  @keyframes write{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
-  @keyframes steam{0%{opacity:.08;transform:translateY(3px)}50%{opacity:.65}100%{opacity:0;transform:translateY(-7px)}}
-  @keyframes twinkle{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
-  @keyframes offBlink{0%,100%{opacity:1}48%{opacity:1}52%{opacity:.45}}
 
   /* soft motion on everything clickable */
   .seat{transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .3s,border-color .3s,background .3s}
@@ -1300,8 +1289,7 @@ function renderBanner() {
       ? "سلسلة مع بعض: " + arDays(info.days) + " · محاولات الاستعادة المتاحة: " + info.left + " من " + CONFIG.RESTORES_PER_MONTH
       : "لسه مفيش سلسلة مع بعض · لازم الاتنين يذاكروا في نفس اليوم";
   }
-  const d = state.lastPoll ? Math.round((Date.now() - state.lastPoll) / 1000) : 0;
-  $("lastUpd").textContent = state.online ? ("آخر تحديث " + (d <= 2 ? "دلوقتي" : "من " + d + " ثانية")) : "مش متصل";
+  $("lastUpd").textContent = state.online ? "آخر تحديث دلوقتي" : "مش متصل";
 }
 function liveExtra(pid) {
   const s = seat(pid);
