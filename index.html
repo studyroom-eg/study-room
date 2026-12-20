@@ -1539,7 +1539,7 @@ function loadGoogleSdk() {
     add("firebase-app-compat.js")
       .then(function () { return add("firebase-auth-compat.js"); })
       .then(function () { initSdk(); resolve(); })
-      .catch(function (e) { G.failed = true; G.loading = null; reject(e); });
+      .catch(function (e) { G.failed = true; G.loading = null; recoverNow(); reject(e); });
   });
   return G.loading;
 }
@@ -1674,10 +1674,36 @@ function photosBase() {
 async function papi(path, method, body) {
   return apiUrl(photosBase() + (path ? "/" + path : "") + ".json", method, body, false);
 }
-const fget = function (p) { return api(p, "GET"); };
-const fput = function (p, v) { return api(p, "PUT", v); };
-const fpatch = function (p, v) { return api(p, "PATCH", v); };
-const fdel = function (p) { return api(p, "DELETE"); };
+/* ---------- getting back online ----------
+   A failed call must never leave the page stuck offline. One scheduler retries
+   the room load, the live stream and the SDK download, backing off 3s to 20s,
+   and stops as soon as a call succeeds. */
+const RECOVER = { t: null, n: 0 };
+function recoverNow() {
+  if (RECOVER.t) return;
+  const wait = [3000, 6000, 12000, 20000][Math.min(RECOVER.n, 3)];
+  RECOVER.n++;
+  RECOVER.t = setTimeout(function () {
+    RECOVER.t = null;
+    if (!configured()) return;
+    if (!G.ready) { G.failed = false; try { loadGoogleSdk().catch(function () {}); } catch (e) {} }
+    if (!state.me) { try { authResume(); } catch (e) {} return; }
+    try { poll(); } catch (e) {}
+    if (!LIVE.es) { try { liveStart(); } catch (e) {} }
+  }, wait);
+}
+function backOnline() {
+  RECOVER.n = 0;
+  if (RECOVER.t) { clearTimeout(RECOVER.t); RECOVER.t = null; }
+}
+function withRecover(p) {
+  return p.then(function (v) { backOnline(); markOnline(); return v; },
+                function (e) { markOffline(); recoverNow(); throw e; });
+}
+const fget = function (p) { return withRecover(api(p, "GET")); };
+const fput = function (p, v) { return withRecover(api(p, "PUT", v)); };
+const fpatch = function (p, v) { return withRecover(api(p, "PATCH", v)); };
+const fdel = function (p) { return withRecover(api(p, "DELETE")); };
 
 async function syncClock() {
   try {
@@ -1706,6 +1732,7 @@ const state = {
   seenMsg: {},
   seenQ: {},
   seenSession: {},       // pid -> sessionId
+  offlineSince: 0,       // when the connection first dropped, for the calm banner
   seenEv: {},
   seededEvents: false,
   taskOpen: {},
@@ -1993,9 +2020,9 @@ function renderSeat(pid) {
     e.clockT.textContent = fmtClock(remainBreak);
     e.cap.textContent = "وقت بريك";
   } else {
-    const here = !isMe && isPresent(pid);
+    const here = isMe || isPresent(pid);
     e.pill.className = "pill " + (here ? "p" : "i");
-    e.pillTxt.textContent = here ? "فاتح الموقع" : "Away";
+    e.pillTxt.textContent = here ? "نشط" : "بره";
     e.st.textContent = isMe ? "اضغط Start وابدأ مذاكرة"
       : (here ? "قاعد في الغرفة بس مش بيذاكر" : "قاعد برا الغرفة دلوقتي");
     e.clock.className = "clock idle";
@@ -2119,7 +2146,19 @@ function liveReadExtra(pid) {
 function renderStatus() {
   const ld = $("liveDot");
   if (ld) ld.className = "dot" + (state.online ? "" : " off");
-  $("offline").style.display = state.online ? "none" : "block";
+  const off = $("offline");
+  if (!off) return;
+  /* a blip must stay invisible: the banner only appears after 15 seconds down */
+  const down = !state.online && state.offlineSince && (Date.now() - state.offlineSince) > 15000;
+  off.style.display = down ? "block" : "none";
+}
+function markOffline() {
+  if (!state.offlineSince) state.offlineSince = Date.now();
+  state.online = false;
+}
+function markOnline() {
+  state.offlineSince = 0;
+  if (!state.online) { state.online = true; renderStatus(); }
 }
 
 /* ================= sessions ================= */
@@ -3574,6 +3613,7 @@ function liveStart() {
       if (gen !== LIVE.gen) return;
       LIVE.open = true; LIVE.retry = 0;
       state.live = true;
+      markOnline();
       renderStatus();
     });
     es.addEventListener("put", function (ev) { if (gen === LIVE.gen) liveApply(ev, "put"); });
@@ -3609,13 +3649,14 @@ async function poll() {
       dailygoal: room.dailygoal || {},
       adhkar: room.adhkar || {}, prayers: room.prayers || {}, presence: room.presence || {}
     };
-    state.online = true;
+    markOnline();
     state.lastPoll = Date.now();
     detectChanges(prev);
     renderAll();
   } catch (e) {
-    state.online = false;
+    markOffline();
     renderStatus();
+    recoverNow();
   }
   pollBusy = false;
 }
@@ -3737,7 +3778,7 @@ function startPolling() {
     /* the stream can go quiet without closing: a slow refetch keeps the room honest */
     else setInterval(function () { if (document.visibilityState === "visible") poll(); }, 20000);
     setInterval(refreshWeeks, 60000);
-  setInterval(paintPrayer, 1000);
+  setInterval(function () { paintPrayer(); renderStatus(); }, 1000);
   setInterval(watchPresence, 5000);
   setInterval(function () { loadPrayerTimes(); }, 60000);
     setInterval(liveWatch, 15000);
