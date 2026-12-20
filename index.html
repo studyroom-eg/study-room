@@ -488,19 +488,29 @@
   .adhkarbox .ak-tt{font-size:11px;font-weight:800;color:#9ff0cc;letter-spacing:.2px}
   .adhkarbox .ak-tx{font-size:12.5px;line-height:1.85;color:#e7f3ee}
   .adhkarbox .ak-p{font-size:10.5px;font-weight:800;color:#9ff0cc;background:rgba(52,185,138,.12);
-    border:1px solid rgba(52,185,138,.24);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+    border:1px solid rgba(52,185,138,.24);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums;
+    will-change:transform,opacity}
+  @keyframes akPop{0%{transform:translateY(4px) scale(.94);opacity:.45}
+    55%{transform:translateY(0) scale(1.04);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+  .adhkarbox .ak-p.bump{animation:akPop .17s cubic-bezier(.2,.8,.3,1)}
   .adhkarbox .ak-f{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .adhkarbox .ak-n{font-size:10px;color:#8ea39c}
+  /* the buttons never move: a hover transform under the cursor made them jitter */
   .adhkarbox .ak-b{font-family:inherit;font-size:12px;font-weight:800;color:#062018;cursor:pointer;border:0;
     border-radius:10px;padding:7px 22px;background:linear-gradient(180deg,#41d29e,#2ea87c);
     box-shadow:0 10px 22px -16px rgba(52,185,138,.95),inset 0 1px 0 rgba(255,255,255,.28);
-    transition:transform .18s cubic-bezier(.2,.8,.3,1),filter .2s}
-  .adhkarbox .ak-b:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    transition:filter .16s,background .16s;will-change:filter}
+  .adhkarbox .ak-b:hover{filter:brightness(1.07)}
+  .adhkarbox .ak-b:active{filter:brightness(.94)}
   .adhkarbox .ak-bar{height:3px;border-radius:99px;background:rgba(52,185,138,.14);overflow:hidden}
   .adhkarbox .ak-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2ea87c,#9ff0cc);
     transition:width .4s cubic-bezier(.2,.8,.3,1)}
+  .prayerbox .ak-tx{font-size:13.5px;font-weight:700;color:#e7f3ee}
+  .prayerbox .ak-tt{font-size:13px;font-weight:800;color:#9ff0cc}
   @media (max-width:720px){
     .adhkarbox{padding:10px 11px;gap:6px;border-radius:12px}
+    .prayerbox .ak-tx{font-size:12.5px}
+    .prayerbox .ak-tt{font-size:12px}
     .adhkarbox .ak-tx{font-size:11.5px;line-height:1.7}
     .adhkarbox .ak-tt{font-size:10.5px}
     .adhkarbox .ak-h .ak-sub{display:none}
@@ -510,7 +520,8 @@
   .adhkarbox .ak-btns{display:flex;align-items:center;gap:7px}
   .adhkarbox .ak-b.gh{background:#111a18;color:#cfe0db;border:1px solid var(--line2);box-shadow:none;
     padding:7px 15px;font-weight:700}
-  .adhkarbox .ak-b.gh:hover{background:#17231f;transform:translateY(-1px);filter:none}
+  .adhkarbox .ak-b.gh:hover{background:#17231f;filter:none}
+  .adhkarbox .ak-b.gh:active{background:#1d2b27}
   /* prizes: the trophy is what the winner gets, so it reads as a prize */
   .chside{display:flex;flex-direction:column;gap:7px;align-items:flex-start;flex:0 0 auto}
   .rdc{display:flex;flex-direction:column;gap:4px;padding:7px 11px;border-radius:12px;min-width:210px;
@@ -690,6 +701,11 @@
   .luser .lachip{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;color:#bfe8d8;
     background:rgba(52,185,138,.09);border:1px solid rgba(52,185,138,.22);border-radius:999px;padding:1px 9px}
   .luser .lask{font-size:10px;color:#8ea39c;line-height:1.6}
+  .luser .lpr{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .luser .lprc{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 9px;
+    border:1px solid var(--line2);color:#cfe0db;background:#111a18}
+  .luser .lprc.ok{color:#bfe8d8;background:rgba(52,185,138,.09);border-color:rgba(52,185,138,.22)}
+  .luser .lprc.no{color:#c9b48f;background:rgba(233,180,92,.07);border-color:rgba(233,180,92,.2)}
   .luser.empty .lv{color:var(--dim2);font-weight:400}
   @media (max-width:720px){
     .logtot{grid-template-columns:1fr 1fr;gap:8px}
@@ -1932,6 +1948,7 @@ function setPhoto(pid, dataUrl) {
 function renderSeat(pid) {
   const e = els[pid]; if (!e) return;
   if (state.adhkarRun && pid === state.me) setTimeout(function () { try { renderAdhkar(); } catch (err) {} }, 0);
+  if (state.prayerRun && pid === state.me) setTimeout(function () { try { renderPrayer(); } catch (err) {} }, 0);
   const s = seat(pid), t = nowMs();
   const isMe = pid === state.me;                 /* the signed-in account: actions */
   const isYou = !!state.me && pid === persp();    /* the point of view on screen: the "You" label */
@@ -2099,8 +2116,8 @@ async function startSession() {
   if (!configured() || !state.me) return;
   const s = seat(state.me);
   if (s.status !== "idle") return;
-  const pw = prayerNow();
-  if (pw && pw.active) { toast("وقت صلاة " + pw.name + " · الغرفة هترجع بعد " + fmtMinutes(pw.left), "amber"); return; }
+  const pQ = prayerQueue(true);
+  if (pQ.length) { state.prayerSeq = { total: pQ.length, done: 0 }; openPrayer(pQ); return; }
   if (adhkarPending()) { openAdhkar(); return; }
   const mode = MODES[state.mode] || MODES["50"];
   const today = dayKey();
@@ -3194,6 +3211,11 @@ function renderLog() {
     const blocks = Object.keys(PEOPLE).map(function (pid) {
       const rows = dayEntries(pid, day);
       const aks = adhkarMarks(pid, day);
+      const prs = prayerMarks(pid, day);
+      const prHtml = prs.length ? '<div class="lpr">' + prs.map(function (x) {
+        return '<span class="lprc ' + (x.ans === "yes" ? "ok" : "no") + '" dir="auto">' +
+          esc(x.name) + " · " + (x.ans === "yes" ? "صلى" : "مصلتش") + "</span>";
+      }).join("") + "</div>" : "";
       const akHtml = aks.length ? '<div class="ladh">' + aks.map(function (x) {
         return '<div class="akrow"><span class="lachip" dir="auto">' + esc(x.main) + "</span>" +
           (x.sk.length ? '<span class="lask" dir="auto">اتخطى: ' + esc(x.sk.join(" · ")) + "</span>" : "") +
@@ -3206,17 +3228,17 @@ function renderLog() {
         .map(function (k) { return '<span class="lchip" dir="auto">' + esc(k) + "</span>"; }).join("");
       const name = pname(pid);
       if (!rows.length) {
-        if (!aks.length) {
+        if (!aks.length && !prs.length) {
           return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
             '</span><span class="lv">مفيش مذاكرة</span></div></div>';
         }
         return '<div class="luser empty"><div class="lrow1"><span class="ln">' + esc(name) +
-          '</span><span class="lv">مفيش مذاكرة</span></div>' + akHtml + "</div>";
+          '</span><span class="lv">مفيش مذاكرة</span></div>' + prHtml + akHtml + "</div>";
       }
       return '<div class="luser"><div class="lrow1"><span class="ln">' + esc(name) +
         '</span><span class="lv">' + fmtArabicHours(sec) + "</span></div>" +
         '<div class="ls">' + sessionsWord(rows.length) + "</div>" +
-        '<div class="lchips">' + chips + "</div>" + akHtml + "</div>";
+        '<div class="lchips">' + chips + "</div>" + prHtml + akHtml + "</div>";
     }).join("");
     const w = wins[day];
     const win = w ? '<span class="lwin">كسب ميدالية الأسبوع: ' + esc(pname(w)) + "</span>" : "";
@@ -3313,7 +3335,7 @@ function roomShape(raw) {
     seats: raw.seats || {}, msgs: raw.msgs || {}, questions: raw.questions || {},
     weeks: raw.weeks || {}, events: raw.events || {}, reads: raw.reads || {},
     goal: raw.goal || {}, restore: raw.restore || {}, tasks: raw.tasks || {},
-    dailygoal: raw.dailygoal || {}, adhkar: raw.adhkar || {}
+    dailygoal: raw.dailygoal || {}, adhkar: raw.adhkar || {}, prayers: raw.prayers || {}
   };
 }
 function liveStop() {
@@ -3416,7 +3438,7 @@ async function poll() {
       restore: room.restore || {},
       tasks: room.tasks || {},
       dailygoal: room.dailygoal || {},
-      adhkar: room.adhkar || {}
+      adhkar: room.adhkar || {}, prayers: room.prayers || {}
     };
     state.online = true;
     state.lastPoll = Date.now();
@@ -4062,7 +4084,7 @@ const ADHKAR_EVENING_BEFORE_MAGHRIB = 60;
    لحد اليوم ده (شامل): الشخص ده بس، والفترة دي بس
    من بكره: السويتش بيبقى ملغي، والاتنين بياخدوا الصبح والمساء عادي
    ================================================================ */
-const ADHKAR_TEST = { untilDay: "2026-12-20", onlyPerson: "hamza", onlyPeriod: "evening", ignoreWindow: true };
+const ADHKAR_TEST = { untilDay: "", onlyPerson: "", onlyPeriod: "", ignoreWindow: false };
 /* ================================================================ */
 
 const FEAT = {
@@ -4524,6 +4546,121 @@ function showCheerBanner(from) {
   if (x) x.addEventListener("click", function () { b.classList.remove("on"); });
 }
 
+/* ---------- prayer tracking: one answer per prayer per day ---------- */
+const PRAYER_NAMES = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
+const PRAYER_EARLY_MIN = 10;      /* a press this many minutes before the adhan still opens it */
+function prayerRec(pid, day) {
+  return ((state.room.prayers || {})[pid] || {})[day] || {};
+}
+function prayerAnswer(pid, day, id) {
+  const r = prayerRec(pid, day)[id];
+  return (r && (r.ans === "yes" || r.ans === "no")) ? r.ans : "";
+}
+function prayerSave(pid, day, id, ans) {
+  const val = { ans: ans, at: nowMs() };
+  state.room.prayers = state.room.prayers || {};
+  const mine = state.room.prayers[pid] = state.room.prayers[pid] || {};
+  const d = mine[day] = mine[day] || {};
+  d[id] = val;
+  fpatch("prayers/" + pid + "/" + day + "/" + id, val).catch(function () { state.online = false; });
+}
+/* every prayer whose time has come today and still has no answer, in order.
+   allowEarly lets a press just before the adhan count too. */
+function prayerQueue(allowEarly) {
+  if (window.__SKIP_PRAYER) return [];
+  if (!state.me) return [];
+  const list = prayerList() || [];
+  if (!list.length) return [];
+  const now = nowMs(), day = dayKey(now);
+  const lead = allowEarly ? PRAYER_EARLY_MIN * 60000 : 0;
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    if (now < p.ms - lead) continue;
+    if (prayerAnswer(state.me, day, p.id)) continue;
+    out.push({ p: p, day: day, early: now < p.ms });
+  }
+  return out;
+}
+function prayerDue(allowEarly) {
+  const q = prayerQueue(allowEarly);
+  return q.length ? q[0] : null;
+}
+function openPrayer(q) {
+  const queue = (q && q.length) ? q : prayerQueue(true);
+  if (!queue.length) return;
+  const it = queue[0];
+  state.prayerRun = { id: it.p.id, day: it.day, early: !!it.early, ms: it.p.ms };
+  renderPrayer();
+}
+function closePrayer() {
+  state.prayerRun = null;
+  const e = els[state.me];
+  const box = e && e.stage ? e.stage.querySelector(".prayerbox") : null;
+  if (box) box.remove();
+}
+function renderPrayer() {
+  const pid = state.me;
+  const e = pid ? els[pid] : null;
+  const run = state.prayerRun;
+  if (!e || !e.stage || !run) return;
+  const name = PRAYER_NAMES[run.id] || "";
+  const seq = state.prayerSeq || null;
+  const pos = seq ? Math.min(seq.total, seq.done + 1) : 1;
+  const total = seq ? seq.total : 1;
+  const sig = run.id + "|" + run.day + "|" + pos + "|" + total;
+  let box = e.stage.querySelector(".prayerbox");
+  if (!box) {
+    box = document.createElement("div");
+    box.className = "adhkarbox prayerbox";
+    box.setAttribute("dir", "rtl");
+    e.stage.appendChild(box);
+  }
+  if (box.getAttribute("data-sig") === sig) return;
+  box.setAttribute("data-sig", sig);
+  box.innerHTML =
+    '<div class="ak-h"><span class="ak-k">الصلاة</span><span class="ak-sub">' + esc(name) + " · " + hhmm(run.ms) + "</span>" +
+      (total > 1 ? "<b>" + pos + " من " + total + "</b>" : "") + "</div>" +
+    '<div class="ak-t"><div class="ak-tt">' + esc(name) + (run.early ? " قرّب" : " أذن") + "</div>" +
+      '<div class="ak-tx">صليت ولا مصلتش؟</div></div>' +
+    '<div class="ak-f"><span class="ak-n">' + (run.early ? "لسه شوية على الأذان" : "أذن خلاص") + "</span>" +
+      '<span class="ak-btns"><button class="ak-b gh" type="button" data-pa="no">مصلتش</button>' +
+      '<button class="ak-b" type="button" data-pa="yes">صليت</button></span></div>';
+}
+function answerPrayer(ans) {
+  const pid = state.me, run = state.prayerRun;
+  if (!pid || !run) return;
+  prayerSave(pid, run.day, run.id, ans === "yes" ? "yes" : "no");
+  closePrayer();
+  if (state.prayerSeq) state.prayerSeq.done++;
+  const q = prayerQueue(true);
+  if (q.length) { openPrayer(q); return; }      /* the next missed one */
+  state.prayerSeq = null;
+  toast(ans === "yes" ? "ربنا يتقبل" : "تمام", "green");
+  startSession();
+}
+/* the prompt also comes by itself once the adhan time passes, while he is idle */
+setInterval(function () {
+  try {
+    if (!state.me || state.view !== "room") return;
+    if (state.adhkarRun || state.prayerRun) return;
+    const s = seat(state.me);
+    if (!s || s.status !== "idle") return;
+    const q = prayerQueue(false);
+    if (q.length) { state.prayerSeq = { total: q.length, done: 0 }; openPrayer(q); }
+  } catch (e) {}
+}, 20000);
+function prayerMarks(pid, day) {
+  const rec = prayerRec(pid, day);
+  const out = [];
+  ["fajr", "dhuhr", "asr", "maghrib", "isha"].forEach(function (id) {
+    const r = rec[id];
+    if (!r || (r.ans !== "yes" && r.ans !== "no")) return;
+    out.push({ name: PRAYER_NAMES[id], ans: r.ans });
+  });
+  return out;
+}
+
 /* ---------- adhkar: morning (Fajr -> 08:00) and evening (Asr -> 04:00) ----------
    Each one runs once a day, on the first Start press inside its window.
    "تم" counts: it adds one repeat and only moves on when the dhikr's count is
@@ -4572,14 +4709,19 @@ function adhkarRec(pid, kind, day) {
   const all = (state.room.adhkar || {})[pid] || {};
   const r = (all[day] || {})[kind] || {};
   const sk = Array.isArray(r.sk) ? r.sk.filter(function (x) { return typeof x === "number"; }) : [];
+  const ix = Math.max(0, Math.min(list.length, r.i || 0));
+  /* a poll can bring back a snapshot older than the last tap, so the count the
+     user has already reached locally wins until the write lands */
+  const floor = (state.adhkarFloor || {})[pid + "|" + kind + "|" + day + "|" + ix] || 0;
+  const doneKey = pid + "|" + kind + "|" + day;
   return {
     pid: pid, kind: kind, day: day,
-    i: Math.max(0, Math.min(list.length, r.i || 0)),
-    done: !!r.done,
+    i: ix,
+    done: !!r.done || !!(state.adhkarDone && state.adhkarDone[doneKey]),
     said: r.said || 0,
     skip: r.skip || 0,
     sk: sk,
-    c: r.c || 0,
+    c: Math.max(r.c || 0, floor),
     mk: typeof r.mk === "string" ? r.mk : ""
   };
 }
@@ -4590,6 +4732,13 @@ function adhkarStore(pid, rec) {
   const mine = state.room.adhkar[pid] = state.room.adhkar[pid] || {};
   const d = mine[rec.day] = mine[rec.day] || {};
   d[rec.kind] = val;
+  state.adhkarFloor = state.adhkarFloor || {};
+  const fk = pid + "|" + rec.kind + "|" + rec.day + "|" + (rec.i || 0);
+  state.adhkarFloor[fk] = Math.max(state.adhkarFloor[fk] || 0, rec.c || 0);
+  if (rec.done) {
+    state.adhkarDone = state.adhkarDone || {};
+    state.adhkarDone[pid + "|" + rec.kind + "|" + rec.day] = true;
+  }
   return val;
 }
 function adhkarSave(pid, rec) {
@@ -4657,6 +4806,11 @@ function renderAdhkar() {
     box.setAttribute("dir", "rtl");
     e.stage.appendChild(box);
   }
+  /* a background re-render must not rebuild the panel: replacing the button
+     under the cursor is what swallowed his clicks */
+  const sig = kind + "|" + rec.i + "|" + rec.c + "|" + list.length;
+  if (box.getAttribute("data-sig") === sig) return;
+  box.setAttribute("data-sig", sig);
   box.innerHTML =
     '<div class="ak-h"><span class="ak-k">' + K.label + "</span>" +
       '<span class="ak-sub">' + K.sub() + "</span>" +
@@ -4668,6 +4822,20 @@ function renderAdhkar() {
       '<span class="ak-btns"><button class="ak-b gh" type="button" data-ak="skip">تخطي</button>' +
       '<button class="ak-b" type="button" data-ak="said">تم</button></span></div>' +
     '<div class="ak-bar"><i style="width:' + Math.round((rec.i / list.length) * 100) + '%"></i></div>';
+}
+/* the running counter changes without rebuilding the panel */
+function adhkarBump(rec, need) {
+  const e = els[state.me];
+  const box = e && e.stage ? e.stage.querySelector(".adhkarbox") : null;
+  if (!box) { renderAdhkar(); return; }
+  const p = box.querySelector(".ak-p");
+  if (p) {
+    p.textContent = rec.c + " من " + need;
+    p.classList.remove("bump");
+    void p.offsetWidth;
+    p.classList.add("bump");
+  }
+  box.setAttribute("data-sig", rec.kind + "|" + rec.i + "|" + rec.c + "|" + ADHKAR_KINDS[rec.kind].list().length);
 }
 function adhkarNext(skip) {
   const pid = state.me;
@@ -4688,9 +4856,8 @@ function adhkarNext(skip) {
   } else {
     rec.c = (rec.c || 0) + 1;
     if (rec.c < need) {                      /* still counting this dhikr */
-      adhkarStore(pid, rec);
-      renderAdhkar();
-      adhkarSaveSoon(pid, rec);
+      adhkarBump(rec, need);
+      adhkarSave(pid, rec);
       return;
     }
     rec.said = (rec.said || 0) + 1;           /* the count is complete */
@@ -4951,6 +5118,8 @@ function initFeatures() {
         if (card) commitTarEdit(card.dataset.pid);
         return;
       }
+      const pab = t.closest ? t.closest("[data-pa]") : null;
+      if (pab) { answerPrayer(pab.getAttribute("data-pa")); return; }
       const akb = t.closest ? t.closest("[data-ak]") : null;
       if (akb) { adhkarNext(akb.getAttribute("data-ak") === "skip"); return; }
       const nb = t.closest ? t.closest(".notebtn") : null;
