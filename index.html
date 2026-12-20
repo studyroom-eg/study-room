@@ -274,6 +274,15 @@
 
   /* ---------- overlays ---------- */
   /* ---------- sign-in screen ---------- */
+  .bootwrap{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:18px;background:var(--bg)}
+  .bootwrap.hide{display:none}
+  .bootwrap .blogo{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+    font-size:23px;font-weight:700;color:#04231a;background:linear-gradient(180deg,#43c79b,#2a9d78);
+    box-shadow:0 14px 34px -18px rgba(52,185,138,.7)}
+  .bootwrap .bspin{width:20px;height:20px;border-radius:50%;border:2px solid rgba(52,185,138,.22);
+    border-top-color:var(--green);animation:bspin .9s linear infinite}
+  @keyframes bspin{to{transform:rotate(360deg)}}
   body.locked{overflow:hidden}
   body.locked .wrap{filter:blur(1.8px) brightness(.6) saturate(.95);pointer-events:none;user-select:none}
   .authwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px 18px;
@@ -792,6 +801,12 @@
     <div class="aonce" dir="rtl"><span class="d"></span> دخول مرة واحدة · الجلسة بتفضل محفوظة على الجهاز ده</div>
     <p class="afoot" dir="rtl">أول حساب يدخل الغرفة بياخد مكان <b>Hamza</b>، والتاني مكان <b>Mohamed Hany</b>، وأي حساب تالت مش هيدخل. الحساب هو اللي بيحدد مين انت، ومحدش يقدر يدخل بحساب التاني.</p>
   </form>
+</div>
+
+<!-- boot: shown for the moment it takes to restore a saved sign-in, so the sign-in card never flashes -->
+<div class="bootwrap" id="boot">
+  <div class="blogo">S</div>
+  <div class="bspin" aria-hidden="true"></div>
 </div>
 
 <!-- setup gate -->
@@ -2836,11 +2851,19 @@ function openAcct(on) {
   if (on) { pop.removeAttribute("hidden"); btn.setAttribute("aria-expanded", "true"); }
   else { pop.setAttribute("hidden", ""); btn.setAttribute("aria-expanded", "false"); }
 }
+function setBoot(on) {
+  state.booting = !!on;
+  const b = $("boot");
+  if (b) b.classList.toggle("hide", !on);
+  const g = $("authGate");
+  if (on) { if (g) g.style.display = "none"; }
+  else { setLocked(document.body.classList.contains("locked")); }
+}
 function setLocked(on) {
   document.body.classList.toggle("locked", !!on);
   if (on) openAcct(false);
   const g = $("authGate");
-  if (g) g.style.display = (on && configured()) ? "flex" : "none";
+  if (g) g.style.display = (on && configured() && !state.booting) ? "flex" : "none";
 }
 function authError(msg) { const e = $("authErr"); if (e) e.textContent = msg || ""; }
 let pollingStarted = false;
@@ -3119,13 +3142,18 @@ function boot() {
   renderAll();
 
   if (!configured()) {
+    setBoot(false);
     $("setup").classList.remove("hide");
     state.online = false;
     setLocked(true);
   } else if (loadSession()) {
+    /* a saved sign-in: keep the loading screen up until it is restored or refused */
+    state.booting = true;
     setLocked(true);
-    authResume();
+    authResume().then(function () { setBoot(false); }, function () { setBoot(false); });
+    setTimeout(function () { if (state.booting) setBoot(false); }, 12000);
   } else {
+    setBoot(false);
     setLocked(true);
   }
   setInterval(tick, 250);
@@ -3137,7 +3165,7 @@ window.StudyRoom = {
   AUTH: AUTH, G: G, signOutNow: signOutNow, authResume: authResume,
   googleSignIn: googleSignIn, loadGoogleSdk: loadGoogleSdk,
   enterRoom: enterRoom, resolveIdentity: resolveIdentity, authText: authText,
-  setLocked: setLocked, rapi: rapi, paintAcct: paintAcct, openAcct: openAcct, pname: pname, saveName: saveName, persp: persp,
+  setLocked: setLocked, setBoot: setBoot, rapi: rapi, paintAcct: paintAcct, openAcct: openAcct, pname: pname, saveName: saveName, persp: persp,
   CONFIG: CONFIG, PEOPLE: PEOPLE, MODES: MODES, state: state,
   startSession: startSession, stopSession: stopSession, finishSession: finishSession,
   sendMsg: sendMsg, askQuestion: askQuestion, setQDone: setQDone,
