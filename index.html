@@ -980,11 +980,13 @@
   }
   body::after{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(125% 95% at 50% 38%, rgba(0,0,0,0) 42%, rgba(0,0,0,.52) 100%);
+    background:radial-gradient(120% 92% at 50% 40%, rgba(0,0,0,0) 44%, rgba(0,0,0,.52) 100%);
   }
-  .wrap{position:relative;z-index:1}
+  .wrap{position:relative;z-index:2}
 
   /* cards sit in the room, each with its own light */
+  .seat[data-pid]{background-color:#060b0a}
+  .seat[data-pid="mohamed"]{background-color:#060a0c}
   .seat{
     background:linear-gradient(168deg,rgba(15,25,22,.94) 0%,rgba(8,14,12,.97) 56%,rgba(6,10,9,.98) 100%);
     border:1px solid rgba(38,58,52,.92);
@@ -1115,8 +1117,8 @@
     linear-gradient(180deg, #221b34 0%, #35203a 36%, #4b2831 70%, #110c0e 100%)}
   /* the whole sky warms around the sun, wherever the sun is */
   #atmo .sunglow{position:absolute;inset:0;opacity:var(--skyw,0);
-    background:radial-gradient(64% 58% at var(--sunx,80%) var(--suny,18%),
-      rgba(255,206,150,.36) 0%, rgba(255,196,136,.16) 34%, rgba(255,188,128,0) 64%)}
+    background:radial-gradient(34% 48% at var(--sunx,80%) var(--suny,18%),
+      rgba(255,206,150,.26) 0%, rgba(255,196,136,.09) 40%, rgba(255,188,128,0) 70%)}
 
   /* the sun: a soft bloom that walks the sky, never a flat disc */
   #sunwrap{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
@@ -1128,17 +1130,18 @@
     transform:translate(-50%,-50%);opacity:var(--suncl,0);filter:blur(26px);
     background:radial-gradient(circle, rgba(128,142,152,.62) 0%, rgba(116,130,142,.38) 34%, rgba(110,124,136,0) 68%);
     transition:opacity 1.8s ease,left 15s linear,top 15s linear}
-  #sun .core{position:absolute;inset:38%;border-radius:50%;filter:blur(6px);
+  /* a real disc: a solid bright core with a clean edge, then the halo, then haze */
+  #sun .core{position:absolute;inset:40%;border-radius:50%;filter:blur(1px);
     background:radial-gradient(circle at 50% 50%,
-      rgba(var(--sunA,255,250,233),.62) 0%, rgba(var(--sunA,255,250,233),.54) 18%,
-      rgba(var(--sunB,255,214,150),.40) 36%, rgba(var(--sunB,255,214,150),.20) 54%,
-      rgba(var(--sunC,255,196,130),.07) 67%, rgba(var(--sunC,255,196,130),0) 78%)}
-  #sun .inner{position:absolute;inset:11%;border-radius:50%;filter:blur(30px);
-    background:radial-gradient(circle, rgba(var(--sunB,255,214,150),.26) 0%, rgba(var(--sunB,255,214,150),.12) 44%, rgba(var(--sunC,255,196,130),0) 71%)}
-  #sun .halo{position:absolute;inset:-6%;border-radius:50%;filter:blur(44px);
-    background:radial-gradient(circle, rgba(var(--sunB,255,214,150),.24) 0%, rgba(var(--sunC,255,196,130),.10) 40%, rgba(var(--sunC,255,196,130),0) 69%)}
-  #sun .haze{position:absolute;inset:-58%;border-radius:50%;filter:blur(54px);
-    background:radial-gradient(circle, rgba(255,202,142,.12) 0%, rgba(255,190,124,.05) 44%, rgba(255,184,118,0) 69%)}
+      rgba(var(--sunA,255,250,233),.99) 0%, rgba(var(--sunA,255,250,233),.96) 42%,
+      rgba(var(--sunB,255,214,150),.90) 62%, rgba(var(--sunB,255,214,150),.62) 78%,
+      rgba(var(--sunB,255,214,150),.22) 92%, rgba(var(--sunC,255,196,130),0) 100%)}
+  #sun .inner{position:absolute;inset:18%;border-radius:50%;filter:blur(24px);
+    background:radial-gradient(circle, rgba(var(--sunB,255,214,150),.44) 0%, rgba(var(--sunB,255,214,150),.16) 44%, rgba(var(--sunC,255,196,130),0) 70%)}
+  #sun .halo{position:absolute;inset:-2%;border-radius:50%;filter:blur(34px);
+    background:radial-gradient(circle, rgba(255,214,160,.42) 0%, rgba(var(--sunB,255,214,150),.14) 34%, rgba(var(--sunC,255,196,130),0) 58%)}
+  #sun .haze{position:absolute;inset:-18%;border-radius:50%;filter:blur(48px);
+    background:radial-gradient(circle, rgba(255,204,146,.20) 0%, rgba(255,198,140,.07) 42%, rgba(255,184,118,0) 64%)}
   #sun .flare{position:absolute;left:50%;top:50%;width:600px;height:130px;margin:-65px 0 0 -300px;
     border-radius:50%;filter:blur(32px);opacity:var(--flareo,0);
     background:radial-gradient(50% 50% at 50% 50%, rgba(255,228,180,.28) 0%, rgba(255,206,150,0) 72%)}
@@ -1161,7 +1164,7 @@
   /* the moon */
   #moon{position:absolute;width:170px;height:170px;left:var(--moonx,33%);top:var(--moony,9%);
     transform:translate(-50%,-50%);opacity:0;transition:opacity 1.4s ease,left 2.6s ease,top 2.6s ease}
-  body[data-tod="night"] #moon{opacity:1}
+  body[data-tod="night"] #moon{opacity:var(--moono,1)}
   @media (max-width:760px){
     #moon{left:72%;top:5%;width:132px;height:132px}
     #moon .crescent{width:58px;height:58px;margin:-29px 0 0 -29px}
@@ -1184,9 +1187,9 @@
   @keyframes drift{0%{transform:translateX(-6vw)}50%{transform:translateX(8vw)}100%{transform:translateX(-6vw)}}
 
   /* light beams into the room */
-  #beams{opacity:0;transition:opacity 1.4s ease}
+  #beams{opacity:0 !important;transition:opacity 1.4s ease}
   body[data-tod="sunrise"] #beams,body[data-tod="morning"] #beams,
-  body[data-tod="afternoon"] #beams,body[data-tod="sunset"] #beams{opacity:1}
+  body[data-tod="afternoon"] #beams,body[data-tod="sunset"] #beams{opacity:0}
   #beams i{position:absolute;top:-10%;left:var(--sunx,82%);width:13vw;height:150vh;transform-origin:50% 0;
     transform:translateX(-50%) rotate(var(--ba,20deg));mix-blend-mode:screen;
     background:linear-gradient(180deg, rgba(255,228,186,.34) 0%, rgba(255,214,160,.13) 44%, rgba(255,214,160,0) 76%);
@@ -1202,15 +1205,13 @@
   body[data-tod="night"] #atmo .vig{background:radial-gradient(128% 96% at 50% 30%, rgba(0,0,0,0) 34%, rgba(0,0,0,.72) 100%)}
 
   /* the light also lands on the cards and inside each scene */
-  body[data-tod="sunrise"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 0 130px -52px rgba(255,170,95,.55),inset 0 1px 0 rgba(255,228,196,.05),inset 0 -40px 70px -60px rgba(255,170,95,.35)}
-  body[data-tod="sunset"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 0 130px -52px rgba(255,135,95,.50),inset 0 1px 0 rgba(255,220,200,.05),inset 0 -40px 70px -60px rgba(255,135,95,.32)}
-  body[data-tod="night"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.97),0 0 120px -60px rgba(120,160,255,.35),inset 0 1px 0 rgba(200,220,255,.04)}
+  body[data-tod] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.028)}
 
   .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
-    background:radial-gradient(72% 92% at var(--sunx,84%) -12%, rgba(255,214,160,.22) 0%, rgba(255,214,160,0) 64%);
+    background:none;
     mix-blend-mode:screen;transition:background 1.6s ease,opacity .9s ease}
   body[data-tod="night"] .stage::after{background:radial-gradient(72% 92% at 50% -12%, rgba(150,182,255,.13) 0%, rgba(150,182,255,0) 62%)}
-  body[data-tod="sunset"] .stage::after{background:radial-gradient(78% 95% at var(--sunx,10%) -12%, rgba(255,150,110,.24) 0%, rgba(255,150,110,0) 64%)}
+  body[data-tod="sunset"] .stage::after{background:none}
   body[data-wx="rain"] .stage::after,body[data-wx="rain+snow"] .stage::after{background:radial-gradient(80% 100% at 50% 0%, rgba(140,178,220,.15) 0%, rgba(140,178,220,0) 66%)}
   .stage .cam,.stage .notebtn{z-index:4}
 
@@ -1451,7 +1452,7 @@
   #challenge,#rchallenge{margin-top:14px}
 
   /* v3 · the sun stays strictly behind the page: no light on the interface */
-  #sunwrap{z-index:0}
+  #sunwrap{z-index:1}
   #sunwrap #sun,#sunwrap #suncloud,#sunwrap #beams,#sunwrap #beams i{pointer-events:none}
   /* v3 · card bottom: Goal / Last session / Today, exactly the mockup bar */
   .seat .stat .gtar{font-size:14px;font-weight:700;color:#f4f9f6;background:none;border:0;padding:0;margin:0;letter-spacing:0}
@@ -6866,25 +6867,74 @@ function atmoWxIcon() {
 /* the approved eight-frame arc, measured off the mockups: the sun keeps to
    the right edge all morning, crosses the top of the sky at midday, then
    keeps to the left edge until it sets. p = 0 at sunrise, 1 at sunset. */
-const ATMO_KEYS = [
-  { p: 0.000, x: 93, y: 42, sc: 0.92, op: 0.58, warm: 1.00 },
-  { p: 0.134, x: 94, y: 31, sc: 0.97, op: 0.74, warm: 0.55 },
-  { p: 0.351, x: 93, y: 21, sc: 1.03, op: 0.88, warm: 0.30 },
-  { p: 0.544, x: 54, y: 10, sc: 1.18, op: 1.00, warm: 0.00 },
-  { p: 0.786, x: 6,  y: 30, sc: 1.04, op: 0.86, warm: 0.35 },
-  { p: 0.931, x: 5,  y: 42, sc: 0.95, op: 0.66, warm: 0.75 },
-  { p: 1.000, x: 7,  y: 42, sc: 0.88, op: 0.44, warm: 1.00 }
-];
-const ATMO_SKY = [
-  { p: 0.000, c: [[22, 16, 16], [46, 32, 28], [24, 17, 15]] },
-  { p: 0.134, c: [[22, 36, 44], [28, 45, 53], [15, 25, 31]] },
-  { p: 0.351, c: [[24, 43, 52], [31, 49, 55], [17, 27, 32]] },
-  { p: 0.544, c: [[28, 53, 68], [34, 59, 71], [19, 33, 43]] },
-  { p: 0.786, c: [[37, 46, 45], [43, 53, 50], [23, 31, 29]] },
-  { p: 0.931, c: [[40, 33, 36], [47, 40, 45], [26, 21, 28]] },
-  { p: 1.000, c: [[57, 39, 44], [63, 43, 49], [33, 22, 30]] }
-];
-const ATMO_NIGHT_SKY = [[24, 32, 42], [10, 16, 24], [3, 6, 10]];
+/* today's anchors: every day is rebuilt from that day's prayer times */
+function atmoPrayerMins() {
+  const out = { fajr: 314, dhuhr: 713, asr: 881, maghrib: 1020, isha: 1103 };
+  let list = [];
+  try { list = (typeof prayerList === "function" ? prayerList() : []) || []; } catch (e) { list = []; }
+  if (!list || !list.length) { try { list = localPrayerList(dayKey(nowMs())) || []; } catch (e) { list = []; } }
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false });
+  (list || []).forEach(function (r) {
+    if (!r || !r.id || !r.ms) return;
+    try {
+      let hh = 0, mm = 0;
+      fmt.formatToParts(new Date(r.ms)).forEach(function (p) {
+        if (p.type === "hour") hh = +p.value;
+        if (p.type === "minute") mm = +p.value;
+      });
+      out[r.id] = ((hh % 24) * 60 + mm);
+    } catch (e) {}
+  });
+  return out;
+}
+function atmoDayKeys(PR) {
+  const F = PR.fajr, D = PR.dhuhr, A = PR.asr, M = PR.maghrib;
+  const third = Math.max(40, (D - F) / 3);
+  const five = Math.round(D + (A - D) * 0.56);
+  const raw = [
+    [0,        5.4,  45, 0.84, 0.00, 1.00],
+    [F - 44,   98.0, 56, 2.40, 0.00, 1.00],
+    [F,        98.0, 47, 2.40, 0.85, 1.00],
+    [F + 60,   97.0, 31, 1.90, 0.92, 0.55],
+    [D - 30,   96.5, 20, 1.00, 0.95, 0.26],
+    [D,        51.0, 5,  1.15, 1.00, 0.03],
+    [five,     4.3,  28, 0.84, 1.00, 0.42],
+    [A,        4.2,  38, 0.82, 0.96, 0.58],
+    [A + 60,   4.6,  45, 0.80, 0.85, 0.92],
+    [M - 30,   5.4,  52, 0.80, 0.00, 1.00],
+    [M,        5.4,  52, 0.80, 0.00, 1.00],
+    [1440,     5.4,  52, 0.80, 0.00, 1.00]
+  ];
+  return raw.map(function (k) {
+    return { p: k[0] / 1440, x: k[1], y: k[2], sc: k[3], op: k[4], warm: k[5] };
+  });
+}
+function atmoDaySky(PR) {
+  const F = PR.fajr, D = PR.dhuhr, A = PR.asr, M = PR.maghrib;
+  const third = Math.max(40, (D - F) / 3);
+  const five = Math.round(D + (A - D) * 0.56);
+  const NIGHT = [[10, 16, 23], [12, 22, 23], [3, 6, 8]];
+  const I = PR.isha;
+  const raw = [
+    [0,              NIGHT],
+    [F - 50,         NIGHT],
+    [F,              [[35, 26, 26], [22, 33, 30], [10, 12, 12]]],
+    [F + 60,         [[28, 46, 55], [19, 35, 35], [9, 13, 16]]],
+    [D - 30,         [[38, 53, 57], [21, 36, 36], [9, 13, 16]]],
+    [D,              [[62, 74, 72], [40, 54, 52], [9, 14, 17]]],
+    [five,           [[31, 47, 52], [18, 32, 31], [9, 13, 15]]],
+    [A,              [[39, 33, 45], [21, 29, 28], [9, 12, 15]]],
+    [A + 60,         [[31, 19, 30], [23, 26, 26], [10, 12, 15]]],
+    [M - 30,         [[26, 21, 30], [19, 21, 24], [8, 9, 12]]],
+    [M + 30,         [[20, 24, 30], [16, 19, 25], [6, 8, 10]]],
+    [I,              NIGHT],
+    [1440,           NIGHT]
+  ];
+  return raw.map(function (k) { return { p: k[0] / 1440, c: k[1] }; });
+}
+const ATMO_KEYS = [];
+const ATMO_SKY = [];
+
 
 function atmoLP(a, b, t) { return a + (b - a) * t; }
 function atmoMixC(c1, c2, t) {
@@ -6899,75 +6949,71 @@ function atmoSeg(list, p) {
 }
 /* the sun is white-hot at midday and turns amber, then orange, at the edges */
 function atmoSunCols(warm) {
-  const A = atmoMixC([255, 250, 233], [255, 154, 98], warm * 0.92);
-  const B = atmoMixC(A, [255, 186, 122], 0.34 + warm * 0.3);
-  const C = atmoMixC(B, [255, 168, 108], 0.45);
+  const w = Math.max(0, Math.min(1, warm));
+  const A = atmoMixC([255, 253, 246], [255, 172, 112], Math.pow(w, 1.8) * 0.82);
+  const B = atmoMixC(A, [255, 190, 126], 0.36 + w * 0.30);
+  const C = atmoMixC(B, [255, 170, 110], 0.45);
   return [A, B, C];
 }
 
 function atmoApply() {
   const mins = cairoMinutes();
   const rise = ATMO.rise, set = ATMO.set;
+  const PR = atmoPrayerMins();
+  const AK = atmoDayKeys(PR);
+  const AS = atmoDaySky(PR);
   let phase;
-  if (mins < rise - 30 || mins > set + 30) phase = "night";
-  else if (mins < rise + 55) phase = "sunrise";
-  else if (mins < 11 * 60) phase = "morning";
-  else if (mins < set - 75) phase = "afternoon";
+  if (mins < PR.fajr - 20 || mins >= PR.maghrib + 30) phase = "night";
+  else if (mins < PR.fajr + 70) phase = "sunrise";
+  else if (mins < PR.dhuhr) phase = "morning";
+  else if (mins < PR.asr + 60) phase = "afternoon";
   else phase = "sunset";
 
   const span = Math.max(1, set - rise);
-  const pc = Math.max(0, Math.min(1, (mins - rise) / span));
+  const pc = Math.max(0, Math.min(1, mins / 1440));
 
-  const kk = atmoSeg(ATMO_KEYS, pc);
+  const kk = atmoSeg(AK, pc);
   const sunx = atmoLP(kk[0].x, kk[1].x, kk[2]);
   const suny = atmoLP(kk[0].y, kk[1].y, kk[2]);
   const sunsc = atmoLP(kk[0].sc, kk[1].sc, kk[2]);
   const warm = atmoLP(kk[0].warm, kk[1].warm, kk[2]);
   let suno = atmoLP(kk[0].op, kk[1].op, kk[2]);
   /* the weather sits on top of the hour: cloud dims the sun, rain dims it more */
-  let guard = false;
-  if (ATMO.ok && ATMO.isDay === 1 && phase === "night") {
-    if (Math.abs(mins - rise) < 50) { phase = "sunrise"; guard = true; }
-    else if (Math.abs(mins - set) < 50) { phase = "sunset"; guard = true; }
-  }
-  if (!guard) {
-    if (mins < rise) suno *= Math.max(0, Math.min(1, (mins - (rise - 32)) / 32));
-    if (mins > set) suno *= Math.max(0, Math.min(1, 1 - (mins - set) / 38));
-  }
+
   let suncl = 0;
   if (ATMO.wx === "clouds") { suno *= 0.55; suncl = 0.5; }
   else if (ATMO.wx === "rain" || ATMO.wx === "snow") { suno *= 0.34; suncl = 0.72; }
-  suno = Math.max(0, Math.min(1.15, suno * 1.28));
+  suno = Math.max(0, Math.min(1.15, suno));
 
   const noon = Math.max(0, Math.min(1, 1 - Math.abs(pc - 0.544) / 0.36));
   const flareo = 0.16 + 0.5 * (1 - noon);
   const ba = (sunx - 50) * 0.42;
 
   /* the sky follows the same frames and blends between them */
-  const sk = atmoSeg(ATMO_SKY, pc);
+  const sk = atmoSeg(AS, pc);
   let sky = [atmoMixC(sk[0].c[0], sk[1].c[0], sk[2]),
              atmoMixC(sk[0].c[1], sk[1].c[1], sk[2]),
              atmoMixC(sk[0].c[2], sk[1].c[2], sk[2])];
-  if (mins < rise || mins > set) {
-    const t = mins < rise
-      ? Math.max(0, Math.min(1, 1 - (rise - mins) / 40))
-      : Math.max(0, Math.min(1, 1 - (mins - set) / 45));
-    sky = [atmoMixC(ATMO_NIGHT_SKY[0], sky[0], t),
-           atmoMixC(ATMO_NIGHT_SKY[1], sky[1], t),
-           atmoMixC(ATMO_NIGHT_SKY[2], sky[2], t)];
-  }
+
   const skyEl = document.querySelector("#atmo .sky");
   if (skyEl) {
     skyEl.style.background = "linear-gradient(180deg, rgb(" + sky[0].join(",") + ") 0%, rgb(" +
-      sky[1].join(",") + ") 46%, rgb(" + sky[2].join(",") + ") 100%)";
+      sky[0].join(",") + ") 14%, rgb(" + sky[1].join(",") + ") 30%, rgb(" + sky[2].join(",") + ") 100%)";
   }
+
+  /* the night builds slowly after Maghrib + 30, deepest at midnight */
+  let no;
+  const isha = Math.max(PR.maghrib + 35, PR.isha || 0);
+  if (mins < PR.fajr) no = 1;
+  else if (mins >= PR.maghrib + 30) no = Math.max(0, Math.min(1, (mins - (PR.maghrib + 30)) / Math.max(20, isha - (PR.maghrib + 30))));
+  else no = 0;
 
   /* the moon keeps to the west side of the sky all night */
   const nightLen = Math.max(1, (1440 - set) + rise);
   let n = (mins >= set) ? (mins - set) : (mins + 1440 - set);
   n = Math.max(0, Math.min(1, n / nightLen));
-  const moonx = 33 + 4 * n;
-  const moony = 10 - 4 * Math.sin(Math.PI * n);
+  const moonx = 4.2 + 4.2 * n;
+  const moony = 9.5 - 2.2 * Math.sin(Math.PI * n);
 
   const b = document.body;
   b.dataset.tod = phase;
@@ -6986,12 +7032,14 @@ function atmoApply() {
   root.setProperty("--suno", suno.toFixed(3));
   root.setProperty("--sunsc", sunsc.toFixed(3));
   root.setProperty("--flareo", flareo.toFixed(3));
-  root.setProperty("--skyw", (suno * 0.95).toFixed(3));
+  root.setProperty("--skyw", (suno * 0.45).toFixed(3));
   root.setProperty("--sunA", cols[0].join(","));
   root.setProperty("--sunB", cols[1].join(","));
   root.setProperty("--sunC", cols[2].join(","));
   root.setProperty("--suncl", suncl.toFixed(3));
   root.setProperty("--ba", ba.toFixed(1) + "deg");
+  root.setProperty("--moono", no.toFixed(3));
+  window.__atmoNight = no;
   root.setProperty("--moonx", moonx.toFixed(2) + "%");
   root.setProperty("--moony", moony.toFixed(2) + "%");
 
@@ -7001,8 +7049,9 @@ function atmoApply() {
     const ico = $("wxIco");
     if (ico) ico.innerHTML = atmoWxIcon();
     const main = $("wxMain"), sub = $("wxSub");
-    const phaseAr = phase === "sunrise" ? "الشروق" : phase === "morning" ? "الصبح"
-      : phase === "afternoon" ? "الظهر" : phase === "sunset" ? "المغرب" : "الليل";
+    const phaseAr = mins < PR.fajr ? "الليل" : mins < PR.fajr + 70 ? "الشروق"
+      : mins < PR.dhuhr ? "الصبح" : mins < PR.asr ? "الظهر"
+      : mins < PR.maghrib ? "العصر" : mins < PR.isha ? "المغرب" : "الليل";
     if (main) main.textContent = phaseAr + " · " + atmoHMLabel(mins);
     if (sub) {
       const w = ATMO.wx === "rain" ? "مطر" : ATMO.wx === "snow" ? "تلج" : ATMO.wx === "clouds" ? "غيوم" : "صافي";
@@ -7048,7 +7097,7 @@ function fxDraw() {
   const t = FX.t;
 
   if (night) {
-    const a0 = 1;
+    const a0 = (typeof window.__atmoNight === "number" ? window.__atmoNight : 1);
     for (let i = 0; i < FX.stars.length; i++) {
       const s = FX.stars[i];
       cx.globalAlpha = a0 * (0.5 + 0.5 * Math.sin(t * 0.028 * s.s + s.p));
