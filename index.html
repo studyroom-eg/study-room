@@ -1386,6 +1386,134 @@
   .seat.brk .stage .cupg{display:block}
   .seat.brk .stage .noteg{display:none}
   .brand .logo{border-radius:50%;object-fit:cover;background:#0b0f0e;box-shadow:0 0 0 1px rgba(52,185,138,.22)}
+
+  /* =====================================================================
+     v3 · mockup scale — nothing oversized, the page reads at mockup size
+     ===================================================================== */
+  body{padding-top:14px}
+  .seat{padding:14px 14px 12px;border-radius:20px}
+  .seat .top{margin-bottom:6px;gap:10px}
+  .seat .who h2{font-size:20px;letter-spacing:-.2px}
+  .seat .who p{font-size:11px;margin-top:2px}
+  .seat .pill{font-size:11px;padding:4px 9px;gap:5px}
+  .seat .pill .d{width:5px;height:5px}
+  .seat .stage{aspect-ratio:1.86;overflow:hidden;position:relative;margin:4px 0 9px;border-radius:15px}
+  .seat .stage .scene{position:absolute;inset:0;width:100%;height:100%}
+  .seat .taskbox{margin:0 0 6px}
+  .seat .tgoal{margin:0 0 6px;padding:5px 9px;font-size:11.5px;border-radius:9px}
+  .seat .tgoal .tgl{font-size:10.5px}
+  .seat .tgoal .tge{font-size:10px;padding:3px 8px}
+  .seat .clock{margin:0 0 6px}
+  .seat .clock .t{font-size:40px;letter-spacing:-2.2px;line-height:1.06}
+  .seat .clock .t.cmsg{font-size:17px;letter-spacing:0;line-height:1.9;font-weight:700;color:#7f938d}
+  .seat .clock .cap{font-size:11px;margin-top:1px}
+  .seat .goal{margin:0 0 9px}
+  .seat .goal .row{font-size:10.5px;margin-bottom:4px}
+  .seat .bar{height:5px}
+  .seat .stats{padding-top:9px;gap:6px}
+  .seat .stat .l{font-size:10.5px}
+  .seat .stat .v{font-size:14px;margin-top:2px}
+  .seat .stat .l .ico{width:11px;height:11px}
+  .seat .seatfoot{margin-top:7px;gap:8px}
+  .seat .cheerbtn{padding:5px 10px;font-size:11.5px}
+  .seat .who h2 .lvchip{font-size:10px;padding:3px 7px}
+  .challenge{padding:8px 12px;margin-bottom:10px;border-radius:14px}
+  .challenge .ct{font-size:12.5px}
+  .challenge .cs{font-size:11px}
+  .banner{padding:9px 13px;margin-bottom:10px}
+
+  /* v3 · card internals compact, mockup proportions */
+  .seat .who h2{line-height:1.25}
+  .seat .who p{line-height:1.3}
+  .seat .tgoal{flex-wrap:nowrap;height:24px;overflow:hidden;align-items:center}
+  .seat .tgoal .tgv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;max-height:16px;flex:1 1 auto;min-width:0}
+  .seat .restline{display:none}
+  .seat .stats{padding-top:8px}
+  .seat .stat .v{margin-top:1px}
+  .seat .clock .t.idleT{color:#5d716b;letter-spacing:0;font-weight:700}
+  .seat .stage{aspect-ratio:1.9}
+  #challenge,#rchallenge{margin-top:14px}
+
+  /* v3 · the sun stays strictly behind the page: no light on the interface */
+  #sunwrap{z-index:0}
+  #sunwrap #sun,#sunwrap #suncloud,#sunwrap #beams,#sunwrap #beams i{pointer-events:none}
+  /* v3 · card bottom: Goal / Last session / Today, exactly the mockup bar */
+  .seat .stat .gtar{font-size:14px;font-weight:700;color:#f4f9f6;background:none;border:0;padding:0;margin:0;letter-spacing:0}
+  .seat .stat .gtar.mine{cursor:pointer;color:#dbeae4}
+  .seat .tgoal .cheerbtn{margin-inline-start:auto;padding:3px 8px;font-size:10.5px;gap:4px;border-radius:8px}
+  .seat .tgoal .cheerbtn svg,.seat .tgoal .cheerbtn .ico{width:12px;height:12px}
+
+  /* v3 · one screen: the whole page at the mockup's size, nothing below the fold */
+  body{padding-top:8px}
+  .prayerbar{margin-bottom:8px;padding:6px 11px;border-radius:12px}
+  .banner{padding:7px 12px;margin-bottom:6px}
+  .actions{padding:9px 12px;margin-bottom:8px}
+  .seat .stage{aspect-ratio:2.05}
+  .seat .tgoal{height:22px;margin:0 0 4px;padding:3px 8px}
+  .seat .clock{margin:0 0 4px}
+  .seat .goal{margin:0 0 7px}
+  .seat .stats{padding-top:7px}
+  .seat .stage{aspect-ratio:1.9}
+
+  /* v3 · Arabic inside the card renders clean: no inherited empty-state padding, no wrapping */
+  .seat .tgoal .empty{padding:0;font-size:11.5px;text-align:right;color:var(--dim2);line-height:16px}
+  .seat .tgoal .tgv{padding:0;height:16px;line-height:16px;max-height:16px}
+  .seat .clock .cap{padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.5}
+  .seat .who p{padding:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+  .seat .who h2 .lvchip{line-height:1.5;letter-spacing:0;white-space:nowrap}
+  .seat .stat .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seat .stage{aspect-ratio:1.95}
+  .banner{padding:6px 12px}
+  .actions{padding:8px 12px}
+  .hint{font-size:10.5px;margin-top:6px;margin-bottom:2px}
+
+  /* v3 · the room card is exactly the approved frame: pill+name, scene, timer strip, stats */
+  .seat .stage{aspect-ratio:1.57;margin:4px 0 8px}
+  .seat .clock{text-align:right;padding:0 2px;margin:0 0 5px}
+  .seat .clock .t{font-size:44px;line-height:1.05}
+  .seat .clock .cap{text-align:right;font-size:11px;margin-top:1px}
+  .seat.brk .clock{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border:1px solid rgba(214,160,72,.24);background:rgba(214,160,72,.05);border-radius:12px;
+    padding:6px 12px;margin:2px 0 8px;text-align:left}
+  .seat.brk .clock .t{font-size:34px;letter-spacing:-1.4px}
+  .seat.brk .clock .cap{text-align:right;font-size:11.5px;color:#c9a97b;margin:0}
+  .seat .goal{margin:0 0 8px;padding:0 2px}
+  .seat .stats{padding-top:9px}
+  .seat .stat{display:flex;align-items:baseline;justify-content:center;gap:6px}
+  .seat .stat .l{font-size:11px;white-space:nowrap}
+  .seat .stat .v{margin-top:0;font-size:14px}
+  #modeHint{display:none}
+  /* the goal line and the cheer button sit below the control bar, outside the card */
+  .cardmeta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 14px}
+  .cardmeta .cmcell{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .cardmeta .cmcell:empty{display:none}
+  .cardmeta .cmcell .taskbox{margin:0}
+  .cardmeta .cmcell .tgoal{margin:0;padding:6px 10px;border-radius:11px;background:#0a1210;border:1px solid #16201e;
+    font-size:11.5px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+  .cardmeta .cmcell .tgoal .tgl{color:#7f938d;font-size:10.5px;flex:0 0 auto}
+  .cardmeta .cmcell .tgoal .tgv{color:#dff5ec;font-weight:600;flex:1 1 auto;min-width:0;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;line-height:1.5;padding:0;height:auto;max-height:none}
+  .cardmeta .cmcell .tgoal .tgv.empty{color:#7f938d;font-weight:400;padding:0}
+  .cardmeta .cmcell .tgoal .tge,.cardmeta .cmcell .tgoal .cheerbtn{flex:0 0 auto;font-size:10.5px;padding:3px 8px;border-radius:8px}
+
+  /* v3 · last 20px so the control bar sits inside one screen */
+  body{padding-top:6px}
+  .banner{padding:5px 12px}
+  .actions{padding:7px 12px;margin-top:0}
+  .seats{margin-bottom:10px}
+  .seat .stage{margin:3px 0 6px}
+  .seat .stats{padding-top:7px}
+
+  /* v3 · the composer never re-shapes while typing */
+  .chp-compose input,#msgInput{letter-spacing:0!important;word-spacing:normal;font-kerning:normal;
+    text-rendering:optimizeLegibility;unicode-bidi:plaintext}
+  /* v3 · a member's photo opens that member's file */
+  .seat .person{cursor:pointer}
+  .seat .who{cursor:pointer}
+
+  /* v3 · the bar under the timer is the session progress, like the frame; the break card has none */
+  .seat .goal.open .bar{display:block}
+  .seat.brk .goal{display:none}
 </style>
 </head>
 <body>
@@ -1480,11 +1608,6 @@
       <div class="b2" id="lastUpd" dir="rtl">آخر تحديث دلوقتي</div>
     </div>
 
-    <div id="challenge"></div>
-    <div id="rchallenge"></div>
-
-    <div class="qstrip" id="qstrip"></div>
-
     <div class="seats" id="seats"></div>
 
     <div class="actions">
@@ -1505,6 +1628,13 @@
       </div>
     </div>
     <div class="hint" id="modeHint" dir="rtl">لو وقفت قبل ما الجلسة تخلص، الوقت اللي عدّى بس هو اللي بيتحسب.</div>
+    <div class="cardmeta" id="cardmeta"><div class="cmcell" data-pid="hamza"></div><div class="cmcell" data-pid="mohamed"></div></div>
+
+    <div id="challenge"></div>
+    <div id="rchallenge"></div>
+
+    <div class="qstrip" id="qstrip"></div>
+
 
     <div class="focusbar" id="focusBar" dir="rtl" style="display:none"></div>
 
@@ -2302,21 +2432,44 @@ function buildSeats() {
         '<button class="notebtn" type="button" title="مهام النهاردة">' + NOTE_ICO + '</button>' +
       '</div>' +
       '<div class="taskbox" dir="rtl"></div>' +
-      '<div class="tgoal" dir="rtl"><span class="tgl">هدف النهاردة</span><span class="tgv empty">—</span><button class="tge" type="button">تعديل</button></div>' +
+      '<div class="tgoal" dir="rtl"><span class="tgl">هدف النهاردة</span><span class="tgv empty">—</span><button class="tge" type="button">تعديل</button>' +
+        '<button class="cheerbtn" type="button">' + CHEER_ICO + '<span class="chtxt">شجعني</span></button></div>' +
       '<div class="clock idle"><div class="t num">--:--</div><div class="cap" dir="ltr">—</div></div>' +
       '<div class="goal">' +
-        '<div class="row"><span class="glab">Today&rsquo;s goal</span><span class="gtar" data-tar="' + pid + '"></span><span class="gpc">0%</span></div>' +
+        '<div class="row" style="display:none"><span class="gpc">0%</span></div>' +
         '<div class="bar"><i style="width:0%"></i></div>' +
       '</div>' +
       '<div class="stats">' +
+        '<div class="stat"><div class="l">Goal</div><div class="v"><span class="gtar" data-tar="' + pid + '"></span></div></div>' +
         '<div class="stat"><div class="l">Last session</div><div class="v last">—</div></div>' +
-        '<div class="stat"><div class="l">' + ICO.flame + ' In a row</div><div class="v streak">0 days</div><div class="restline" dir="rtl"></div></div>' +
         '<div class="stat"><div class="l">' + ICO.clock + ' Today</div><div class="v today">0:00</div></div>' +
-      '</div>' +
-      '<div class="seatfoot">' +
-        '<button class="cheerbtn" type="button">' + CHEER_ICO + '<span class="chtxt">شجعني</span></button>' +
+        '<span class="streak" style="display:none"></span><span class="restline" style="display:none" dir="rtl"></span>' +
       '</div>';
     host.appendChild(card);
+    /* the goal line and the cheer button live below the control bar, outside the room card */
+    (function () {
+      var cm = document.getElementById("cardmeta");
+      if (!cm) return;
+      var cell = cm.querySelector('[data-pid="' + pid + '"]');
+      if (!cell) return;
+      ["taskbox", "tgoal"].forEach(function (cls) {
+        var el = card.querySelector("." + cls);
+        if (el) cell.appendChild(el);
+      });
+    })();
+    /* a member's photo or name opens that member's file */
+    (function () {
+      var go = function (ev) {
+        if (!state.me) return;
+        if (ev && ev.target && ev.target.closest && ev.target.closest("button")) return;
+        state.profilePid = pid;
+        setView("profile");
+        renderAll();
+      };
+      var per = card.querySelector(".person"), who = card.querySelector(".who");
+      if (per) per.addEventListener("click", go);
+      if (who) who.addEventListener("click", go);
+    })();
     els[pid] = {
       card: card,
       st: card.querySelector(".st"),
@@ -2430,10 +2583,10 @@ function renderSeat(pid) {
       : (here ? "قاعد في الغرفة بس مش بيذاكر" : "قاعد برا الغرفة دلوقتي");
     e.clock.className = "clock idle";
     const nm = state.me ? (isYou ? "" : pname(pid)) : "";
-    e.clockT.className = "t cmsg";
-    e.clockT.dir = "rtl";
-    e.clockT.textContent = !state.me ? "مش موجود دلوقتي" : (isYou ? "انت مش موجود دلوقتي" : (nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي"));
-    e.cap.textContent = isMe ? "ابدأ مذاكرة عشان النهاردة تتحسب" : "الغرفة مستنية رجوعه";
+    e.clockT.className = "t num idleT";
+    e.clockT.dir = "ltr";
+    e.clockT.textContent = "--:--";
+    e.cap.textContent = !state.me ? "مش موجود دلوقتي" : (isYou ? "انت مش موجود دلوقتي" : (nm ? (nm + " مش موجود دلوقتي") : "مش موجود دلوقتي"));
   }
 
   /* the line under the name is the streak, like the mockup */
@@ -2443,7 +2596,10 @@ function renderSeat(pid) {
   const goalMin = dailyGoalOf(pid);
   const goal = goalMin ? Math.max(60, goalMin * 60) : 0;
   const pct = goal ? Math.max(0, Math.round((live / goal) * 100)) : 0;
-  e.bar.style.width = (goal ? Math.min(100, pct) : 0) + "%";
+  const barPct = (s.status === "study" && s.plannedSec)
+    ? Math.min(100, Math.round((elapsed / s.plannedSec) * 100))
+    : (s.status === "break" ? 0 : (goal ? Math.min(100, pct) : 0));
+  e.bar.style.width = barPct + "%";
   e.gpc.textContent = goal ? pct + "%" : "";
   if (e.goalbox) e.goalbox.classList.toggle("open", !goal);
   if (e.gtar && !(state.tarEdit === pid && isMe)) {
@@ -3031,6 +3187,27 @@ function wireChat() {
     toast("علامة واحدة = اتبعتت · علامتين = وصلت · علامتين زرق = اتقريت");
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && CHAT.open) closeChat(); });
+  /* smooth typing: the direction is decided once per message, never re-evaluated on every keystroke */
+  const cin = $("msgInput");
+  if (cin) {
+    cin.setAttribute("spellcheck", "false");
+    cin.setAttribute("autocorrect", "off");
+    cin.setAttribute("autocapitalize", "none");
+    cin.dir = "rtl";
+    cin.addEventListener("input", function () {
+      if (cin.getAttribute("data-dir") === "1") return;
+      const v = cin.value || "";
+      if (!v.trim()) return;
+      const ar = /[\u0600-\u06FF]/.test(v);
+      const en = /[A-Za-z]/.test(v);
+      if (ar && !en) cin.dir = "rtl";
+      else if (en && !ar) cin.dir = "ltr";
+      else if (ar && en) cin.dir = /^[A-Za-z]/.test(v.trim()) ? "ltr" : "rtl";
+      if (ar || en) cin.setAttribute("data-dir", "1");
+    });
+    const cform = $("msgForm");
+    if (cform) cform.addEventListener("submit", function () { cin.removeAttribute("data-dir"); cin.dir = "rtl"; }, true);
+  }
 }
 
 /* ================= questions ================= */
@@ -6430,7 +6607,10 @@ function atmoApply() {
   let suno = atmoLP(kk[0].op, kk[1].op, kk[2]);
   /* the weather sits on top of the hour: cloud dims the sun, rain dims it more */
   let guard = false;
-  if (ATMO.ok && ATMO.isDay === 1 && phase === "night") { phase = "afternoon"; guard = true; }
+  if (ATMO.ok && ATMO.isDay === 1 && phase === "night") {
+    if (Math.abs(mins - rise) < 50) { phase = "sunrise"; guard = true; }
+    else if (Math.abs(mins - set) < 50) { phase = "sunset"; guard = true; }
+  }
   if (!guard) {
     if (mins < rise) suno *= Math.max(0, Math.min(1, (mins - (rise - 32)) / 32));
     if (mins > set) suno *= Math.max(0, Math.min(1, 1 - (mins - set) / 38));
@@ -6438,7 +6618,7 @@ function atmoApply() {
   let suncl = 0;
   if (ATMO.wx === "clouds") { suno *= 0.55; suncl = 0.5; }
   else if (ATMO.wx === "rain" || ATMO.wx === "snow") { suno *= 0.34; suncl = 0.72; }
-  suno = Math.max(0, suno);
+  suno = Math.max(0, Math.min(1.15, suno * 1.28));
 
   const noon = Math.max(0, Math.min(1, 1 - Math.abs(pc - 0.544) / 0.36));
   const flareo = 0.16 + 0.5 * (1 - noon);
