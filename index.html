@@ -1236,6 +1236,7 @@
   .stage .headslot{opacity:1;transition:opacity .4s ease}
   .stage.has-photo .headslot{opacity:0}
   .stage .face-img{pointer-events:none}
+  .stage.has-photo .hair{opacity:0}
   .stage .headslot .ring{animation:slotpulse 3.6s ease-in-out infinite}
   @keyframes slotpulse{0%,100%{opacity:.30}50%{opacity:.75}}
 
@@ -2491,9 +2492,11 @@ function sceneSvg(pid) {
         '<stop offset="0%" style="stop-color:var(--desk)" stop-opacity=".34"/>' +
         '<stop offset="100%" style="stop-color:var(--desk)" stop-opacity=".10"/>' +
       '</linearGradient>' +
-      '<clipPath id="face-' + u + '"><circle cx="159" cy="141" r="33"/></clipPath>' +
-      '<pattern id="facepat-' + u + '" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" x="124" y="106" width="70" height="70">' +
-        '<image class="face-src" x="0" y="0" width="70" height="70" preserveAspectRatio="xMidYMid slice"/>' +
+      '<clipPath id="face-' + u + '">' +
+        '<circle cx="159" cy="130" r="37"/><circle cx="159" cy="141" r="33"/>' +
+      '</clipPath>' +
+      '<pattern id="facepat-' + u + '" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" x="122" y="93" width="74" height="81">' +
+        '<image class="face-src" x="0" y="0" width="74" height="81" preserveAspectRatio="xMidYMid slice"/>' +
       '</pattern>' +
     '</defs>' +
     '<rect x="0" y="0" width="480" height="306" fill="url(#wall-' + u + ')"/>' +
@@ -2506,11 +2509,11 @@ function sceneSvg(pid) {
       '<path d="M90 300 L90 232 Q90 176 159 176 Q228 176 228 232 L228 300 Z" style="fill:var(--shirt)"/>' +
       '<path d="M112 210 Q132 191 159 191 Q186 191 206 210 Q182 200 159 200 Q136 200 112 210 Z" style="fill:var(--shirt2)" opacity=".45"/>' +
       '<g class="head">' +
-        '<circle cx="159" cy="130" r="37" style="fill:var(--hair)"/>' +
+        '<circle class="hair" cx="159" cy="130" r="37" style="fill:var(--hair)"/>' +
         '<circle cx="159" cy="141" r="33" style="fill:var(--skin)"/>' +
         /* the photo is the head: drawn a hair larger than the head circle and clipped
            to it, so it covers it edge to edge with no skin ring and no seam */
-        '<circle class="face-img" cx="159" cy="141" r="33" fill="url(#facepat-' + u + ')" style="display:none"/>' +
+        '<rect class="face-img" x="122" y="93" width="74" height="81" fill="url(#facepat-' + u + ')" clip-path="url(#face-' + u + ')" style="display:none"/>' +
         '<g class="headslot">' +
           '<circle class="ring" cx="159" cy="141" r="37" fill="none" stroke="rgba(236,255,248,.5)" stroke-width="1.6" stroke-dasharray="6 6"/>' +
           '<circle cx="186" cy="166" r="11" fill="#0a1210" stroke="rgba(52,185,138,.85)" stroke-width="1.8"/>' +
