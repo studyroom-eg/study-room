@@ -1095,9 +1095,270 @@
     .winbanner:hover,.stage .cam:hover,.notebtn:hover,.cheerbtn:hover,.bellbtn:hover,.restbtn:hover,
     .tgoal .tge:hover,.iconbtn:hover,.tcard:hover{transform:none}
   }
+
+  /* =====================================================================
+     v3 · ATMOSPHERE — real sun, real weather, real clock (Giza)
+     ===================================================================== */
+  #atmo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  #atmo .sky{position:absolute;inset:0;transition:background 1.8s ease}
+  body[data-tod="night"] #atmo .sky{background:
+    radial-gradient(120% 86% at 50% -12%, #101d38 0%, #070d18 46%, #03060a 100%)}
+  body[data-tod="sunrise"] #atmo .sky{background:
+    radial-gradient(82% 70% at 96% 46%, rgba(255,150,80,.36) 0%, rgba(255,150,80,0) 62%),
+    radial-gradient(120% 90% at 50% -12%, #2b1a15 0%, #150f0d 48%, #060807 100%)}
+  body[data-tod="morning"] #atmo .sky{background:
+    radial-gradient(70% 62% at 86% 6%, rgba(255,208,140,.18) 0%, rgba(255,208,140,0) 60%),
+    radial-gradient(120% 90% at 50% -12%, #102822 0%, #08140f 52%, #040807 100%)}
+  body[data-tod="afternoon"] #atmo .sky{background:
+    radial-gradient(70% 60% at 62% -4%, rgba(255,214,150,.16) 0%, rgba(255,214,150,0) 60%),
+    radial-gradient(120% 90% at 50% -12%, #13261f 0%, #08130f 52%, #040807 100%)}
+  body[data-tod="sunset"] #atmo .sky{background:
+    radial-gradient(84% 72% at 4% 48%, rgba(255,110,72,.36) 0%, rgba(255,110,72,0) 64%),
+    radial-gradient(120% 90% at 50% -12%, #2c1424 0%, #170d17 50%, #060708 100%)}
+
+  /* the sun: warm core, wide halo, slow rays */
+  #sun{position:absolute;width:360px;height:360px;left:var(--sunx,82%);top:var(--suny,20%);
+    transform:translate(-50%,-50%);opacity:var(--suno,1);
+    transition:left 2.6s cubic-bezier(.3,.7,.4,1),top 2.6s cubic-bezier(.3,.7,.4,1),opacity 1.4s ease}
+  #sun .halo{position:absolute;inset:0;border-radius:50%;filter:blur(1px);
+    background:radial-gradient(circle at 50% 50%,
+      rgba(255,232,182,.58) 0%, rgba(255,196,120,.30) 24%,
+      rgba(255,160,80,.12) 46%, rgba(255,150,80,0) 70%);
+    animation:sunpulse 11s ease-in-out infinite}
+  #sun .haze{position:absolute;inset:-55%;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(255,190,120,.16) 0%, rgba(255,170,100,0) 58%)}
+  #sun .rays{position:absolute;inset:-35%;border-radius:50%;opacity:.32;mix-blend-mode:screen;
+    background:conic-gradient(from 0deg,
+      rgba(255,214,160,.34) 0deg, rgba(255,214,160,0) 11deg,
+      rgba(255,214,160,.24) 25deg, rgba(255,214,160,0) 39deg,
+      rgba(255,214,160,.32) 56deg, rgba(255,214,160,0) 71deg,
+      rgba(255,214,160,.20) 91deg, rgba(255,214,160,0) 109deg,
+      rgba(255,214,160,.30) 138deg, rgba(255,214,160,0) 159deg,
+      rgba(255,214,160,.22) 188deg, rgba(255,214,160,0) 209deg,
+      rgba(255,214,160,.30) 238deg, rgba(255,214,160,0) 261deg,
+      rgba(255,214,160,.18) 289deg, rgba(255,214,160,0) 311deg,
+      rgba(255,214,160,.28) 335deg, rgba(255,214,160,0) 360deg);
+    -webkit-mask-image:radial-gradient(circle, rgba(0,0,0,0) 21%, #000 33%, rgba(0,0,0,.4) 55%, transparent 73%);
+    mask-image:radial-gradient(circle, rgba(0,0,0,0) 21%, #000 33%, rgba(0,0,0,.4) 55%, transparent 73%);
+    animation:spin 130s linear infinite}
+  #sun .core{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;
+    background:radial-gradient(circle at 45% 41%, #fffdf4 0%, #ffeec4 32%, #ffca74 62%, #ff9b3f 100%);
+    box-shadow:0 0 44px 14px rgba(255,198,112,.55),0 0 140px 46px rgba(255,160,70,.26)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes sunpulse{0%,100%{opacity:.86;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+  /* the moon */
+  #moon{position:absolute;width:170px;height:170px;left:var(--moonx,33%);top:var(--moony,9%);
+    transform:translate(-50%,-50%);opacity:0;transition:opacity 1.4s ease,left 2.6s ease,top 2.6s ease}
+  body[data-tod="night"] #moon{opacity:1}
+  @media (max-width:760px){
+    #moon{left:72%;top:5%;width:132px;height:132px}
+    #moon .crescent{width:58px;height:58px;margin:-29px 0 0 -29px}
+  }
+  #moon .mglow{position:absolute;inset:-30%;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(206,224,255,.22) 0%, rgba(180,205,255,.06) 42%, rgba(180,205,255,0) 68%)}
+  #moon .crescent{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, #fdfcf0 0%, #e9ead6 58%, #cdd2bd 100%);
+    -webkit-mask-image:radial-gradient(circle at 70% 30%, rgba(0,0,0,0) 43%, #000 45%);
+    mask-image:radial-gradient(circle at 70% 30%, rgba(0,0,0,0) 43%, #000 45%);
+    filter:drop-shadow(0 0 18px rgba(220,232,255,.35))}
+
+  /* drifting cloud veil */
+  #clouds{opacity:0;transition:opacity 1.6s ease}
+  body[data-wx="clouds"] #clouds,body[data-wx="rain"] #clouds,body[data-wx="rain+snow"] #clouds{opacity:.55}
+  #clouds i{position:absolute;border-radius:50%;filter:blur(34px);background:rgba(150,172,190,.30)}
+  #clouds i:nth-child(1){left:-8%;top:6%;width:46vw;height:26vh;animation:drift 96s linear infinite}
+  #clouds i:nth-child(2){left:44%;top:-4%;width:40vw;height:22vh;background:rgba(130,152,172,.26);animation:drift 128s linear infinite reverse}
+  #clouds i:nth-child(3){left:22%;top:34%;width:52vw;height:24vh;background:rgba(120,144,166,.18);animation:drift 152s linear infinite}
+  @keyframes drift{0%{transform:translateX(-6vw)}50%{transform:translateX(8vw)}100%{transform:translateX(-6vw)}}
+
+  /* light beams into the room */
+  #beams{opacity:0;transition:opacity 1.4s ease}
+  body[data-tod="sunrise"] #beams,body[data-tod="morning"] #beams,
+  body[data-tod="afternoon"] #beams,body[data-tod="sunset"] #beams{opacity:1}
+  #beams i{position:absolute;top:-10%;left:var(--sunx,82%);width:13vw;height:150vh;transform-origin:50% 0;
+    transform:translateX(-50%) rotate(var(--ba,20deg));mix-blend-mode:screen;
+    background:linear-gradient(180deg, rgba(255,228,186,.34) 0%, rgba(255,214,160,.13) 44%, rgba(255,214,160,0) 76%);
+    filter:blur(11px);animation:beamsway 17s ease-in-out infinite}
+  #beams i:nth-child(2){width:7vw;transform:translateX(-50%) rotate(calc(var(--ba,20deg) + 11deg));opacity:.8;animation-delay:-4s}
+  #beams i:nth-child(3){width:19vw;transform:translateX(-50%) rotate(calc(var(--ba,20deg) - 10deg));opacity:.6;animation-delay:-9s}
+  @keyframes beamsway{0%,100%{filter:blur(11px);opacity:.95}50%{filter:blur(17px);opacity:.62}}
+
+  /* particle canvas + vignette */
+  #fx{position:absolute;inset:0;width:100%;height:100%}
+  #atmo .vig{position:absolute;inset:0;
+    background:radial-gradient(128% 96% at 50% 34%, rgba(0,0,0,0) 40%, rgba(0,0,0,.58) 100%)}
+  body[data-tod="night"] #atmo .vig{background:radial-gradient(128% 96% at 50% 30%, rgba(0,0,0,0) 34%, rgba(0,0,0,.72) 100%)}
+
+  /* the light also lands on the cards and inside each scene */
+  body[data-tod="sunrise"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 0 130px -52px rgba(255,170,95,.55),inset 0 1px 0 rgba(255,228,196,.05),inset 0 -40px 70px -60px rgba(255,170,95,.35)}
+  body[data-tod="sunset"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 0 130px -52px rgba(255,135,95,.50),inset 0 1px 0 rgba(255,220,200,.05),inset 0 -40px 70px -60px rgba(255,135,95,.32)}
+  body[data-tod="night"] .seat[data-pid]{box-shadow:0 30px 70px -34px rgba(0,0,0,.97),0 0 120px -60px rgba(120,160,255,.35),inset 0 1px 0 rgba(200,220,255,.04)}
+
+  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;
+    background:radial-gradient(72% 92% at var(--sunx,84%) -12%, rgba(255,214,160,.22) 0%, rgba(255,214,160,0) 64%);
+    mix-blend-mode:screen;transition:background 1.6s ease,opacity .9s ease}
+  body[data-tod="night"] .stage::after{background:radial-gradient(72% 92% at 50% -12%, rgba(150,182,255,.13) 0%, rgba(150,182,255,0) 62%)}
+  body[data-tod="sunset"] .stage::after{background:radial-gradient(78% 95% at var(--sunx,10%) -12%, rgba(255,150,110,.24) 0%, rgba(255,150,110,0) 64%)}
+  body[data-wx="rain"] .stage::after,body[data-wx="rain+snow"] .stage::after{background:radial-gradient(80% 100% at 50% 0%, rgba(140,178,220,.15) 0%, rgba(140,178,220,0) 66%)}
+  .stage .cam,.stage .notebtn{z-index:4}
+
+  /* the cup stays on the desk, its steam catches the light */
+  .stage .cup{opacity:1}
+  .stage .steam{opacity:.34;filter:drop-shadow(0 0 3px rgba(255,224,180,.85));animation:steamup 4.2s ease-in-out infinite}
+  .stage .steam.s2{animation-delay:1.5s}
+  @keyframes steamup{0%{transform:translateY(2px);opacity:.16}50%{transform:translateY(-4px);opacity:.48}100%{transform:translateY(2px);opacity:.16}}
+
+  /* the photo slot in the head */
+  .stage .head{cursor:pointer}
+  .stage .headslot{opacity:1;transition:opacity .4s ease}
+  .stage.has-photo .headslot{opacity:0}
+  .stage .headslot .ring{animation:slotpulse 3.6s ease-in-out infinite}
+  @keyframes slotpulse{0%,100%{opacity:.30}50%{opacity:.75}}
+
+  /* weather pill in the banner */
+  .wxpill{display:flex;align-items:center;gap:9px;padding:6px 12px;border-radius:13px;
+    background:rgba(10,17,15,.62);border:1px solid rgba(40,58,52,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+  .wxpill .wi{width:26px;height:26px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#ffd08a}
+  .wxpill .wi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .wxpill .wt{display:flex;flex-direction:column;line-height:1.25}
+  .wxpill .wt b{font-size:12.5px;font-weight:700;color:#dfeae6}
+  .wxpill .wt i{font-size:10.5px;font-style:normal;color:var(--dim2)}
+
+  /* =====================================================================
+     v3 · CHAT — floating button, panel, bubbles, whatsapp ticks
+     ===================================================================== */
+  .chatfab{position:fixed;left:18px;bottom:18px;z-index:70;width:58px;height:58px;border-radius:50%;
+    border:1px solid rgba(52,185,138,.55);cursor:pointer;color:#06231a;
+    background:radial-gradient(circle at 34% 26%, #63e3b2 0%, #34b98a 52%, #1d8b66 100%);
+    box-shadow:0 16px 36px -14px rgba(52,185,138,.8),0 0 0 7px rgba(52,185,138,.055),
+               inset 0 1px 0 rgba(255,255,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .2s ease,box-shadow .25s ease,opacity .25s ease}
+  .chatfab:hover{transform:translateY(-2px) scale(1.04);
+    box-shadow:0 22px 44px -16px rgba(52,185,138,.95),0 0 0 9px rgba(52,185,138,.07),inset 0 1px 0 rgba(255,255,255,.45)}
+  .chatfab:active{transform:translateY(0) scale(.98)}
+  .chatfab svg{width:27px;height:27px;fill:none;stroke:#06231a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .chatfab .fabdot{position:absolute;top:-4px;right:-4px;min-width:23px;height:23px;border-radius:999px;
+    background:linear-gradient(180deg,#f05a4d,#d33a30);color:#fff;font-size:11.5px;font-weight:800;
+    line-height:19px;text-align:center;padding:0 5px;border:2px solid #07100e;
+    box-shadow:0 6px 14px -6px rgba(226,72,63,.95)}
+  .chatfab .fabdot[hidden]{display:none}
+  body.chatopen .chatfab{opacity:0;pointer-events:none;transform:translateY(10px)}
+  body.focusmode .chatfab{display:none}
+
+  .chatpanel{position:fixed;left:0;top:0;bottom:0;width:min(560px,94vw);z-index:80;
+    display:flex;flex-direction:column;
+    background:linear-gradient(180deg,rgba(11,17,16,.99) 0%,rgba(6,10,9,.995) 100%);
+    border-right:1px solid rgba(42,62,56,.95);
+    box-shadow:28px 0 80px -34px rgba(0,0,0,.95);
+    transform:translateX(-102%);visibility:hidden;
+    transition:transform .36s cubic-bezier(.22,.9,.3,1),visibility .36s}
+  .chatpanel.open{transform:none;visibility:visible}
+  .chp-head{display:flex;align-items:center;gap:11px;padding:13px 14px;flex:0 0 auto;
+    border-bottom:1px solid rgba(34,50,45,.9);
+    background:linear-gradient(180deg,rgba(15,23,21,.96),rgba(9,14,13,.92))}
+  .chp-head .chp-av{width:42px;height:42px;border-radius:50%;flex:0 0 auto;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#0a1a15;
+    background:linear-gradient(180deg,#e9b06a,#c98a3e);border:2px solid rgba(255,255,255,.12)}
+  .chp-head .chp-av img{width:100%;height:100%;object-fit:cover}
+  .chp-head .chp-who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+  .chp-head .chp-who b{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chp-head .chp-who span{font-size:11.5px;color:var(--dim2);display:flex;align-items:center;gap:5px}
+  .chp-head .chp-who span .d{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(52,185,138,.9)}
+  .chp-head .chp-who span.off .d{background:#6b7c77;box-shadow:none}
+  .chp-head .chp-ico{width:34px;height:34px;border-radius:11px;border:1px solid rgba(40,58,52,.9);
+    background:rgba(16,24,22,.9);color:#9fb3ad;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:17px;line-height:1;font-family:inherit;transition:background .18s,color .18s}
+  .chp-head .chp-ico:hover{background:#14201d;color:#fff}
+  .chp-head .chp-ico svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+  #msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;
+    padding:14px 14px 6px;scrollbar-width:thin;scroll-behavior:smooth}
+  #msgs::-webkit-scrollbar{width:8px}
+  #msgs::-webkit-scrollbar-thumb{background:#1b2a26;border-radius:8px}
+
+  .cdate{display:flex;justify-content:center;margin:6px 0 2px}
+  .cdate span{font-size:10.5px;color:var(--dim2);background:rgba(22,33,30,.92);
+    border:1px solid rgba(38,56,50,.8);border-radius:999px;padding:2px 12px}
+
+  .cmsg{display:flex;align-items:flex-end;gap:8px;max-width:92%;align-self:flex-start}
+  .cmsg.me{align-self:flex-end;flex-direction:row-reverse}
+  .cmsg .cav{width:29px;height:29px;border-radius:50%;flex:0 0 auto;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;
+    background:#16241f;border:1px solid rgba(52,185,138,.32);color:#b9d8cc}
+  .cmsg.me .cav{background:#1d2a24;border-color:rgba(255,255,255,.14);color:#dfeae6}
+  .cmsg .cav img{width:100%;height:100%;object-fit:cover}
+  .cmsg .cwrap{display:flex;flex-direction:column;min-width:0}
+  .cmsg.me .cwrap{align-items:flex-end}
+  .cmsg .cname{font-size:10.5px;color:var(--dim2);margin:0 7px 3px;font-weight:700}
+  .cmsg .bub{position:relative;border-radius:15px;padding:8px 12px 7px;font-size:13.5px;line-height:1.55;
+    background:linear-gradient(180deg,#1a2422,#151e1c);border:1px solid rgba(48,66,60,.9);
+    color:#e8f1ee;word-break:break-word;white-space:pre-wrap;box-shadow:0 10px 24px -20px rgba(0,0,0,.9)}
+  .cmsg .bub::after{content:"";position:absolute;bottom:6px;left:-5px;width:10px;height:10px;
+    background:inherit;border-left:1px solid rgba(48,66,60,.9);border-bottom:1px solid rgba(48,66,60,.9);
+    transform:rotate(45deg);border-bottom-left-radius:3px}
+  .cmsg.me .bub{background:linear-gradient(180deg,#1d6a51,#185743);border-color:rgba(52,185,138,.34);color:#eefaf4}
+  .cmsg.me .bub::after{left:auto;right:-5px;border-left:0;border-bottom:0;border-right:1px solid rgba(52,185,138,.34);
+    border-top:1px solid rgba(52,185,138,.34);border-radius:0 3px 0 0}
+  .cmsg .cmeta{display:flex;align-items:center;gap:5px;justify-content:flex-end;
+    font-size:10px;color:rgba(226,240,235,.45);margin-top:3px;padding:0 3px}
+  .cmsg.me .cmeta{color:rgba(226,250,240,.6)}
+  .tick{width:17px;height:11px;fill:none;stroke:#9fb2ac;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tick.seen{stroke:#4fc3f7}
+  .cmsg.pending .tick{opacity:.5;animation:tickblink 1.8s ease-in-out infinite}
+  @keyframes tickblink{0%,100%{opacity:.35}50%{opacity:.8}}
+  .cmsg .cbubwrap{display:flex;flex-direction:column}
+  #msgs .empty{text-align:center;color:var(--dim2);font-size:12.5px;margin:auto 0}
+
+  .chp-compose{display:flex;align-items:center;gap:9px;padding:11px 12px;flex:0 0 auto;
+    border-top:1px solid rgba(34,50,45,.9);background:rgba(8,13,12,.96)}
+  .chp-compose input{flex:1;min-width:0;font-family:inherit;font-size:14px;color:var(--txt);
+    background:#0b1110;border:1px solid rgba(40,58,52,.95);border-radius:14px;padding:11px 14px}
+  .chp-compose input:focus{outline:none;border-color:rgba(52,185,138,.45);box-shadow:0 0 0 3px rgba(52,185,138,.07)}
+  .chp-compose .csend{width:44px;height:44px;border-radius:14px;border:0;cursor:pointer;flex:0 0 auto;
+    background:linear-gradient(180deg,#3ecb99,#27a97c);color:#06231a;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 26px -14px rgba(52,185,138,.9),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .16s}
+  .chp-compose .csend:hover{transform:translateY(-1px)}
+  .chp-compose .csend svg{width:20px;height:20px;fill:none;stroke:#06231a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .chp-compose .cplus{width:40px;height:40px;border-radius:13px;flex:0 0 auto;cursor:pointer;
+    border:1px solid rgba(40,58,52,.95);background:#0e1514;color:#9fb3ad;font-size:20px;line-height:1;font-family:inherit}
+  .chp-compose .cplus:hover{background:#141f1c;color:#fff}
+  .chp-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 12px;border-top:1px solid rgba(30,44,40,.7);
+    background:rgba(9,14,13,.98)}
+  .chp-quick[hidden]{display:none}
+  .chp-quick button{font-family:inherit;font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;
+    background:#101a17;border:1px solid rgba(40,58,52,.95);color:#cddbd6}
+  .chp-quick button:hover{border-color:rgba(52,185,138,.45);color:#fff}
+
+  @media (max-width:720px){
+    .chatpanel{width:100vw;border-right:0}
+    .chatfab{width:52px;height:52px;left:12px;bottom:calc(112px + env(safe-area-inset-bottom))}
+    .chatfab svg{width:24px;height:24px}
+    #msgs{padding:12px 10px 4px}
+    .cmsg{max-width:96%}
+    .chp-compose{padding:9px 10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #sun .rays,#sun .halo,#clouds i,#beams i,.stage .steam,.stage .headslot .ring{animation:none!important}
+    #sun,#moon,.chatpanel{transition-duration:.01s!important}
+  }
+
+  /* one panel left in the room grid keeps the full width */
+  .grid2 > .panel:only-child{grid-column:1 / -1}
+  body.locked .chatfab{display:none}
 </style>
 </head>
 <body>
+    <div id="atmo" aria-hidden="true">
+      <div class="sky"></div>
+      <div id="clouds"><i></i><i></i><i></i></div>
+      <div id="sun"><div class="haze"></div><div class="halo"></div><div class="rays"></div><div class="core"></div></div>
+      <div id="moon"><div class="mglow"></div><div class="crescent"></div></div>
+      <div id="beams"><i></i><i></i><i></i></div>
+      <canvas id="fx"></canvas>
+      <div class="vig"></div>
+    </div>
 <div class="wrap">
 
   <div class="cheerbanner" id="cheerBanner" dir="rtl"></div>
@@ -1159,7 +1420,7 @@
       <button data-view="room" class="on" type="button">Room</button>
       <button data-view="profile" type="button">My File</button>
       <button data-view="questions" type="button">Questions</button>
-      <button data-view="log" type="button">السجل</button>
+      <button data-view="log" type="button">Log</button>
     </div>
     <div class="prayerbar" id="prayerBar" dir="rtl" style="display:none"></div>
   </div>
@@ -1169,6 +1430,10 @@
     <div id="winbanner" class="winbanner" dir="rtl" style="display:none"></div>
     <div class="banner">
       <div class="b1" dir="rtl"><i data-i="flame"></i> <span id="sumPrefix">ذاكرتوا مع بعض النهاردة</span> <b id="sumHours"></b></div>
+      <div class="wxpill" id="wxPill" dir="rtl" style="display:none">
+        <span class="wi" id="wxIco"></span>
+        <span class="wt"><b id="wxMain">—</b><i id="wxSub">—</i></span>
+      </div>
       <div class="b2" id="lastUpd" dir="rtl">آخر تحديث دلوقتي</div>
     </div>
 
@@ -1183,7 +1448,7 @@
       <div class="modes" id="modes">
         <button class="mode" data-mode="25" type="button"><b>25 min</b><span>+ 5 break</span></button>
         <button class="mode sel" data-mode="50" type="button"><b>50 min</b><span>+ 10 break</span></button>
-        <button class="mode" data-mode="exam" type="button"><b>Exam mode</b><span>3 hours straight</span></button>
+        <button class="mode" data-mode="exam" type="button"><b>Exam Mode</b><span>3 hours straight</span></button>
         <button class="mode fmode" data-mode="focus" type="button"><b>Focus 50</b><span>الدردشة مقفولة</span></button>
         <button class="mode rmode" data-mode="r10" type="button"><b>10 min</b><span>من غير بريك</span></button>
         <button class="mode rmode" data-mode="r20" type="button"><b>20 min</b><span>من غير بريك</span></button>
@@ -1201,16 +1466,6 @@
     <div class="focusbar" id="focusBar" dir="rtl" style="display:none"></div>
 
     <div class="grid2">
-      <div class="panel">
-        <h3><i data-i="chat"></i> Chat <span class="c" id="msgCount">0</span></h3>
-        <div class="chat">
-          <div class="msgs" id="msgs"></div>
-          <form id="msgForm" autocomplete="off">
-            <input id="msgInput" type="text" placeholder="Type a message…" maxlength="500">
-            <button class="btn green" type="submit">Send</button>
-          </form>
-        </div>
-      </div>
       <div class="panel">
         <h3><i data-i="q"></i> Today&rsquo;s questions <span class="c" id="qCount">0</span></h3>
         <form class="qform" id="qForm" autocomplete="off">
@@ -1291,7 +1546,7 @@
   <!-- ================= LOG ================= -->
   <section id="view-log" style="display:none">
     <div class="panel" dir="rtl">
-      <h3><i data-i="cal"></i> السجل <span class="c" id="logCount">0</span></h3>
+      <h3><i data-i="cal"></i> Log <span class="c" id="logCount">0</span></h3>
       <div class="logtot" id="logTotals"></div>
       <div class="logwrap" id="logList"></div>
       <div style="text-align:center;margin-top:12px">
@@ -1299,6 +1554,35 @@
       </div>
     </div>
   </section>
+
+  <!-- ================= CHAT (v3) ================= -->
+  <button class="chatfab" id="chatFab" type="button" aria-label="Chat" aria-expanded="false" title="Chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.1a2.1 2.1 0 0 1-2.1 2.1H8.4L3.9 20V5.7a2.1 2.1 0 0 1 2.1-2.1h12.5a2.1 2.1 0 0 1 2.1 2.1z"/></svg>
+    <span class="fabdot" id="chatBadge" hidden>0</span>
+  </button>
+
+  <aside class="chatpanel" id="chatPanel" aria-hidden="true" aria-label="Chat">
+    <div class="chp-head" dir="rtl">
+      <div class="chp-av" id="chpAv">M</div>
+      <div class="chp-who">
+        <b id="chpName">—</b>
+        <span id="chpStatus"><i class="d"></i> <em id="chpStatusTxt" style="font-style:normal">Online</em></span>
+      </div>
+      <button class="chp-ico" id="chatMore" type="button" aria-label="More">…</button>
+      <button class="chp-ico" id="chatClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="chp-body" id="msgs"></div>
+    <div class="chp-quick" id="chatQuick" dir="rtl" hidden></div>
+    <form id="msgForm" class="chp-compose" autocomplete="off">
+      <button class="csend" type="submit" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 11.4 20 4.2 13.4 20l-2.2-6.2z"/><path d="M11.2 13.8 20 4.2"/></svg>
+      </button>
+      <input id="msgInput" type="text" dir="auto" placeholder="Type a message…" maxlength="500" aria-label="Message">
+      <button class="cplus" id="chatPlus" type="button" aria-label="Quick replies">+</button>
+    </form>
+  </aside>
 
   <div id="toasts"></div>
 </div>
@@ -1899,6 +2183,12 @@ function sceneSvg(pid) {
           '<path d="M214 44 q6 -8 12 -3" stroke="#f0d7c4" stroke-width="2" fill="none" opacity=".5"/>' +
           '<path d="M254 41 q6 -5 12 3" stroke="#f0d7c4" stroke-width="2" fill="none" opacity=".5"/>' +
         '</g>' +
+        '<g class="headslot">' +
+          '<circle class="ring" cx="240" cy="64" r="39" fill="none" stroke="rgba(236,255,248,.55)" stroke-width="2" stroke-dasharray="7 7"/>' +
+          '<circle cx="277" cy="99" r="12.5" fill="#0a1210" stroke="rgba(52,185,138,.9)" stroke-width="2"/>' +
+          '<path d="M270.7 99h12.6M277 92.7v12.6" stroke="#34b185" stroke-width="2.6" stroke-linecap="round"/>' +
+        '</g>' +
+        '<circle class="headhit" cx="240" cy="64" r="42" fill="transparent"/>' +
         '<g class="offmark">' +
           '<circle cx="240" cy="64" r="33" fill="rgba(4,8,7,.55)"/>' +
           '<path d="M240 45 L240 64" stroke="#66796f" stroke-width="5" stroke-linecap="round"/>' +
@@ -2007,12 +2297,23 @@ function buildSeats() {
       note: card.querySelector(".notebtn"),
       taskbox: card.querySelector(".taskbox")
     };
-    els[pid].cam.addEventListener("click", function (ev) { ev.stopPropagation(); $("photoInput").click(); });
+    els[pid].cam.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (pid !== state.me) { toast("تقدر تحط صورتك انت بس من الكارت بتاعك", "amber"); return; }
+      $("photoInput").click();
+    });
+    const headEl = card.querySelector(".head");
+    if (headEl) headEl.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (pid !== state.me) { toast("تقدر تحط صورتك انت بس من الكارت بتاعك", "amber"); return; }
+      $("photoInput").click();
+    });
   });
 }
 
 function setPhoto(pid, dataUrl) {
   const e = els[pid]; if (!e) return;
+  if (e.stage) e.stage.classList.toggle("has-photo", !!dataUrl);
   const img = e.faceImg;
   if (!dataUrl) {
     if (img.getAttribute("data-on") === "1") {
@@ -2211,6 +2512,7 @@ function markOffline() {
 function markOnline() {
   state.offlineSince = 0;
   if (!state.online) { state.online = true; renderStatus(); }
+  try { if (PENDING_MSGS.length) flushPendingMsgs(); } catch (e) {}
 }
 
 /* ================= sessions ================= */
@@ -2342,49 +2644,181 @@ function checkMyTimers() {
     if (!state._finishing) { state._finishing = true; endBreak().then(function () { state._finishing = false; }); }
   }
 }
-/* ================= chat ================= */
-function renderChat() {
+/* ================= chat (v3) =================
+   Bubbles, date separators, WhatsApp ticks and a floating button.
+   delivered / seen are carried by Firebase itself: the receiver writes
+   deliveredAt the moment the message lands on his device, and seenAt the
+   moment he opens the chat. Nothing here polls for chat. */
+const CHAT = { open: false, seenAt: 0, forMe: null, lastSig: "", quick: [
+  "تمام، جاي على طول", "دقيقة وأخلص الجزء ده", "خلصت الجزء، نكمل؟", "محتاج مساعدة في مسألة"
+] };
+const PENDING_MSGS = [];
+
+function chatSeenKey() { return "studyroom.chatseen." + (state.me || ""); }
+function chatLoadSeen() {
+  try {
+    const v = localStorage.getItem(chatSeenKey());
+    CHAT.seenAt = v ? (parseInt(v, 10) || 0) : nowMs();
+  } catch (e) { CHAT.seenAt = nowMs(); }
+}
+function chatSaveSeen() { try { localStorage.setItem(chatSeenKey(), String(CHAT.seenAt)); } catch (e) {} }
+function chatSyncMe() { if (CHAT.forMe !== state.me) { CHAT.forMe = state.me; chatLoadSeen(); } }
+function chatSorted() {
   const msgs = state.room.msgs || {};
-  const ids = Object.keys(msgs).sort(function (a, b) { return (msgs[a].ts || 0) - (msgs[b].ts || 0); });
-  const sig = ids.join(",");
-  if (sig === state.lastMsgRender) { $("msgCount").textContent = ids.length; return; }
-  state.lastMsgRender = sig;
-  const host = $("msgs");
+  return Object.keys(msgs).map(function (id) { const m = msgs[id] || {}; m.id = id; return m; })
+    .filter(function (m) { return m.text || m.ts; })
+    .sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });
+}
+function chatUnread() {
+  if (!state.me) return 0;
+  return chatSorted().filter(function (m) { return m.from && m.from !== state.me && (m.ts || 0) > CHAT.seenAt; }).length;
+}
+function paintChatBadge() {
+  const b = $("chatBadge"); if (!b) return;
+  const n = CHAT.open ? 0 : chatUnread();
+  if (n > 0) { b.hidden = false; b.textContent = n > 99 ? "99+" : String(n); }
+  else b.hidden = true;
+  const fab = $("chatFab");
+  if (fab) { fab.setAttribute("aria-expanded", CHAT.open ? "true" : "false"); fab.title = n > 0 ? ("Chat · " + n) : "Chat"; }
+}
+function chatInitial(name) { const t = String(name || "").trim(); return t ? t.slice(0, 1).toUpperCase() : "?"; }
+function chatAvatar(pid) {
+  const pc = state.photoCache[pid];
+  if (pc && pc.data) return '<img alt="" src="' + pc.data + '">';
+  return chatInitial(pname(pid));
+}
+function tickSvg(kind) {
+  if (kind === "seen") return '<svg class="tick seen" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6.7l3.3 3.3L12 2.8"/><path d="M7.3 10l1.1 1.1L18.7 2.8"/></svg>';
+  if (kind === "delivered") return '<svg class="tick" viewBox="0 0 20 12" aria-hidden="true"><path d="M1 6.7l3.3 3.3L12 2.8"/><path d="M7.3 10l1.1 1.1L18.7 2.8"/></svg>';
+  return '<svg class="tick" viewBox="0 0 20 12" aria-hidden="true"><path d="M4 6.7l3.3 3.3L15.7 2.8"/></svg>';
+}
+function msgTick(m) {
+  if (m.seenAt) return "seen";
+  if (m.deliveredAt) return "delivered";
+  return "sent";
+}
+function chatTime(ms) {
+  const d = new Date(ms || 0);
+  let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM";
+  h = h % 12; if (!h) h = 12;
+  return h + ":" + pad2(d.getMinutes()) + " " + ap;
+}
+function chatDayLabel(day) {
+  if (day === dayKey()) return "Today";
+  if (day === yesterdayKey()) return "Yesterday";
+  try {
+    const f = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "2-digit", month: "short", timeZone: "Africa/Cairo" });
+    return f.format(new Date(day + "T12:00:00Z"));
+  } catch (e) { return day; }
+}
+function paintChatHead() {
+  const other = state.me ? otherPid() : "mohamed";
+  const av = $("chpAv"), name = $("chpName"), st = $("chpStatus"), stt = $("chpStatusTxt");
+  if (av) av.innerHTML = chatAvatar(other);
+  if (name) name.textContent = pname(other);
+  const s = seat(other);
+  const here = isPresent(other);
+  let line = here ? "Online" : "Offline";
+  if (s.status === "study") line += " · بيذاكر";
+  else if (s.status === "break") line += " · بريك";
+  if (stt) stt.textContent = line;
+  if (st) st.classList.toggle("off", !here);
+}
+function renderChat() {
+  const host = $("msgs"); if (!host) return;
+  chatSyncMe();
+  const list = chatSorted();
+  const other = state.me ? otherPid() : "mohamed";
+  const sig = list.map(function (m) { return m.id + ":" + (m.deliveredAt ? 1 : 0) + (m.seenAt ? 2 : 0) + (m.pending ? 4 : 0); }).join(",") +
+    "|" + ((state.photoCache[other] || {}).ts || 0) + "|" + ((state.photoCache[state.me] || {}).ts || 0) + "|" + (CHAT.open ? 1 : 0);
+  paintChatHead();
+  if (sig === CHAT.lastSig) { paintChatBadge(); return; }
+  CHAT.lastSig = sig;
+  const nearBottom = (host.scrollHeight - host.scrollTop - host.clientHeight) < 100;
   host.innerHTML = "";
-  if (!ids.length) host.innerHTML = '<div class="empty" dir="rtl">لسه مفيش رسايل · ابدأ الكلام</div>';
-  ids.forEach(function (id) {
-    const m = msgs[id] || {};
-    const d = document.createElement("div");
-    d.className = "msg" + (m.from === state.me ? " mine" : "");
-    const who = document.createElement("span");
-    who.className = "m";
-    who.textContent = (m.from ? pname(m.from) : "?") + " · " + timeOfDay(m.ts || 0);
-    const body = document.createElement("span");
-    body.dir = "auto";
-    body.textContent = m.text || "";
-    d.appendChild(who); d.appendChild(body);
-    host.appendChild(d);
-  });
-  $("msgCount").textContent = ids.length;
-  host.scrollTop = host.scrollHeight;
+  if (!list.length) {
+    host.innerHTML = '<div class="empty" dir="rtl">لسه مفيش رسايل · ابدأ الكلام</div>';
+  } else {
+    let lastDay = "";
+    list.forEach(function (m) {
+      const day = dayKey(m.ts || 0);
+      if (day !== lastDay) {
+        lastDay = day;
+        const dsep = document.createElement("div");
+        dsep.className = "cdate";
+        dsep.innerHTML = "<span>" + esc(chatDayLabel(day)) + "</span>";
+        host.appendChild(dsep);
+      }
+      const mine = m.from === state.me;
+      const row = document.createElement("div");
+      row.className = "cmsg" + (mine ? " me" : "") + (mine && m.pending ? " pending" : "");
+      const av = document.createElement("div");
+      av.className = "cav";
+      av.innerHTML = chatAvatar(m.from || other);
+      const wrap = document.createElement("div");
+      wrap.className = "cwrap";
+      const nm = document.createElement("div");
+      nm.className = "cname";
+      nm.textContent = pname(m.from || other);
+      const bub = document.createElement("div");
+      bub.className = "bub";
+      bub.dir = "auto";
+      bub.textContent = m.text || "";
+      const meta = document.createElement("div");
+      meta.className = "cmeta";
+      meta.innerHTML = "<span dir=\"ltr\">" + chatTime(m.ts) + "</span>" + (mine ? tickSvg(msgTick(m)) : "");
+      bub.appendChild(meta);
+      wrap.appendChild(nm); wrap.appendChild(bub);
+      row.appendChild(av); row.appendChild(wrap);
+      host.appendChild(row);
+    });
+  }
+  if (nearBottom || CHAT.open) host.scrollTop = host.scrollHeight;
+  paintChatBadge();
 }
 
 async function sendMsg(text) {
   text = (text || "").trim();
   if (!text) return null;
-  if (!configured()) { toast("لازم تحط رابط الداتابيز الأول", "amber"); return null; }
   if (!state.me) return null;
+  if (!configured()) { toast("لازم تحط رابط الداتابيز الأول", "amber"); return null; }
   const id = "m" + uid();
   const obj = { from: state.me, text: text.slice(0, 500), ts: nowMs() };
   state.room.msgs = state.room.msgs || {};
   state.room.msgs[id] = obj;
   state.seenMsg[id] = 1;
-  state.lastMsgRender = "";
+  CHAT.lastSig = "";
   renderChat();
-  try { await fput("msgs/" + id, obj); state.online = true; } catch (e) { state.online = false; }
+  try {
+    await fput("msgs/" + id, obj);
+    state.online = true;
+  } catch (e) {
+    state.online = false;
+    obj.pending = 1;                       /* one grey tick until it really leaves */
+    if (PENDING_MSGS.indexOf(id) < 0) PENDING_MSGS.push(id);
+    CHAT.lastSig = "";
+    renderChat();
+  }
   pushEvent("msg", obj.text);
   pruneMsgs();
   return id;
+}
+async function flushPendingMsgs() {
+  if (!PENDING_MSGS.length || !state.me || !configured()) return;
+  const ids = PENDING_MSGS.slice();
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    const m = state.room.msgs && state.room.msgs[id];
+    const at = PENDING_MSGS.indexOf(id);
+    if (!m) { if (at > -1) PENDING_MSGS.splice(at, 1); continue; }
+    try {
+      await fput("msgs/" + id, { from: m.from, text: m.text, ts: m.ts });
+      delete m.pending;
+      if (at > -1) PENDING_MSGS.splice(at, 1);
+      CHAT.lastSig = "";
+    } catch (e) { break; }
+  }
+  renderChat();
 }
 async function pruneMsgs() {
   const msgs = state.room.msgs || {};
@@ -2395,7 +2829,128 @@ async function pruneMsgs() {
     delete state.room.msgs[drop[i]];
     try { await fdel("msgs/" + drop[i]); } catch (e) {}
   }
-  state.lastMsgRender = "";
+  CHAT.lastSig = "";
+}
+
+/* one place that takes in whatever the stream or the poll delivered:
+   it sounds, it renders and it writes delivered/seen in the same instant */
+function chatIngest() {
+  if (!state.me) return;
+  chatSyncMe();
+  const msgs = state.room.msgs || {};
+  const ids = Object.keys(msgs);
+  let incoming = false, changed = false;
+  if (!state.seededMsgs) {
+    ids.forEach(function (id) { state.seenMsg[id] = 1; });
+    state.seededMsgs = true;
+  } else {
+    ids.forEach(function (id) {
+      if (state.seenMsg[id]) return;
+      state.seenMsg[id] = 1;
+      const m = msgs[id] || {};
+      if (m.from && m.from !== state.me) incoming = true;
+    });
+  }
+  ids.forEach(function (id) {
+    const m = msgs[id];
+    if (!m || !m.from || m.from === state.me) return;
+    if (!m.deliveredAt) {
+      m.deliveredAt = nowMs();
+      changed = true;
+      fpatch("msgs/" + id, { deliveredAt: m.deliveredAt }).catch(function () {});
+    }
+    if (CHAT.open && !m.seenAt) {
+      m.seenAt = nowMs();
+      changed = true;
+      fpatch("msgs/" + id, { seenAt: m.seenAt }).catch(function () {});
+    }
+  });
+  if (incoming) {
+    SOUND.msg();
+    CHAT.lastSig = "";
+    renderChat();
+  } else if (changed) {
+    CHAT.lastSig = "";
+    renderChat();
+  }
+  paintChatBadge();
+}
+function markSeen() {
+  if (!state.me) return;
+  CHAT.seenAt = nowMs();
+  chatSaveSeen();
+  const msgs = state.room.msgs || {};
+  Object.keys(msgs).forEach(function (id) {
+    const m = msgs[id];
+    if (!m || !m.from || m.from === state.me || m.seenAt) return;
+    m.seenAt = nowMs();
+    fpatch("msgs/" + id, { seenAt: m.seenAt }).catch(function () {});
+  });
+  CHAT.lastSig = "";
+  paintChatBadge();
+}
+function openChat() {
+  if (!state.me) { toast("سجل دخول الأول", "amber"); return; }
+  const p = $("chatPanel"); if (!p) return;
+  CHAT.open = true;
+  p.classList.add("open");
+  p.setAttribute("aria-hidden", "false");
+  document.body.classList.add("chatopen");
+  CHAT.lastSig = "";
+  renderChat();
+  markSeen();
+  const host = $("msgs"); if (host) host.scrollTop = host.scrollHeight;
+  const q = $("chatQuick"); if (q) q.hidden = true;
+  setTimeout(function () {
+    const inp = $("msgInput");
+    if (inp && window.innerWidth > 720) { try { inp.focus(); } catch (e) {} }
+  }, 280);
+}
+function closeChat() {
+  const p = $("chatPanel"); if (!p) return;
+  CHAT.open = false;
+  p.classList.remove("open");
+  p.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("chatopen");
+  const q = $("chatQuick"); if (q) q.hidden = true;
+  paintChatBadge();
+}
+function toggleChat() { if (CHAT.open) closeChat(); else openChat(); }
+function wireChat() {
+  const fab = $("chatFab"); if (fab) fab.addEventListener("click", toggleChat);
+  const x = $("chatClose"); if (x) x.addEventListener("click", closeChat);
+  const form = $("msgForm");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const inp = $("msgInput");
+    const v = inp ? inp.value : "";
+    if (inp) inp.value = "";
+    sendMsg(v);
+    if (inp) { try { inp.focus(); } catch (err) {} }
+  });
+  const plus = $("chatPlus");
+  if (plus) plus.addEventListener("click", function () {
+    const q = $("chatQuick"); if (!q) return;
+    if (!q.childNodes.length) {
+      CHAT.quick.forEach(function (t) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = t;
+        b.addEventListener("click", function () {
+          const inp = $("msgInput");
+          if (inp) { inp.value = t; try { inp.focus(); } catch (err) {} }
+          q.hidden = true;
+        });
+        q.appendChild(b);
+      });
+    }
+    q.hidden = !q.hidden;
+  });
+  const more = $("chatMore");
+  if (more) more.addEventListener("click", function () {
+    toast("علامة واحدة = اتبعتت · علامتين = وصلت · علامتين زرق = اتقريت");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && CHAT.open) closeChat(); });
 }
 
 /* ================= questions ================= */
@@ -3640,19 +4195,8 @@ function detectChanges(prev) {
   const cur = state.room;
   const other = otherPid();
 
-  // new messages
-  const mids = Object.keys(cur.msgs || {});
-  if (!state.seededMsgs) { mids.forEach(function (id) { state.seenMsg[id] = 1; }); state.seededMsgs = true; }
-  else {
-    let got = false;
-    mids.forEach(function (id) {
-      if (state.seenMsg[id]) return;
-      state.seenMsg[id] = 1;
-      const m = cur.msgs[id] || {};
-      if (m.from && m.from !== state.me) got = true;
-    });
-    if (got) SOUND.msg();
-  }
+  // new messages: the chat takes them in, sounds and draws in the same instant
+  try { chatIngest(); } catch (e) {}
 
   // new questions
   const qids = Object.keys(cur.questions || {});
@@ -3743,6 +4287,8 @@ function liveApply(ev, kind) {
   LIVE.lastEvent = Date.now();
   state.online = true;
   state.lastPoll = Date.now();
+  /* a message on the stream is drawn and heard in the same tick */
+  try { if (path === "/" || path === "" || /(^|\/)msgs(\/|$)/.test(String(path))) chatIngest(); } catch (e) {}
   try { checkOtherStart(); } catch (e) {}
   detectChanges(prev);
   renderAll();
@@ -3987,6 +4533,9 @@ function signOutNow() {
   state.me = null;
   state.profilePid = null;
   state.room = { seats: {}, msgs: {}, questions: {}, weeks: {} };
+  closeChat();
+  CHAT.msgs = {};
+  CHAT.lastSig = "";
   state.logs = {};
   state.readWeeks = {};
   state.firstReadDay = "";
@@ -4062,12 +4611,6 @@ function wire() {
     applySubjectMode();
   });
 
-  $("msgForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const v = $("msgInput").value;
-    $("msgInput").value = "";
-    sendMsg(v);
-  });
   function bindQ(formId, inputId) {
     $(formId).addEventListener("submit", function (e) {
       e.preventDefault();
@@ -4157,6 +4700,7 @@ function wire() {
   $("googleBtn").addEventListener("click", function () { audioCtx(); googleSignIn(); });
 
   $("setupOk").addEventListener("click", function () { $("setup").classList.add("hide"); });
+  wireChat();
 
   document.querySelectorAll(".nav button").forEach(function (b) {
     b.addEventListener("click", function () { setView(b.dataset.view); });
@@ -4885,6 +5429,7 @@ function renderFeatures() {
   const myMode = mySeat && MODES[mySeat.mode];
   const inFocus = !!(mySeat && mySeat.status === "study" && myMode && myMode.focus);
   document.body.classList.toggle("focusmode", inFocus);
+  if (inFocus && CHAT.open) closeChat();
   const fb = $("focusBar");
   if (fb) {
     if (inFocus) {
@@ -5655,6 +6200,266 @@ function initFeatures() {
   }
 }
 
+/* =====================================================================
+   v3 · ATMOSPHERE — the real clock, the real sun and the real weather
+   for Giza. Open-Meteo needs no key. If it fails, a local time table
+   takes over and the page never waits on the network.
+   ===================================================================== */
+const ATMO = {
+  lat: 30.0131, lon: 31.2089,
+  rise: 6 * 60 + 45, set: 17 * 60,
+  temp: null, code: 0, wx: "clear", ok: false,
+  lastFetch: 0
+};
+/* Cairo sunrise / sunset by month, used only when the API cannot be reached */
+const ATMO_FALLBACK = {
+  1: [6, 52, 17, 12], 2: [6, 40, 17, 44], 3: [6, 7, 18, 6], 4: [5, 22, 18, 26],
+  5: [5, 0, 18, 45], 6: [4, 56, 19, 0], 7: [5, 5, 19, 0], 8: [5, 21, 18, 42],
+  9: [5, 41, 18, 6], 10: [5, 56, 17, 31], 11: [6, 20, 16, 57], 12: [6, 45, 17, 1]
+};
+function cairoMinutes() {
+  try {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const p = f.formatToParts(new Date(nowMs()));
+    let h = 0, m = 0;
+    p.forEach(function (x) { if (x.type === "hour") h = parseInt(x.value, 10) || 0; if (x.type === "minute") m = parseInt(x.value, 10) || 0; });
+    return h * 60 + m;
+  } catch (e) {
+    const d = new Date(nowMs());
+    return d.getHours() * 60 + d.getMinutes();
+  }
+}
+function atmoFallback() {
+  const mo = parseInt(dayKey().slice(5, 7), 10) || 12;
+  const t = ATMO_FALLBACK[mo] || ATMO_FALLBACK[12];
+  ATMO.rise = t[0] * 60 + t[1];
+  ATMO.set = t[2] * 60 + t[3];
+}
+function atmoWxName(code) {
+  if (code === 0 || code === 1) return "clear";
+  if (code === 2 || code === 3 || code === 45 || code === 48) return "clouds";
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || (code >= 95 && code <= 99)) return "rain";
+  return "clear";
+}
+function atmoHMLabel(mins) {
+  const h24 = Math.floor(mins / 60) % 24, m = mins % 60;
+  const ap = h24 >= 12 ? "م" : "ص";
+  let h = h24 % 12; if (!h) h = 12;
+  return h + ":" + pad2(m) + " " + ap;
+}
+async function atmoFetch() {
+  if (Date.now() - ATMO.lastFetch < 12 * 60000) return;
+  ATMO.lastFetch = Date.now();
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + ATMO.lat + "&longitude=" + ATMO.lon +
+    "&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunrise,sunset&timezone=Africa%2FCairo&forecast_days=1";
+  try {
+    let ctl = null, tm = 0;
+    try { if (typeof AbortController !== "undefined") { ctl = new AbortController(); tm = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 7000); } } catch (e) {}
+    const r = await fetch(url, ctl ? { cache: "no-store", signal: ctl.signal } : { cache: "no-store" });
+    if (tm) clearTimeout(tm);
+    if (!r || !r.ok) throw new Error("weather " + (r && r.status));
+    const j = await r.json();
+    const cur = (j && j.current) || {};
+    const daily = (j && j.daily) || {};
+    if (typeof cur.temperature_2m === "number") ATMO.temp = Math.round(cur.temperature_2m);
+    if (typeof cur.weather_code === "number") ATMO.code = cur.weather_code;
+    ATMO.wx = atmoWxName(ATMO.code);
+    const sr = String((daily.sunrise && daily.sunrise[0]) || "").match(/T(\d{2}):(\d{2})/);
+    const ss = String((daily.sunset && daily.sunset[0]) || "").match(/T(\d{2}):(\d{2})/);
+    if (sr) ATMO.rise = parseInt(sr[1], 10) * 60 + parseInt(sr[2], 10);
+    if (ss) ATMO.set = parseInt(ss[1], 10) * 60 + parseInt(ss[2], 10);
+    ATMO.ok = true;
+  } catch (e) {
+    if (!ATMO.ok) atmoFallback();
+  }
+  atmoApply();
+}
+function atmoWxIcon() {
+  const tod = (document.body && document.body.dataset.tod) || "morning";
+  const wx = ATMO.wx;
+  if (wx === "rain") return '<svg viewBox="0 0 24 24"><path d="M7 15.2a4 4 0 0 1 .6-8 5.4 5.4 0 0 1 10.3 1.3A3.4 3.4 0 0 1 17.6 15.2z"/><path d="M8.6 18.2l-1 2.3M12.6 18.2l-1 2.3M16.6 18.2l-1 2.3"/></svg>';
+  if (wx === "snow") return '<svg viewBox="0 0 24 24"><path d="M7 14.2a4 4 0 0 1 .6-8 5.4 5.4 0 0 1 10.3 1.3A3.4 3.4 0 0 1 17.6 14.2z"/><path d="M8.6 17.4v2.4M12.6 17.4v2.4M16.6 17.4v2.4"/></svg>';
+  if (wx === "clouds") return '<svg viewBox="0 0 24 24"><path d="M7 16.2a4.2 4.2 0 0 1 .7-8.3 5.6 5.6 0 0 1 10.6 1.4A3.5 3.5 0 0 1 17.8 16.2z"/></svg>';
+  if (tod === "night") return '<svg viewBox="0 0 24 24"><path d="M20 15.2A8.4 8.4 0 0 1 9.4 4.6 8.6 8.6 0 1 0 20 15.2z"/></svg>';
+  if (tod === "sunrise") return '<svg viewBox="0 0 24 24"><path d="M12 4.6v3M4.9 11.6H8M16 11.6h3.1M6.9 6.4l2.1 2.1M17.1 6.4l-2.1 2.1"/><path d="M3 18h18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>';
+  if (tod === "sunset") return '<svg viewBox="0 0 24 24"><path d="M12 9.6V6.4M4.9 12.6H8M16 12.6h3.1M6.9 9.4l2.1 2.1M17.1 9.4l-2.1 2.1"/><path d="M3 18h18"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>';
+  return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.7 5.7l1.5 1.5M16.8 16.8l1.5 1.5M18.3 5.7l-1.5 1.5M7.2 16.8l-1.5 1.5"/></svg>';
+}
+function atmoApply() {
+  const mins = cairoMinutes();
+  const rise = ATMO.rise, set = ATMO.set;
+  let phase;
+  if (mins < rise - 30 || mins > set + 30) phase = "night";
+  else if (mins < rise + 55) phase = "sunrise";
+  else if (mins < 11 * 60) phase = "morning";
+  else if (mins < set - 75) phase = "afternoon";
+  else phase = "sunset";
+
+  /* the sun walks east (right) to west (left), sits low at both ends and
+     highest at midday; it keeps close to the edges so it stays in the sky
+     beside the room instead of hiding behind a card */
+  const span = Math.max(1, set - rise);
+  let p = Math.max(0, Math.min(1, (mins - rise) / span));
+  const cs = Math.cos(Math.PI * p);
+  const sunx = 50 + 46 * (cs < 0 ? -1 : 1) * Math.pow(Math.abs(cs), 0.3);
+  const suny = 46 - 30 * Math.sin(Math.PI * p);
+  const ba = 22 - 44 * p;
+
+  /* the moon keeps to the west side of the sky all night */
+  const nightLen = Math.max(1, (1440 - set) + rise);
+  let n = (mins >= set) ? (mins - set) : (mins + 1440 - set);
+  n = Math.max(0, Math.min(1, n / nightLen));
+  const moonx = 33 + 4 * n;
+  const moony = 10 - 4 * Math.sin(Math.PI * n);
+
+  const b = document.body;
+  b.dataset.tod = phase;
+
+  let wxAttr = "clear";
+  if (ATMO.wx === "rain") wxAttr = phase === "night" ? "rain+snow" : "rain";
+  else if (ATMO.wx === "snow") wxAttr = "snow";
+  else if (ATMO.wx === "clouds") wxAttr = "clouds";
+  if (phase === "night" && wxAttr !== "rain+snow") wxAttr = "snow";
+  b.dataset.wx = wxAttr;
+
+  const root = document.documentElement.style;
+  root.setProperty("--sunx", sunx.toFixed(2) + "%");
+  root.setProperty("--suny", suny.toFixed(2) + "%");
+  root.setProperty("--suno", phase === "night" ? "0" : "1");
+  root.setProperty("--ba", ba.toFixed(1) + "deg");
+  root.setProperty("--moonx", moonx.toFixed(2) + "%");
+  root.setProperty("--moony", moony.toFixed(2) + "%");
+
+  const pill = $("wxPill");
+  if (pill) {
+    pill.style.display = "flex";
+    const ico = $("wxIco");
+    if (ico) ico.innerHTML = atmoWxIcon();
+    const main = $("wxMain"), sub = $("wxSub");
+    const next = mins < rise ? { l: "الشروق", t: rise } : (mins < set ? { l: "المغرب", t: set } : { l: "الشروق", t: rise });
+    if (main) main.textContent = next.l + " " + atmoHMLabel(next.t);
+    if (sub) {
+      const w = ATMO.wx === "rain" ? "مطر" : ATMO.wx === "snow" ? "تلج" : ATMO.wx === "clouds" ? "غيوم" : "صافي";
+      sub.textContent = (ATMO.temp === null ? "" : ATMO.temp + "° · ") + w;
+    }
+    pill.title = ATMO.ok ? "الجو في الجيزة دلوقتي · الشروق والمغرب الحقيقيين" : "الجو التقريبي (مفيش اتصال بالطقس)";
+  }
+}
+
+/* ---------- particles: stars, dust in the beams, rain, snow ---------- */
+const FX = { cv: null, cx: null, w: 0, h: 0, dpr: 1, stars: [], dust: [], rain: [], snow: [], t: 0, raf: 0, reduce: false };
+function fxRnd(a, b) { return a + Math.random() * (b - a); }
+function fxSeed() {
+  FX.stars = []; FX.dust = []; FX.rain = []; FX.snow = [];
+  const w = FX.w, h = FX.h;
+  const nStars = Math.round(Math.min(130, w / 11));
+  for (let i = 0; i < nStars; i++) FX.stars.push({ x: fxRnd(0, w), y: fxRnd(0, h * 0.92), r: fxRnd(0.5, 1.6), p: fxRnd(0, 6.28), s: fxRnd(0.4, 1.3) });
+  const nDust = Math.round(Math.min(36, w / 38));
+  for (let i = 0; i < nDust; i++) FX.dust.push({ x: fxRnd(0, w), y: fxRnd(0, h), r: fxRnd(0.8, 2.5), vx: fxRnd(-0.09, 0.18), vy: fxRnd(-0.17, -0.03), p: fxRnd(0, 6.28) });
+  const nRain = Math.round(Math.min(170, w / 9));
+  for (let i = 0; i < nRain; i++) FX.rain.push({ x: fxRnd(-120, w), y: fxRnd(0, h), l: fxRnd(12, 26), v: fxRnd(12, 20) });
+  const nSnow = Math.round(Math.min(130, w / 13));
+  for (let i = 0; i < nSnow; i++) FX.snow.push({ x: fxRnd(0, w), y: fxRnd(0, h), r: fxRnd(1, 2.9), v: fxRnd(0.35, 1.15), p: fxRnd(0, 6.28), sway: fxRnd(0.3, 1.1) });
+}
+function fxResize() {
+  const cv = FX.cv; if (!cv || !FX.cx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  FX.w = window.innerWidth; FX.h = window.innerHeight; FX.dpr = dpr;
+  cv.width = Math.round(FX.w * dpr); cv.height = Math.round(FX.h * dpr);
+  FX.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fxSeed();
+}
+function fxDraw() {
+  const cx = FX.cx; if (!cx) return;
+  const b = document.body;
+  const tod = (b && b.dataset.tod) || "morning";
+  const wx = (b && b.dataset.wx) || "clear";
+  const night = tod === "night";
+  const w = FX.w, h = FX.h;
+  cx.clearRect(0, 0, w, h);
+  FX.t += 1;
+  const t = FX.t;
+
+  if (night || tod === "sunset" || tod === "sunrise") {
+    const a0 = night ? 1 : 0.4;
+    for (let i = 0; i < FX.stars.length; i++) {
+      const s = FX.stars[i];
+      cx.globalAlpha = a0 * (0.5 + 0.5 * Math.sin(t * 0.028 * s.s + s.p));
+      cx.fillStyle = "#dfe9ff";
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.2832); cx.fill();
+    }
+  }
+
+  /* dust only where the light is: it drifts and glows warm */
+  const dustA = night ? 0.16 : 0.5;
+  for (let i = 0; i < FX.dust.length; i++) {
+    const d = FX.dust[i];
+    d.x += d.vx; d.y += d.vy;
+    if (d.y < -10) { d.y = h + 8; d.x = fxRnd(0, w); }
+    if (d.x < -10) d.x = w + 8;
+    if (d.x > w + 10) d.x = -8;
+    const tw = 0.55 + 0.45 * Math.sin(t * 0.02 + d.p);
+    cx.globalAlpha = dustA * tw;
+    cx.fillStyle = night ? "#bcd0ff" : "#ffe6bd";
+    cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.2832); cx.fill();
+  }
+
+  if (wx === "rain" || wx === "rain+snow") {
+    cx.globalAlpha = 1;
+    cx.strokeStyle = "rgba(168,204,236,.42)";
+    cx.lineWidth = 1.15;
+    cx.beginPath();
+    for (let i = 0; i < FX.rain.length; i++) {
+      const r = FX.rain[i];
+      r.y += r.v; r.x += r.v * 0.28;
+      if (r.y > h + 20) { r.y = -20; r.x = fxRnd(-120, w); }
+      if (r.x > w + 30) r.x = -30;
+      cx.moveTo(r.x, r.y);
+      cx.lineTo(r.x - r.l * 0.28, r.y - r.l);
+    }
+    cx.stroke();
+  }
+  if (wx === "snow" || wx === "rain+snow") {
+    cx.fillStyle = "rgba(240,247,255,.85)";
+    for (let i = 0; i < FX.snow.length; i++) {
+      const s = FX.snow[i];
+      s.y += s.v;
+      s.x += Math.sin(t * 0.012 + s.p) * s.sway * 0.35;
+      if (s.y > h + 8) { s.y = -8; s.x = fxRnd(0, w); }
+      if (s.x < -8) s.x = w + 6;
+      if (s.x > w + 8) s.x = -6;
+      cx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 0.02 + s.p);
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.2832); cx.fill();
+    }
+  }
+  cx.globalAlpha = 1;
+}
+function fxLoop() {
+  FX.raf = requestAnimationFrame(fxLoop);
+  fxDraw();
+}
+function atmoStart() {
+  try {
+    atmoFallback();
+    atmoApply();
+    FX.cv = $("fx");
+    if (FX.cv && FX.cv.getContext) {
+      FX.cx = FX.cv.getContext("2d");
+      fxResize();
+      window.addEventListener("resize", fxResize);
+      FX.reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (FX.reduce) fxDraw(); else FX.raf = requestAnimationFrame(fxLoop);
+    }
+    atmoFetch();
+    setInterval(atmoApply, 30000);
+    setInterval(atmoFetch, 15 * 60000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") { atmoApply(); atmoFetch(); }
+    });
+  } catch (e) {}
+}
+
 /* ================= boot ================= */
 function boot() {
   initFeatures();
@@ -5677,6 +6482,7 @@ function boot() {
   paintSoundBtn();
   buildSeats();
   wire();
+  try { atmoStart(); } catch (e) {}
 
   try { refreshVoices(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) {}
 
@@ -5718,6 +6524,7 @@ window.StudyRoom = {
   END_SOUND: END_SOUND, playEndSound: playEndSound, unlockEndAudio: unlockEndAudio,
   startSession: startSession, stopSession: stopSession, finishSession: finishSession,
   sendMsg: sendMsg, askQuestion: askQuestion, setQDone: setQDone,
+  openChat: openChat, closeChat: closeChat, CHAT: CHAT, ATMO: ATMO, atmoApply: atmoApply, atmoFetch: atmoFetch,
   uploadPhoto: uploadPhoto, refreshWeeks: refreshWeeks, poll: poll,
   weekStartKey: weekStartKey, weekEndKey: weekEndKey, aggregateWeeks: aggregateWeeks,
   trophiesOf: trophiesOf, monthTrophiesOf: monthTrophiesOf, seat: seat,
