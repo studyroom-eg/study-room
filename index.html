@@ -5824,9 +5824,11 @@ function loadPrayerTimes(force) {
       renderFeatures();
     })
     .catch(function () {
-      /* keep the last good set if we have one, otherwise the local calculation */
+      /* keep the last good set only when it belongs to today; a set from another
+         day would make every prayer look past and ask about Fajr before dawn */
       const last = readPrayerCache();
-      if (last && last.list && last.list.length) usePrayerList(day, last.list, "last");
+      if (last && last.day === day && last.list && last.list.length) usePrayerList(day, last.list, "last");
+      else usePrayerList(day, localPrayerList(day), "calc");
       PRAYER.busy = false;
       setTimeout(function () { loadPrayerTimes(true); }, 10 * 60000);
       return;
@@ -5834,7 +5836,11 @@ function loadPrayerTimes(force) {
     .then(function () { PRAYER.busy = false; });
 }
 function prayerList() {
-  return (PRAYER.list && PRAYER.list.length) ? PRAYER.list : localPrayerList(dayKey(nowMs()));
+  /* after midnight the stored set is still yesterday's until the refresh lands,
+     and every one of its times already looks past, so only today's set counts */
+  const day = dayKey(nowMs());
+  if (PRAYER.day === day && PRAYER.list && PRAYER.list.length) return PRAYER.list;
+  return localPrayerList(day);
 }
 function prayerNow() {
   let list;
@@ -6217,10 +6223,12 @@ function prayerQueue(allowEarly) {
   const list = prayerList() || [];
   if (!list.length) return [];
   const now = nowMs(), day = dayKey(now);
-  const lead = allowEarly ? PRAYER_EARLY_MIN * 60000 : 0;
+  const lead = 0;               /* never before the adhan, not even a minute early */
   const out = [];
   for (let i = 0; i < list.length; i++) {
     const p = list[i];
+    if (!(p.ms > 0)) continue;                  /* no real time, no question */
+    if (dayKey(p.ms) !== day) continue;         /* a prayer from another day is never due today */
     if (now < p.ms - lead) continue;
     if (prayerAnswer(state.me, day, p.id)) continue;
     out.push({ p: p, day: day, early: now < p.ms });
