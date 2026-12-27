@@ -1619,6 +1619,46 @@
   @media (max-width:760px){.prayerbox{flex-wrap:wrap;justify-content:flex-end;gap:6px}
     #adhanBtn{height:30px;font-size:11.5px;padding:0 10px}}
 </style>
+<style id="winstripV5">
+  /* ===== the weekly winner strip: full width, coloured, closes only on the X ===== */
+  #winbanner.winstrip{
+    --wc-a:#bf272d; --wc-b:#921519; --wc-fg:#ffffff; --wc-accent:#ffd34d;
+    --wc-label:rgba(255,255,255,.78); --wc-xbg:rgba(255,255,255,.22); --wc-xfg:#ffffff;
+    position:fixed;top:0;left:0;right:0;z-index:120;border-radius:0;
+    background:linear-gradient(90deg,var(--wc-a) 0%,var(--wc-b) 100%);
+    border-bottom:1px solid rgba(0,0,0,.2);
+    box-shadow:0 18px 38px -30px rgba(0,0,0,.85);
+    padding:17px 64px 19px;text-align:center;
+    animation:wbDrop .5s cubic-bezier(.22,.9,.28,1) both;
+  }
+  #winbanner.winstrip.amber{
+    --wc-a:#f2b22e; --wc-b:#d3891b; --wc-fg:#2a1a02; --wc-accent:#7a3d00;
+    --wc-label:rgba(42,26,2,.66); --wc-xbg:rgba(255,255,255,.42); --wc-xfg:#2a1a02;
+  }
+  @keyframes wbDrop{from{transform:translateY(-100%);opacity:.35}to{transform:none;opacity:1}}
+  #winbanner .wc-k{display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:12px;font-weight:700;line-height:1.4;color:var(--wc-label)}
+  #winbanner .wc-i{display:inline-flex;align-items:center}
+  #winbanner .wc-i .ico{width:14px;height:14px;color:currentColor;stroke-width:1.9}
+  #winbanner .wc-t{margin:7px auto 0;max-width:1120px;
+    font-size:24px;font-weight:900;line-height:1.5;color:var(--wc-fg)}
+  #winbanner .wc-t .g{color:var(--wc-accent)}
+  #winbanner .wc-x{position:absolute;left:16px;top:14px;
+    width:38px;height:38px;border-radius:50%;cursor:pointer;font-family:inherit;
+    background:var(--wc-xbg);border:0;color:var(--wc-xfg);font-size:15px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .16s,transform .16s}
+  #winbanner .wc-x:hover{transform:translateY(-1px)}
+  @media (max-width:900px){
+    #winbanner.winstrip{padding:12px 56px 15px}
+    #winbanner .wc-t{font-size:19px;line-height:1.55;margin-top:6px}
+    #winbanner .wc-k{font-size:11.5px}
+    #winbanner .wc-x{width:34px;height:34px;left:12px;top:12px;font-size:14px}
+  }
+  @media (max-width:380px){
+    #winbanner .wc-t{font-size:17.5px}
+  }
+</style>
 </head>
 <body>
     <div id="atmo" aria-hidden="true">
@@ -2883,7 +2923,7 @@ function renderSeat(pid) {
   e.streak.textContent = daysEn(personalStreak(pid));
 
   const tr = trophiesOf(pid).length;
-  if (tr > 0) { e.tb.style.display = "inline-block"; e.tb.textContent = "🏆 " + tr; }
+  if (tr > 0) { e.tb.style.display = "inline-block"; e.tb.textContent = "🏅 " + tr; }
   else { e.tb.style.display = "none"; }
 
   setPhoto(pid, state.photoCache[pid] && state.photoCache[pid].data);
@@ -4044,32 +4084,67 @@ function prevCompletedWeek() {
 function winnerSeen() {
   try { return localStorage.getItem("studyroom.winnerSeen") || ""; } catch (e) { return ""; }
 }
+/* ---------- the weekly winner strip ----------
+   A red strip across the top when you open the room. Both of you read the exact
+   same sentence. The winner's name and the gap (hours and minutes) come from
+   last week's totals at render time, and the gap picks one of five steps
+   (under 1h, 1-3h, 3-6h, 6-10h, 10h and over), harder as the gap grows. It fires by itself every week. No
+   timer: it closes on the X, it is back on the next visit, and the next week's
+   winner replaces it. */
+/* the strip's colour: "red" or "amber". One word, the rest follows. */
+const WIN_STRIP_TONE = "red";
+/* the name used in the strong copy: his Arabic name unless he typed one himself */
+function bannerName(pid) {
+  const n = pname(pid) || "";
+  const base = (PEOPLE[pid] && PEOPLE[pid].name) || "";
+  if (!n || n === base) return (PEOPLE[pid] && PEOPLE[pid].ar) || n || String(pid);
+  return n;
+}
+function closeWinBar() {
+  const el = $("winbanner");
+  if (el) el.style.display = "none";
+}
 function renderWinner() {
   const el = $("winbanner"); if (!el) return;
-  const w = prevCompletedWeek();
-  if (!w) { el.style.display = "none"; return; }
-  /* the big ten-second announcement already said it: no banner left behind */
-  let ann = "";
-  try { ann = localStorage.getItem("studyroom.winann." + (state.me || "")) || ""; } catch (e) {}
-  if (ann === w.wk || winnerSeen() === w.wk) { el.style.display = "none"; return; }
-  let text;
-  if (!w.winner) {
-    text = "الأسبوع اللي فات كان تعادل — الاتنين بـ " + fmtArabicHours(Math.round(w.h)) + " مذاكرة";
-  } else {
-    const name = w.winner ? pname(w.winner) : "";
-    const sec = w.winner === "hamza" ? w.h : w.m;
-    const verb = w.winner === state.me ? "كسبت" : "كسب";
-    text = "مبروك يا " + name + "! " + verb + " الأسبوع اللي فات بـ " + fmtArabicHours(sec) +
-           " مذاكرة، وخد ميدالية الأسبوع";
+  const me = state.me;
+  const w = me ? prevCompletedWeek() : null;
+  if (!w) { closeWinBar(); return; }
+  const gapSec = Math.abs((w.h || 0) - (w.m || 0));
+  const gap = fmtArabicHours(gapSec);
+  const key = w.wk + "|" + Math.round(w.h || 0) + "|" + Math.round(w.m || 0) + "|" + (w.winner || "");
+  if (el.getAttribute("data-wk") !== key) {
+    el.setAttribute("data-wk", key);
+    state._winClosed = false;                 /* a new week's winner: show it again */
+    const gapH = '<span class="g">' + esc(gap) + "</span>";
+    const wn = w.winner ? esc(bannerName(w.winner)) : "";
+    /* five steps, the line gets harder the wider the gap; the wording is fixed,
+       only the winner's name and the real gap change from week to week */
+    const H = 3600;
+    let line;
+    if (!w.winner) {
+      line = "الأسبوع خلص على تعادل: " + '<span class="g">' + esc(fmtArabicHours(Math.round(w.h || 0))) + "</span> للاتنين.";
+    } else if (gapSec < H) {
+      line = "الأسبوع خلص بفارق بسيط: " + gapH + ". الأسبوع الجاي يبان مين فيكم بجد.";
+    } else if (gapSec < 3 * H) {
+      line = "الفرق " + gapH + ". قريب، بس القريب مش كفاية.";
+    } else if (gapSec < 6 * H) {
+      line = "عمك " + wn + " كسبك بـ " + gapH + ". ده مش هزار، ده شغل زيادة.";
+    } else if (gapSec < 10 * H) {
+      line = "عمك " + wn + " كسبك بـ " + gapH + ". ده يوم شغل كامل زيادة عليك.";
+    } else {
+      line = "عمك " + wn + " كسبك بـ " + gapH + ". الأسبوع ده كان بيذاكر وانت كنت بتقول «بكرة» 😄";
+    }
+    el.className = "winstrip " + WIN_STRIP_TONE;
+    el.innerHTML =
+      '<button class="wc-x" type="button" aria-label="إغلاق">✕</button>' +
+      '<div class="wc-k"><span class="wc-i">🏅</span>ميدالية الأسبوع</div>' +
+      '<div class="wc-t">' + line + "</div>";
+    el.querySelector(".wc-x").addEventListener("click", function () {
+      state._winClosed = true;
+      closeWinBar();
+    });
   }
-  el.style.display = "";
-  el.innerHTML = '<span class="wb-t">' + esc(text) + "</span>" +
-                 '<button class="wb-x" type="button" aria-label="إغلاق">✕</button>';
-  const x = el.querySelector(".wb-x");
-  if (x) x.addEventListener("click", function () {
-    try { localStorage.setItem("studyroom.winnerSeen", w.wk); } catch (e) {}
-    el.style.display = "none";
-  });
+  el.style.display = state._winClosed ? "none" : "";
 }
 /* the reading challenge, inside the same block, with its own progress */
 function readChallengeHtml(me) {
@@ -4352,49 +4427,6 @@ function watchPresence() {
 }
 
 /* ================= global render ================= */
-/* ---------- the win announcement: whoever wins, both of you see it ---------- */
-const WIN_TAUNT = "ده انت محتاج تذاكر ضعف اللي ذاكرته.";
-function loserTaunt(winner) { return WIN_TAUNT; }
-function winAnnSeenKey() { return "studyroom.winann." + (state.me || ""); }
-function showWinAnnouncement(w) {
-  if (!w || !w.winner) return;
-  let el = $("winann");
-  if (!el) {
-    el = document.createElement("div");
-    el.id = "winann";
-    el.className = "winann";
-    el.setAttribute("dir", "rtl");
-    el.innerHTML = '<div class="wa-in"><div class="wa-k">ميدالية الأسبوع</div>' +
-      '<div class="wa-t"></div><div class="wa-j"></div><div class="wa-s"></div>' +
-      '<div class="wa-bar"><i></i></div></div>';
-    document.body.appendChild(el);
-  }
-  el.querySelector(".wa-t").textContent = "الفائز هو " + pname(w.winner);
-  el.querySelector(".wa-j").textContent = loserTaunt(w.winner);
-  el.querySelector(".wa-s").textContent = "الأسبوع اللي فات · " +
-    fmtArabicHours(w.winner === "hamza" ? w.h : w.m) + " مذاكرة";
-  const bar = el.querySelector(".wa-bar i");
-  if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
-  el.classList.remove("on");
-  void el.offsetWidth;
-  el.classList.add("on");
-  clearTimeout(state._winannTimer);
-  state._winannTimer = setTimeout(function () { el.classList.remove("on"); }, 10000);
-  try { localStorage.setItem(winAnnSeenKey(), w.wk); } catch (e) {}
-  const oldb = $("winbanner");
-  if (oldb) oldb.style.display = "none";
-}
-function maybeAnnounceWin() {
-  if (!state.me) return;
-  let w = null;
-  try { w = prevCompletedWeek(); } catch (e) { return; }
-  if (!w || !w.winner) return;
-  let seen = "";
-  try { seen = localStorage.getItem(winAnnSeenKey()) || ""; } catch (e) {}
-  if (seen === w.wk) return;
-  showWinAnnouncement(w);
-}
-
 function renderAll() {
   syncSeatOrder();
   if (!state.me) {
@@ -4418,7 +4450,6 @@ function renderAll() {
   renderFeatures();
   if (state.view === "profile") renderProfile();
   if (state.view === "log") renderLog();
-  maybeAnnounceWin();
 }
 
 function daysWithStudy(pid) {
@@ -4633,7 +4664,7 @@ function renderTrophies(pid) {
     const x = state.room.weeks[w] || {};
     const mine = pid === "hamza" ? x.h : x.m;
     const theirs = pid === "hamza" ? x.m : x.h;
-    html += '<div class="tcard"><div class="ti"></div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
+    html += '<div class="tcard"><div class="ti">' + ICO.medal + '</div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
             '<div class="ts">' + w + " → " + weekEndKey(w) + "</div>" +
             '<div class="tn">' + fmtArabicHours(mine) + " مقابل " + fmtArabicHours(theirs) + "</div></div></div>";
   });
