@@ -1741,6 +1741,7 @@
 #chatPanel .cdate{margin:3px 0 1px}
 #chatPanel .cmsg img,#chatPanel .cimg img{max-height:168px;max-width:270px;width:auto;height:auto}
 body.chatopen{overflow:hidden}
+#chatPanel.gone{display:none!important}
 /* the banner strip is gone */
 #bannerHost{display:none!important}
 /* frames: one thin line and a soft shadow, no dashed outlines */
@@ -1978,7 +1979,7 @@ body.chatopen{overflow:hidden}
     <span class="fabdot" id="chatBadge" hidden>0</span>
   </button>
 
-  <aside class="chatpanel" id="chatPanel" aria-hidden="true" aria-label="Chat">
+  <aside class="chatpanel gone" id="chatPanel" aria-hidden="true" aria-label="Chat">
     <div class="chp-head" dir="rtl">
       <div class="chp-av" id="chpAv">M</div>
       <div class="chp-who">
@@ -3527,6 +3528,8 @@ function openChat() {
   if (!state.me) { toast("سجل دخول الأول", "amber"); return; }
   const p = $("chatPanel"); if (!p) return;
   CHAT.open = true;
+  p.classList.remove("gone");
+  void p.offsetWidth;
   p.classList.add("open");
   p.setAttribute("aria-hidden", "false");
   document.body.classList.add("chatopen");
@@ -3548,6 +3551,7 @@ function closeChat() {
   document.body.classList.remove("chatopen");
   const q = $("chatQuick"); if (q) q.hidden = true;
   paintChatBadge();
+  setTimeout(function () { if (!CHAT.open) p.classList.add("gone"); }, 400);
 }
 function toggleChat() { if (CHAT.open) closeChat(); else openChat(); }
 function wireChat() {
@@ -6961,7 +6965,7 @@ function initFeatures() {
       const open = !pop.classList.contains("on");
       pop.classList.toggle("on", open);
       bell.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) { renderBell(); markBellRead(); setTimeout(paintBell, 10); }
+      if (open) { renderBell(); markBellRead(); setTimeout(paintBell, 10); try { window.positionBellPop && window.positionBellPop(); } catch (e) {} }
     });
   }
   window.addEventListener("resize", fitActionBar);
@@ -8946,13 +8950,28 @@ function buildChatV4() {
     try { renderBell(); } catch(e){}
     p.classList.add("on"); b.setAttribute("aria-expanded","true");
   }
+  window.positionBellPop = function(){
+    var p=document.getElementById("bellPop"), b=document.getElementById("bellBtn");
+    if(!p||!b||!p.classList.contains("on")) return;
+    var r=b.getBoundingClientRect();
+    var w=Math.min(340, window.innerWidth-24);
+    p.style.position="fixed";
+    p.style.width=w+"px";
+    p.style.right="auto";
+    p.style.left=Math.min(Math.max(12, r.right-w), window.innerWidth-w-12)+"px";
+    p.style.top=(r.bottom+8)+"px";
+    p.style.bottom="auto";
+    p.style.maxHeight=Math.max(180, Math.min(520, window.innerHeight-r.bottom-24))+"px";
+    p.style.overflowY="auto";
+  };
+  window.addEventListener("resize", function(){ try{ window.positionBellPop(); }catch(e){} });
   function wire(){
     var b=document.getElementById("bellBtn");
     if(!b||b.__hv) return;
     b.__hv=1;
-    b.addEventListener("mouseenter", openBell);
+    /* opens on click only (the click handler in initFeatures) */
   }
-  setTimeout(wire,1200); setTimeout(wire,2600); setTimeout(wire,5000);
+  /* no hover wiring */
 })();
 </script>
 <style id="msgMenuCss">
@@ -9250,7 +9269,6 @@ function buildChatV4() {
   background:linear-gradient(180deg,rgba(38,50,72,.72),rgba(26,36,54,.72))!important;
   border:1px solid rgba(132,152,190,.18)!important;
   color:#e7ecf6!important;
-  backdrop-filter:blur(6px);
 }
 #chatPanel .cmsg.me .bub{
   background:linear-gradient(180deg,#ecd3a1 0%,#d9b876 55%,#c9a158 100%)!important;
