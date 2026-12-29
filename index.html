@@ -9653,5 +9653,33 @@ html.chatopen,html.chatopen body{overflow:hidden!important;overscroll-behavior:n
   }
 })();
 </script>
+
+<style id="fixChatLockV2">
+/* safety net: the page can never stay locked once the chat is closed */
+html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscroll-behavior:auto!important}
+</style>
+<script id="fixChatLockV2js">
+(function(){
+  function release(){
+    document.documentElement.classList.remove('chatopen');
+    document.body.classList.remove('chatopen');
+  }
+  function watch(){
+    var p = document.getElementById('chatPanel');
+    if(!p){ setTimeout(watch, 400); return; }
+    var sync = function(){ if(!p.classList.contains('open')) release(); };
+    new MutationObserver(sync).observe(p, {attributes:true, attributeFilter:['class']});
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if(t && t.closest && t.closest('#chatClose, #chatFab')) setTimeout(sync, 0);
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') setTimeout(sync, 0);
+    }, true);
+    sync();
+  }
+  watch();
+})();
+</script>
 </body>
 </html>
