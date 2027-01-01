@@ -6451,7 +6451,7 @@ function answerPrayer(ans) {
   if (q.length) { openPrayer(q); return; }      /* the next missed one */
   state.prayerSeq = null;
   toast(ans === "yes" ? "ربنا يتقبل" : "تمام", "green");
-  startSession();
+  /* answering the prayer must NOT start the study timer - only the Start button does */
 }
 /* ---------- the adhan: one notification per prayer per day ----------
    when the time comes he gets a bell entry, a toast and a soft chime; the prompt
