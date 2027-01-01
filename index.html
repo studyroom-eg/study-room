@@ -4113,14 +4113,28 @@ function trophiesOf(pid) {
     return x && x.winner === pid && x.closed;
   }).sort().reverse();
 }
+/* a "month" here = 4 weeks, counted from the first week they ever studied,
+   not the calendar month (they started mid-December, so the calendar gave a cup after one week) */
+function monthsAnchorKey() {
+  const weeks = state.room.weeks || {};
+  const ks = Object.keys(weeks).sort();
+  return ks.length ? ks[0] : weekStartKey(nowMs());
+}
+function monthIndexForKey(w) {
+  const a = Date.parse(monthsAnchorKey() + "T12:00:00Z");
+  const b = Date.parse(w + "T12:00:00Z");
+  if (isNaN(a) || isNaN(b)) return 1;
+  const wks = Math.round((b - a) / (7 * 86400000));
+  return Math.floor(wks / 4) + 1;
+}
 function monthMap() {
   const weeks = state.room.weeks || {};
-  const cur = cairoDate(nowMs()).s.slice(0, 7);
+  const cur = monthIndexForKey(weekStartKey(nowMs()));
   const map = {};
   Object.keys(weeks).forEach(function (w) {
     const x = weeks[w];
     if (!x || !x.closed) return;
-    const mk = w.slice(0, 7);
+    const mk = monthIndexForKey(w);
     if (!map[mk]) map[mk] = { hamza: 0, mohamed: 0, weeks: 0 };
     map[mk].weeks++;
     if (x.winner) map[mk][x.winner]++;
@@ -4131,16 +4145,16 @@ function monthTrophiesOf(pid) {
   const other = pid === "hamza" ? "mohamed" : "hamza";
   const mm = monthMap();
   return Object.keys(mm.map).filter(function (mk) {
-    if (mk >= mm.current) return false;
+    if (Number(mk) >= Number(mm.current)) return false;
     return mm.map[mk][pid] > mm.map[mk][other];
-  }).sort().reverse().map(function (mk) {
+  }).sort(function (a, b) { return Number(b) - Number(a); }).map(function (mk) {
     return { month: mk, mine: mm.map[mk][pid], theirs: mm.map[mk][other] };
   });
 }
 function monthName(mk) {
-  const names = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-  const p = mk.split("-");
-  return (names[+p[1] - 1] || mk) + " " + p[0];
+  const n = Number(mk) || 1;
+  const labels = ["الأول","التاني","التالت","الرابع","الخامس","السادس","السابع","الثامن"];
+  return labels[n - 1] || String(n);
 }
 function cupsOf() {
   const weeks = state.room.weeks || {};
@@ -4292,7 +4306,7 @@ function prizesHtml(me) {
   return '<div class="prizes">' +
     '<div class="pz"><span class="pzt"><b>ميدالية الأسبوع</b><i>للكسبان آخر كل أسبوع</i></span>' +
       '<span class="pzc">' + tr + '</span></div>' +
-    '<div class="pz"><span class="pzt"><b>كأس الشهر</b><i>لأكتر حد مذاكرة في الشهر</i></span>' +
+    '<div class="pz"><span class="pzt"><b>كأس الشهر</b><i>لأكتر حد مذاكرة في ٤ أسابيع</i></span>' +
       '<span class="pzc">' + mo + '</span></div>' +
     '</div>';
 }
@@ -4778,7 +4792,7 @@ function renderTrophies(pid) {
   html += '<div class="th">كؤوس الشهور</div><div class="tgrid">';
   if (!months.length) html += '<div class="empty">مفيش جايزة شهر لسه · بتتحسب آخر كل شهر</div>';
   months.forEach(function (m) {
-    html += '<div class="tcard gold"><div class="ti"></div><div><div class="tt">كسبت كأس شهر ' + monthName(m.month) + "</div>" +
+    html += '<div class="tcard gold"><div class="ti"></div><div><div class="tt">كسبت كأس الشهر ' + monthName(m.month) + "</div>" +
             '<div class="ts">' + m.mine + " " + weeksWord(m.mine) + " مقابل " + m.theirs + " لـ " + pname(other) + "</div></div></div>";
   });
   html += "</div></div>";
@@ -9680,6 +9694,296 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
   }
   watch();
 })();
+</script>
+<script>
+/* ===== 100 hours together: counter + celebration ===== */
+(function () {
+  var STEP = 100 * 3600;          /* a celebration every 100 hours */
+  var FORCE = /[?&]h100=1/.test(location.search);
+  var armed = {};
+
+  function totalTogetherSec() {
+    try {
+      var logs = state.logs || {};
+      var sum = 0;
+      Object.keys(logs).forEach(function (pid) {
+        var per = logs[pid] || {};
+        Object.keys(per).forEach(function (id) {
+          var r = per[id] || {};
+          if (!r.ts || !r.actualSec) return;
+          if (r.subject === "Reading") return;
+          sum += r.actualSec;
+        });
+      });
+      return sum;
+    } catch (e) { return 0; }
+  }
+
+  function arNum(x) { return String(x).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+
+  function hoursLabel(sec) {
+    var h = Math.floor(sec / 3600);
+    var m = Math.round((sec % 3600) / 60);
+    if (m === 60) { h++; m = 0; }
+    return arNum(h) + (m ? "." + arNum(m < 10 ? "0" + m : m) : "");
+  }
+
+  function MEDAL(sz, col) {
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" style="flex:0 0 auto">' +
+      '<circle cx="12" cy="9" r="6" stroke="' + col + '" stroke-width="1.6"/>' +
+      '<path d="M9.4 14.2 8 22l4-2.1 4 2.1-1.4-7.8" stroke="' + col + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M12 6.4l.9 1.9 2 .3-1.45 1.4.35 2-1.8-1-1.8 1 .35-2L9.1 8.6l2-.3z" fill="' + col + '" opacity=".85"/></svg>';
+  }
+
+  function placeBadge(el) {
+    try {
+      var all = [].slice.call(document.querySelectorAll("button,a,div[role=button]"));
+      for (var i = 0; i < all.length; i++) {
+        var tx = (all[i].textContent || "").trim();
+        if (/copy\s*link|نسخ الرابط|نسخ/i.test(tx) && tx.length < 24) {
+          var r = all[i].getBoundingClientRect();
+          if (r.width > 30) {
+            el.style.right = Math.max(8, Math.round(innerWidth - r.right)) + "px";
+            el.style.top = Math.round(r.bottom + 8) + "px";
+            return;
+          }
+        }
+      }
+    } catch (e) {}
+    el.style.right = "16px"; el.style.top = "92px";
+  }
+
+  function ensureBadge() {
+    var el = document.getElementById("h100badge");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "h100badge";
+    el.dir = "rtl";
+    el.style.cssText = [
+      "position:fixed", "right:16px", "top:92px", "z-index:9000",
+      "display:none", "align-items:center", "gap:8px", "padding:7px 12px",
+      "border-radius:999px", "font-family:inherit", "font-size:12.5px", "font-weight:800",
+      "cursor:default", "user-select:none", "pointer-events:none",
+      "border:1px solid rgba(216,180,120,.45)", "color:#f3e3c4",
+      "background:linear-gradient(180deg,rgba(216,180,120,.20),rgba(10,16,28,.72))",
+      "box-shadow:0 10px 26px rgba(0,0,0,.35)", "backdrop-filter:blur(6px)"
+    ].join(";");
+    document.body.appendChild(el);
+    return el;
+  }
+
+  /* the counter lives under the Copy link, top right */
+  function paint() {
+    if (!state || !state.me) return;
+    var sec = totalTogetherSec();
+    var el = ensureBadge();
+    if (!sec && !FORCE) { el.style.display = "none"; return; }
+    el.style.display = "flex";
+    placeBadge(el);
+    var done = Math.floor(sec / STEP);            /* how many 100s are finished */
+    var nextAt = (done + 1) * STEP;
+    if (done >= 1) {
+      el.style.borderColor = "rgba(216,180,120,.6)";
+      el.style.color = "#ffe9c4";
+      el.innerHTML = MEDAL(14, "#f3cd86") + '<span>' + arNum(done * 100) + ' ساعة مع بعض</span>' +
+        '<b style="font-variant-numeric:tabular-nums;color:#fff">' + hoursLabel(sec) + "</b>";
+    } else {
+      var pct = Math.max(1, Math.round(sec * 100 / STEP));
+      el.style.borderColor = "rgba(216,180,120,.22)";
+      el.style.color = "#cdc4b4";
+      el.innerHTML = MEDAL(13, "rgba(216,180,120,.55)") + '<span>' + hoursLabel(sec) + " من ١٠٠ ساعة</span>" +
+        '<span style="display:inline-block;width:46px;height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden">' +
+        '<span style="display:block;height:100%;width:' + pct + '%;background:linear-gradient(90deg,#d8b478,#f3cd86)"></span></span>';
+    }
+    /* celebrate each new 100-hour milestone once, on opening the site */
+    var m = done * 100;
+    if (m >= 100 && !armed[m]) {
+      armed[m] = 1;
+      var key = "studyroom.h100m." + (state.me || "x") + "." + m;
+      var seen = false;
+      try { seen = localStorage.getItem(key) === "1"; } catch (e) {}
+      if (!seen) { try { localStorage.setItem(key, "1"); } catch (e) {} celebrate(m, sec); }
+    }
+    if (FORCE && !armed.force) { armed.force = 1; celebrate(Math.max(100, Math.floor(sec / 3600 / 100) * 100), sec); }
+  }
+
+  function celebrate(milestone, sec) {
+    var cv = document.createElement("canvas");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:9998;background:transparent";
+    document.body.appendChild(cv);
+
+    var wrap = document.createElement("div");
+    wrap.dir = "rtl";
+    wrap.style.cssText = [
+      "position:fixed", "inset:0", "z-index:9999", "display:flex", "flex-direction:column",
+      "align-items:center", "justify-content:center", "pointer-events:none",
+      "font-family:inherit", "text-align:center", "padding:20px"
+    ].join(";");
+    var logoEl = document.querySelector(".brand .logo") || document.querySelector("img.logo");
+    var logoSrc = logoEl ? logoEl.getAttribute("src") : "";
+    var logoHtml = logoSrc
+      ? '<img src="' + logoSrc + '" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);' +
+        'width:min(60vmin,430px);height:auto;border-radius:50%;opacity:.13;pointer-events:none;mix-blend-mode:screen;' +
+        'box-shadow:0 0 90px rgba(243,205,134,.35)">'
+      : "";
+    wrap.innerHTML = '<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 58% 42% at 50% 50%, rgba(3,7,14,.62), rgba(3,7,14,.28) 55%, rgba(0,0,0,0) 78%)"></div>' + logoHtml +
+      '<div id="h100t" style="position:relative;animation:h100pop .7s cubic-bezier(.2,1.5,.4,1) both">' +
+        '<div style="font-size:clamp(44px,7vw,84px);line-height:1.08;font-weight:900;color:#fff8ea;' +
+          'text-shadow:0 2px 0 rgba(0,0,0,.65),0 0 26px rgba(0,0,0,.9),0 0 70px rgba(243,205,134,.85)">تمت ' + arNum(milestone) + ' ساعة</div>' +
+        '<div style="margin-top:2px;font-size:clamp(24px,3.4vw,42px);line-height:1.2;font-weight:900;color:#ffdca4;' +
+          'text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.9),0 0 60px rgba(243,205,134,.6)">مذاكرة مع بعض</div>' +
+        '<div style="margin-top:10px;font-size:13.5px;font-weight:800;color:#f3ecdd;text-shadow:0 0 16px rgba(0,0,0,.95)">العداد دلوقتي ' + hoursLabel(sec) + ' ساعة ولسه بيزيد</div>' +
+      '</div>' +
+      '<button type="button" id="h100close" style="position:relative;z-index:3;pointer-events:auto;margin-top:34px;padding:11px 34px;border-radius:999px;border:1px solid rgba(243,205,134,.55);' +
+        'cursor:pointer;font-family:inherit;font-weight:900;font-size:13px;color:#1a1206;background:linear-gradient(180deg,#f6d79a,#d8b478);' +
+        'box-shadow:0 14px 40px rgba(216,180,120,.35)">تمام</button>';
+    document.body.appendChild(wrap);
+    var st = document.createElement("style");
+    st.textContent = "@keyframes h100pop{0%{opacity:0;transform:scale(.78)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}";
+    document.head.appendChild(st);
+
+    var ctx = cv.getContext("2d");
+    var W, H;
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size();
+    addEventListener("resize", size);
+
+    var PALETTE = [
+      [255, 214, 138], [255, 120, 120], [126, 196, 255], [168, 255, 170],
+      [255, 170, 235], [255, 255, 255], [255, 176, 80]
+    ];
+    var rockets = [], parts = [], rings = [], flashes = [];
+
+    function boom(x, y, big) {
+      var col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      var col2 = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      var n = (big ? 190 : 135) + Math.floor(Math.random() * 70);
+      var top = big ? 10.4 : 7.6;
+      for (var i = 0; i < n; i++) {
+        var a = (Math.PI * 2 * i) / n + Math.random() * 0.3;
+        var sp = (1.6 + Math.random() * top) * (big ? 1.15 : 1);
+        var c = Math.random() < 0.7 ? col : col2;
+        parts.push({
+          x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 80 + Math.random() * 90,
+          r: c[0], g: c[1], b: c[2], sz: 1.7 + Math.random() * 2.1,
+          crack: Math.random() < 0.45
+        });
+      }
+      rings.push({ x: x, y: y, r: 2, life: 40, c: col });
+      flashes.push({ x: x, y: y, life: 16, c: col, rad: big ? 130 : 90 });
+    }
+
+    /* two shells, one from each side, launched together */
+    function launchPair() {
+      for (var k = 0; k < 2; k++) {
+        rockets.push({
+          x: W * (k ? 0.9 : 0.1) + (Math.random() - 0.5) * W * 0.05,
+          y: H + 10,
+          vy: -(6.4 + Math.random() * 3.0),
+          ty: H * (0.12 + Math.random() * 0.34),
+          c: PALETTE[Math.floor(Math.random() * PALETTE.length)]
+        });
+      }
+    }
+
+    /* scheduled bursts, spread over the whole screen, avoiding the middle text */
+    var SHOW = [], PAIRS = [];
+    (function () {
+      for (var t = 60; t < 9200; t += 95 + Math.random() * 85) {
+        var bx, by, guard = 0;
+        do {
+          bx = 0.05 + Math.random() * 0.90;
+          by = 0.03 + Math.random() * 0.88;
+          guard++;
+        } while (guard < 22 && bx > 0.20 && bx < 0.80 && by > 0.28 && by < 0.72);
+        SHOW.push({ t: Math.round(t), x: innerWidth * bx, y: innerHeight * by, big: Math.random() < 0.3 });
+      }
+      for (var p = 260; p < 9000; p += 640 + Math.random() * 260) PAIRS.push(Math.round(p));
+    })();
+
+    var t0 = performance.now(), last = t0;
+    function frame(t) {
+      var dt = Math.min(2.6, (t - last) / 16.7 || 1); last = t;
+      var el = t - t0;
+
+      /* fade the old sparks away without painting a dark veil over the room */
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,.26)";
+      ctx.fillRect(0, 0, W, H);
+
+      for (var si = SHOW.length - 1; si >= 0; si--) {
+        if (el >= SHOW[si].t) { boom(SHOW[si].x, SHOW[si].y, SHOW[si].big); SHOW.splice(si, 1); }
+      }
+      for (var pi = PAIRS.length - 1; pi >= 0; pi--) {
+        if (el >= PAIRS[pi]) { launchPair(); PAIRS.splice(pi, 1); }
+      }
+
+      ctx.globalCompositeOperation = "lighter";
+
+      for (var fi = flashes.length - 1; fi >= 0; fi--) {
+        var f2 = flashes[fi];
+        f2.life -= dt;
+        if (f2.life <= 0) { flashes.splice(fi, 1); continue; }
+        var a2 = f2.life / 16;
+        var gr = ctx.createRadialGradient(f2.x, f2.y, 0, f2.x, f2.y, f2.rad * (1.4 - a2 * 0.4));
+        gr.addColorStop(0, "rgba(255,255,255," + (a2 * 0.55) + ")");
+        gr.addColorStop(0.35, "rgba(" + f2.c[0] + "," + f2.c[1] + "," + f2.c[2] + "," + (a2 * 0.35) + ")");
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gr;
+        ctx.beginPath(); ctx.arc(f2.x, f2.y, f2.rad, 0, 6.283); ctx.fill();
+      }
+
+      for (var i = rockets.length - 1; i >= 0; i--) {
+        var r = rockets[i];
+        var py = r.y;
+        r.y += r.vy * dt; r.vy += 0.055 * dt;
+        ctx.strokeStyle = "rgba(" + r.c[0] + "," + r.c[1] + "," + r.c[2] + ",.55)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, py + 14); ctx.stroke();
+        ctx.fillStyle = "rgba(" + r.c[0] + "," + r.c[1] + "," + r.c[2] + ",.95)";
+        ctx.beginPath(); ctx.arc(r.x, r.y, 2.1, 0, 6.283); ctx.fill();
+        if (r.y <= r.ty || r.vy > -0.6) { boom(r.x, r.y); rockets.splice(i, 1); }
+      }
+
+      for (var k = parts.length - 1; k >= 0; k--) {
+        var p = parts[k];
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vy += 0.052 * dt; p.vx *= 0.987; p.vy *= 0.987;
+        p.life -= dt;
+        if (p.life <= 0) { parts.splice(k, 1); continue; }
+        var al = Math.max(0, Math.min(1, p.life / 60));
+        if (p.crack) al *= (Math.random() < 0.45 ? 0.15 : 1);
+        ctx.fillStyle = "rgba(" + p.r + "," + p.g + "," + p.b + "," + (al * 0.95) + ")";
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.sz * (0.6 + al * 0.7), 0, 6.283); ctx.fill();
+      }
+
+      for (var j = rings.length - 1; j >= 0; j--) {
+        var g = rings[j];
+        g.r += 3.4 * dt; g.life -= dt;
+        if (g.life <= 0) { rings.splice(j, 1); continue; }
+        ctx.strokeStyle = "rgba(" + g.c[0] + "," + g.c[1] + "," + g.c[2] + "," + (g.life / 34 * 0.45) + ")";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, 6.283); ctx.stroke();
+      }
+
+      ctx.globalCompositeOperation = "source-over";
+      if (el < 11000 || parts.length) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    function close() {
+      wrap.remove();
+      try { cv.remove(); } catch (e) {}
+      try { removeEventListener("resize", size); } catch (e) {}
+    }
+    wrap.querySelector("#h100close").addEventListener("click", close);
+  }
+
+  setInterval(function () { try { paint(); } catch (e) {} }, 4000);
+  setTimeout(function () { try { paint(); } catch (e) {} }, 900);
+})();
+
 </script>
 </body>
 </html>
