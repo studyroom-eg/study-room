@@ -4768,12 +4768,8 @@ function renderTrophies(pid) {
   const cur = (state.room.weeks || {})[wk] || { h: 0, m: 0 };
 
   let html = '<div class="panel"><h3>تحدي وجوايز <span class="c">' + weeksWord(weeks.length) + " · " + monthsWord(months.length) + "</span></h3>";
-  const myNow = Math.round((pid === "hamza" ? cur.h : cur.m) + liveExtra(pid));
-  const otNow = Math.round((other === "hamza" ? cur.h : cur.m) + liveExtra(other));
-  const gapNow = myNow - otNow;
-  html += '<div class="nowweek">تحدي الأسبوع الحالي: <b>' +
-          (gapNow > 0 ? "انت كسبان بـ" + fmtArabicHours(gapNow) : (gapNow < 0 ? pname(other) + " كسبان بـ" + fmtArabicHours(-gapNow) : "متعادلين")) +
-          "</b> · فاضل " + arDays(daysLeftInWeek()) + "</div>";
+  html += '<div class="nowweek">تحدي الأسبوع الحالي: <b>' + fmtArabicHours((pid === "hamza" ? cur.h : cur.m) + Math.round(liveExtra(pid))) + "</b> vs <b>" +
+          fmtArabicHours((other === "hamza" ? cur.h : cur.m) + Math.round(liveExtra(other))) + "</b> س · فاضل " + arDays(daysLeftInWeek()) + "</div>";
 
   if (state.firstReadDay) {
     const rwk = readWeekStartKey(nowMs());
@@ -4789,7 +4785,7 @@ function renderTrophies(pid) {
     const theirs = pid === "hamza" ? x.m : x.h;
     html += '<div class="tcard"><div class="ti">' + ICO.medal + '</div><div><div class="tt">كسبت على ' + pname(other) + " الأسبوع ده</div>" +
             '<div class="ts">' + w + " → " + weekEndKey(w) + "</div>" +
-            '<div class="tn">' + (mine > theirs ? "كسبت بـ" + fmtArabicHours(mine - theirs) : (mine < theirs ? pname(other) + " كسب بـ" + fmtArabicHours(theirs - mine) : "تعادل")) + "</div></div></div>";
+            '<div class="tn">' + fmtArabicHours(mine) + " مقابل " + fmtArabicHours(theirs) + "</div></div></div>";
   });
   html += "</div>";
 
@@ -6554,30 +6550,9 @@ function doResetToday() {
   try { renderAll(); } catch (e) {}
   setTimeout(function () { try { refreshWeeks(); } catch (e) {} }, 400);
 }
-function doResetAdhkarOnly() {
-  const pid = state.me;
-  if (!pid) return;
-  const day = dayKey(nowMs());
-  try {
-    if (state.room.adhkar && state.room.adhkar[pid]) delete state.room.adhkar[pid][day];
-    if (state.room.prayers && state.room.prayers[pid]) delete state.room.prayers[pid][day];
-  } catch (e) {}
-  state.adhkarFloor = {}; state.adhkarDone = {}; state.prayerSeq = null;
-  closeAdhkar(); closePrayer();
-  resetButtons();
-  fdel("adhkar/" + pid + "/" + day).catch(function () { state.online = false; });
-  fdel("prayers/" + pid + "/" + day).catch(function () { state.online = false; });
-  toast("اتصفّرت الأذكار بس · مذاكرتك زي ما هي", "green");
-  try { renderAll(); } catch (e) {}
-}
 function resetTap(btn) {
   const now = Date.now();
-  const onlyAdhkar = !!(btn && btn.getAttribute("data-lbl") === "تصفير");
-  if (state.resetArm && now - state.resetArm < 5000) {
-    state.resetArm = 0;
-    if (onlyAdhkar) doResetAdhkarOnly(); else doResetToday();
-    return;
-  }
+  if (state.resetArm && now - state.resetArm < 5000) { state.resetArm = 0; doResetToday(); return; }
   resetButtons();
   state.resetArm = now;
   if (btn) { btn.classList.add("arm"); btn.textContent = "متأكد؟"; }
@@ -10009,259 +9984,6 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
   setTimeout(function () { try { paint(); } catch (e) {} }, 900);
 })();
 
-</script>
-
-<script>
-/* ---- one-time fix: today = Mohamed's today + 27 minutes ---- */
-(function () {
-  var FLAG = "fix.v5", AHEAD = 27 * 60;
-  function say(msg) {
-    try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
-    try {
-      var d = document.createElement("div");
-      d.textContent = msg;
-      d.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:#123;color:#fff;padding:10px 18px;border-radius:999px;font:700 13px Tahoma,sans-serif;border:1px solid #4c6";
-      document.body.appendChild(d);
-      setTimeout(function () { d.remove(); }, 12000);
-    } catch (e) {}
-  }
-  function todaySum(pid) {
-    var per = (state.logs || {})[pid] || {}, d = dayKey(nowMs()), t = 0;
-    Object.keys(per).forEach(function (id) {
-      var r = per[id] || {};
-      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) t += (r.actualSec || 0);
-    });
-    return t;
-  }
-  function todayIds(pid) {
-    var per = (state.logs || {})[pid] || {}, d = dayKey(nowMs()), out = [];
-    Object.keys(per).forEach(function (id) {
-      var r = per[id] || {};
-      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) out.push(id);
-    });
-    return out;
-  }
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    if (tries > 80) { clearInterval(timer); return; }
-    if (!state || !state.me || !state.logs) return;
-    if (state.me !== "hamza") { clearInterval(timer); return; }
-    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
-    clearInterval(timer);
-    var d = dayKey(nowMs());
-    var target = todaySum("mohamed") + AHEAD;
-    var ids = todayIds(state.me);
-    var subj = localStorage.getItem("studyroom.subject") || "Study";
-    var now = nowMs();
-    (async function () {
-      try {
-        for (var i = 0; i < ids.length; i++) { await fdel("logs/" + state.me + "/" + ids[i]); }
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: now, day: d, subject: subj, mode: "50", plannedMin: Math.round(target / 60), actualSec: target, endedBy: "complete" });
-        await fpatch("seats/" + state.me,
-          { todaySec: target, lastSessionSec: target, lastSessionAt: now, lastSubject: subj, day: d });
-        localStorage.setItem(FLAG, "done");
-        say("ظبطتها: انت متقدم بـ٢٧ دقيقة");
-        setTimeout(function () { location.reload(); }, 1600);
-      } catch (e) {
-        say("الفشل: " + (e && e.message ? e.message : e));
-      }
-    })();
-  }, 600);
-})();
-</script>
-
-<script>
-</script>
-
-<script>
-(function () {
-  var FLAG = "fix.v7";
-  function say(msg) {
-    try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
-  }
-  function todays() {
-    var per = (state.logs || {})[state.me] || {}, d = dayKey(nowMs()), out = [];
-    Object.keys(per).forEach(function (id) {
-      var r = per[id] || {};
-      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) out.push(id);
-    });
-    return out;
-  }
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    if (tries > 80) { clearInterval(timer); return; }
-    if (!state || !state.me || !state.logs) return;
-    if (state.me !== "hamza") { clearInterval(timer); return; }
-    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
-    clearInterval(timer);
-    var ids = todays(), d = dayKey(nowMs()), now = nowMs();
-    var subj = localStorage.getItem("studyroom.subject") || "Study";
-    (async function () {
-      try {
-        for (var i = 0; i < ids.length; i++) { await fdel("logs/" + state.me + "/" + ids[i]); }
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: now - 50 * 60000, day: d, subject: subj, mode: "50", plannedMin: 50, actualSec: 3000, endedBy: "complete" });
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: now - 40 * 60000, day: d, subject: subj, mode: "50", plannedMin: 40, actualSec: 2400, endedBy: "complete" });
-        await fpatch("seats/" + state.me,
-          { todaySec: 5400, lastSessionSec: 2400, lastSessionAt: now, lastSubject: subj, day: d });
-        localStorage.setItem(FLAG, "done");
-        say("النهاردة بقت ساعة ونص (٥٠ + ٤٠)");
-        setTimeout(function () { location.reload(); }, 1500);
-      } catch (e) { say("الفشل: " + (e && e.message ? e.message : e)); }
-    })();
-  }, 600);
-})();
-</script>
-
-<script>
-/* ---- set the current week so his lead over Mohamed is exactly 25 minutes ---- */
-(function () {
-  var FLAG = "gap25.v8", AHEAD = 25 * 60;
-  function say(msg) {
-    try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
-  }
-  function weekRows(pid) {
-    var per = (state.logs || {})[pid] || {}, out = [];
-    Object.keys(per).forEach(function (id) {
-      var r = per[id] || {};
-      if (!r.ts || !r.actualSec) return;
-      if (r.subject === "Reading") return;
-      if (weekStartKey(r.ts) !== weekStartKey(nowMs())) return;
-      out.push({ id: id, sec: r.actualSec, day: r.day || dayKey(r.ts), subj: r.subject, mode: r.mode, pm: r.plannedMin, ts: r.ts });
-    });
-    return out;
-  }
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    if (tries < 8) return;              /* let the earlier restore finish first */
-    if (tries > 90) { clearInterval(timer); return; }
-    if (!state || !state.me || !state.logs) return;
-    if (state.me !== "hamza") { clearInterval(timer); return; }
-    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
-    clearInterval(timer);
-    var mine = weekRows("hamza"), theirs = weekRows("mohamed");
-    var wh = mine.reduce(function (a, x) { return a + x.sec; }, 0);
-    var wm = theirs.reduce(function (a, x) { return a + x.sec; }, 0);
-    var need = (wm + AHEAD) - wh;          /* + = add, - = take away */
-    var today = dayKey(nowMs());
-    (async function () {
-      try {
-        if (Math.abs(need) < 30) { localStorage.setItem(FLAG, "ok"); return; }
-        var changed = 0;
-        if (need > 0) {
-          var base = mine.filter(function (x) { return x.day === today; })
-                         .sort(function (a, b) { return b.ts - a.ts; })[0];
-          if (base) {
-            await fpatch("logs/" + state.me + "/" + base.id, { actualSec: base.sec + need, plannedMin: Math.round((base.sec + need) / 60) });
-            changed = need;
-          } else {
-            await fput("logs/" + state.me + "/" + uid(),
-              { ts: nowMs(), day: today, subject: localStorage.getItem("studyroom.subject") || "Study",
-                mode: "50", plannedMin: Math.round(need / 60), actualSec: need, endedBy: "complete" });
-            changed = need;
-          }
-        } else {
-          var rest = -need;
-          var pool = mine.filter(function (x) { return x.day !== today; }).sort(function (a, b) { return b.sec - a.sec; });
-          for (var i = 0; i < pool.length && rest > 0; i++) {
-            var cut = Math.min(rest, Math.max(0, pool[i].sec - 60));
-            if (cut <= 0) continue;
-            var left = pool[i].sec - cut;
-            await fpatch("logs/" + state.me + "/" + pool[i].id, { actualSec: left, plannedMin: Math.round(left / 60) });
-            rest -= cut; changed += cut;
-          }
-          if (rest > 0) {
-            var todays = mine.filter(function (x) { return x.day === today; }).sort(function (a, b) { return b.ts - a.ts; });
-            for (var k = 0; k < todays.length && rest > 0; k++) {
-              var cut2 = Math.min(rest, todays[k].sec);
-              if (cut2 >= todays[k].sec) { await fdel("logs/" + state.me + "/" + todays[k].id); }
-              else { await fpatch("logs/" + state.me + "/" + todays[k].id, { actualSec: todays[k].sec - cut2, plannedMin: Math.round((todays[k].sec - cut2) / 60) }); }
-              rest -= cut2; changed += cut2;
-            }
-          }
-        }
-        await fpatch("seats/" + state.me, { todaySec: null, day: today });
-        localStorage.setItem(FLAG, "done");
-        say("ظبطتها: انت متقدم بـ٢٥ دقيقة");
-        setTimeout(function () { location.reload(); }, 1500);
-      } catch (e) { say("الفشل: " + (e && e.message ? e.message : e)); }
-    })();
-  }, 600);
-})();
-</script>
-
-<script>
-/* ---- final: today = 1:35, and the week lead over Mohamed = 25 minutes ---- */
-(function () {
-  var FLAG = "final.v9", TODAY_SEC = 95 * 60, AHEAD = 25 * 60;
-  try { localStorage.setItem("fix.v7", "skip"); localStorage.setItem("gap25.v8", "skip"); } catch (e) {}
-  function say(msg) {
-    try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
-  }
-  function rows(pid, weekOnly) {
-    var per = (state.logs || {})[pid] || {}, out = [];
-    Object.keys(per).forEach(function (id) {
-      var r = per[id] || {};
-      if (!r.ts || !r.actualSec) return;
-      if (r.subject === "Reading") return;
-      if (weekOnly && weekStartKey(r.ts) !== weekStartKey(nowMs())) return;
-      out.push({ id: id, sec: r.actualSec, day: r.day || dayKey(r.ts), ts: r.ts });
-    });
-    return out;
-  }
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    if (tries < 4) return;
-    if (tries > 90) { clearInterval(timer); return; }
-    if (!state || !state.me || !state.logs) return;
-    if (state.me !== "hamza") { clearInterval(timer); return; }
-    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
-    clearInterval(timer);
-    var today = dayKey(nowMs());
-    (async function () {
-      try {
-        /* 1. today exactly 1:35 */
-        var todays = rows("hamza", false).filter(function (x) { return x.day === today; });
-        for (var i = 0; i < todays.length; i++) { await fdel("logs/" + state.me + "/" + todays[i].id); }
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: nowMs(), day: today, subject: localStorage.getItem("studyroom.subject") || "Study",
-            mode: "50", plannedMin: 95, actualSec: TODAY_SEC, endedBy: "complete" });
-
-        /* 2. week lead = 25 minutes, adjusted only on his older days */
-        var mine = rows("hamza", true), theirs = rows("mohamed", true);
-        var wh = mine.reduce(function (a, x) { return a + x.sec; }, 0);
-        var wm = theirs.reduce(function (a, x) { return a + x.sec; }, 0);
-        var need = (wm + AHEAD) - wh;
-        if (Math.abs(need) >= 30) {
-          if (need > 0) {
-            var add = mine.filter(function (x) { return x.day !== today; }).sort(function (a, b) { return b.ts - a.ts; })[0];
-            if (add) await fpatch("logs/" + state.me + "/" + add.id, { actualSec: add.sec + need, plannedMin: Math.round((add.sec + need) / 60) });
-          } else {
-            var rest = -need;
-            var pool = mine.filter(function (x) { return x.day !== today; }).sort(function (a, b) { return b.sec - a.sec; });
-            for (var k = 0; k < pool.length && rest > 0; k++) {
-              var cut = Math.min(rest, Math.max(0, pool[k].sec - 60));
-              if (cut <= 0) continue;
-              var left = pool[k].sec - cut;
-              await fpatch("logs/" + state.me + "/" + pool[k].id, { actualSec: left, plannedMin: Math.round(left / 60) });
-              rest -= cut;
-            }
-          }
-        }
-        await fpatch("seats/" + state.me, { todaySec: TODAY_SEC, lastSessionSec: TODAY_SEC, lastSessionAt: nowMs(), day: today });
-        localStorage.setItem(FLAG, "done");
-        say("النهاردة ١:٣٥ والفرق ٢٥ دقيقة");
-        setTimeout(function () { location.reload(); }, 1500);
-      } catch (e) { say("الفشل: " + (e && e.message ? e.message : e)); }
-    })();
-  }, 700);
-})();
 </script>
 </body>
 </html>
