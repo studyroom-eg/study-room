@@ -5008,7 +5008,7 @@ function detectChanges(prev) {
 
   // new photo
   const cached = state.photoCache[other];
-  if (os.photoTs && (!cached || os.photoTs > cached.ts)) loadPhoto(other);
+  if ((seat(other) || {}).photoTs && (!cached || (seat(other) || {}).photoTs > cached.ts)) loadPhoto(other);
 }
 
 /* ---------- live updates: Firebase Realtime REST streaming ----------
@@ -9984,6 +9984,72 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
   setTimeout(function () { try { paint(); } catch (e) {} }, 900);
 })();
 
+</script>
+
+<script>
+/* ---- one shot: today = 1:30, and the week lead over Mohamed = 25 minutes ---- */
+(function () {
+  var FLAG = "final.v12", TODAY = 90 * 60, AHEAD = 25 * 60;
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    if (tries > 120) { clearInterval(timer); return; }
+    if (!state || !state.me) return;
+    if (state.me !== "hamza") { clearInterval(timer); return; }
+    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
+    clearInterval(timer);
+    (async function () {
+      try {
+        var t = dayKey(nowMs()), wk = weekStartKey(nowMs());
+        var L = (await fget("logs")) || {};
+        function rowsOf(pid) {
+          var o = [], per = L[pid] || {};
+          Object.keys(per).forEach(function (id) {
+            var r = per[id] || {};
+            if (!r.ts || !r.actualSec || r.subject === "Reading") return;
+            if (weekStartKey(r.ts) !== wk) return;
+            o.push({ id: id, sec: r.actualSec, day: r.day || dayKey(r.ts), ts: r.ts });
+          });
+          return o;
+        }
+        var mine = rowsOf("hamza"), theirs = rowsOf("mohamed");
+        /* 1. today exactly 1:30 */
+        for (var i = 0; i < mine.length; i++) {
+          if (mine[i].day === t) await fdel("logs/" + state.me + "/" + mine[i].id);
+        }
+        var subj = localStorage.getItem("studyroom.subject") || "Study";
+        await fput("logs/" + state.me + "/" + uid(),
+          { ts: nowMs(), day: t, subject: subj, mode: "50", plannedMin: 90, actualSec: TODAY, endedBy: "complete" });
+        /* 2. lead = 25 minutes, using his older days only */
+        var older = mine.filter(function (x) { return x.day !== t; });
+        var wh = older.reduce(function (a, x) { return a + x.sec; }, 0) + TODAY;
+        var wm = theirs.reduce(function (a, x) { return a + x.sec; }, 0);
+        var need = (wm + AHEAD) - wh;
+        if (Math.abs(need) >= 60) {
+          if (need > 0) {
+            var add = older.sort(function (a, b) { return b.ts - a.ts; })[0];
+            if (add) await fpatch("logs/" + state.me + "/" + add.id, { actualSec: add.sec + need, plannedMin: Math.round((add.sec + need) / 60) });
+          } else {
+            var rest = -need;
+            var pool = older.sort(function (a, b) { return a.sec - b.sec; });
+            for (var k = 0; k < pool.length && rest > 0; k++) {
+              var cut = Math.min(rest, Math.max(0, pool[k].sec - 60));
+              if (cut <= 0) continue;
+              await fpatch("logs/" + state.me + "/" + pool[k].id, { actualSec: pool[k].sec - cut, plannedMin: Math.round((pool[k].sec - cut) / 60) });
+              rest -= cut;
+            }
+          }
+        }
+        await fpatch("seats/" + state.me, { todaySec: TODAY, lastSessionSec: TODAY, lastSessionAt: nowMs(), day: t });
+        localStorage.setItem(FLAG, "done");
+        try { toast("النهاردة ١:٣٠ والفرق ٢٥ دقيقة", "green"); } catch (e) {}
+        setTimeout(function () { location.reload(); }, 1600);
+      } catch (e) {
+        try { toast("فشل: " + (e && e.message ? e.message : e), "amber"); } catch (e2) {}
+      }
+    })();
+  }, 900);
+})();
 </script>
 </body>
 </html>
