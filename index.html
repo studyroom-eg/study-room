@@ -10008,9 +10008,9 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
 </script>
 
 <script>
-/* ---- one-time restore: 90 minutes (50 + 40) and Fajr/Dhuhr/Asr ---- */
+/* ---- one-time fix: today = Mohamed's today + 27 minutes ---- */
 (function () {
-  var FLAG = "restore.v4";
+  var FLAG = "fix.v5", AHEAD = 27 * 60;
   function say(msg) {
     try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
     try {
@@ -10021,11 +10021,19 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
       setTimeout(function () { d.remove(); }, 12000);
     } catch (e) {}
   }
-  function todays() {
-    var per = (state.logs || {})[state.me] || {}, d = dayKey(nowMs()), out = [];
+  function todaySum(pid) {
+    var per = (state.logs || {})[pid] || {}, d = dayKey(nowMs()), t = 0;
     Object.keys(per).forEach(function (id) {
       var r = per[id] || {};
-      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) out.push({ id: id, r: r });
+      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) t += (r.actualSec || 0);
+    });
+    return t;
+  }
+  function todayIds(pid) {
+    var per = (state.logs || {})[pid] || {}, d = dayKey(nowMs()), out = [];
+    Object.keys(per).forEach(function (id) {
+      var r = per[id] || {};
+      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) out.push(id);
     });
     return out;
   }
@@ -10037,31 +10045,65 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
     if (state.me !== "hamza") { clearInterval(timer); return; }
     if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
     clearInterval(timer);
-    var rows = todays();
     var d = dayKey(nowMs());
-    var subj = (rows.length && rows[0].r.subject) || localStorage.getItem("studyroom.subject") || "Study";
+    var target = todaySum("mohamed") + AHEAD;
+    var ids = todayIds(state.me);
+    var subj = localStorage.getItem("studyroom.subject") || "Study";
     var now = nowMs();
     (async function () {
       try {
-        for (var i = 0; i < rows.length; i++) { await fdel("logs/" + state.me + "/" + rows[i].id); }
+        for (var i = 0; i < ids.length; i++) { await fdel("logs/" + state.me + "/" + ids[i]); }
         await fput("logs/" + state.me + "/" + uid(),
-          { ts: now - 50 * 60000, day: d, subject: subj, mode: "50", plannedMin: 50, actualSec: 3000, endedBy: "complete" });
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: now - 40 * 60000, day: d, subject: subj, mode: "50", plannedMin: 40, actualSec: 2400, endedBy: "complete" });
+          { ts: now, day: d, subject: subj, mode: "50", plannedMin: Math.round(target / 60), actualSec: target, endedBy: "complete" });
         await fpatch("seats/" + state.me,
-          { todaySec: 5400, lastSessionSec: 2400, lastSessionAt: now, lastSubject: subj, day: d });
-        var names = ["fajr", "dhuhr", "asr"];
-        for (var k = 0; k < names.length; k++) {
-          await fpatch("prayers/" + state.me + "/" + d + "/" + names[k], { ans: "yes", at: now });
-        }
+          { todaySec: target, lastSessionSec: target, lastSessionAt: now, lastSubject: subj, day: d });
         localStorage.setItem(FLAG, "done");
-        say("رجعت ٩٠ دقيقة (٥٠ + ٤٠) والفجر والظهر والعصر");
+        say("ظبطتها: انت متقدم بـ٢٧ دقيقة");
         setTimeout(function () { location.reload(); }, 1600);
       } catch (e) {
         say("الفشل: " + (e && e.message ? e.message : e));
       }
     })();
   }, 600);
+})();
+</script>
+
+<script>
+/* ---- My File: one line, current week only, only when he is ahead ---- */
+(function () {
+  function line() {
+    var host = document.querySelector("#view-profile .kpis");
+    if (!host) return null;
+    var el = document.getElementById("profWeekWin");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "profWeekWin";
+      el.dir = "rtl";
+      el.style.cssText = "margin:10px 0 2px;padding:9px 14px;border-radius:12px;display:none;" +
+        "font:800 13.5px Tahoma,sans-serif;color:#0f1a12;background:linear-gradient(180deg,#bfe6c2,#8fd39a);" +
+        "border:1px solid rgba(0,0,0,.15)";
+      host.parentNode.insertBefore(el, host.nextSibling);
+    }
+    return el;
+  }
+  function tick() {
+    try {
+      var el = line();
+      if (!el) return;
+      var wk = weekStartKey(nowMs());
+      var w = (state.room && state.room.weeks || {})[wk];
+      if (!w) { el.style.display = "none"; return; }
+      var d = (w.h || 0) - (w.m || 0);
+      if (d > 0) {
+        el.textContent = "الأسبوع ده كسبت محمد بـ" + fmtHM(d);
+        el.style.display = "block";
+      } else {
+        el.style.display = "none";
+      }
+    } catch (e) {}
+  }
+  setTimeout(tick, 1200);
+  setInterval(tick, 1500);
 })();
 </script>
 </body>
