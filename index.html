@@ -6550,9 +6550,30 @@ function doResetToday() {
   try { renderAll(); } catch (e) {}
   setTimeout(function () { try { refreshWeeks(); } catch (e) {} }, 400);
 }
+function doResetAdhkarOnly() {
+  const pid = state.me;
+  if (!pid) return;
+  const day = dayKey(nowMs());
+  try {
+    if (state.room.adhkar && state.room.adhkar[pid]) delete state.room.adhkar[pid][day];
+    if (state.room.prayers && state.room.prayers[pid]) delete state.room.prayers[pid][day];
+  } catch (e) {}
+  state.adhkarFloor = {}; state.adhkarDone = {}; state.prayerSeq = null;
+  closeAdhkar(); closePrayer();
+  resetButtons();
+  fdel("adhkar/" + pid + "/" + day).catch(function () { state.online = false; });
+  fdel("prayers/" + pid + "/" + day).catch(function () { state.online = false; });
+  toast("اتصفّرت الأذكار بس · مذاكرتك زي ما هي", "green");
+  try { renderAll(); } catch (e) {}
+}
 function resetTap(btn) {
   const now = Date.now();
-  if (state.resetArm && now - state.resetArm < 5000) { state.resetArm = 0; doResetToday(); return; }
+  const onlyAdhkar = !!(btn && btn.getAttribute("data-lbl") === "تصفير");
+  if (state.resetArm && now - state.resetArm < 5000) {
+    state.resetArm = 0;
+    if (onlyAdhkar) doResetAdhkarOnly(); else doResetToday();
+    return;
+  }
   resetButtons();
   state.resetArm = now;
   if (btn) { btn.classList.add("arm"); btn.textContent = "متأكد؟"; }
@@ -9984,6 +10005,42 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
   setTimeout(function () { try { paint(); } catch (e) {} }, 900);
 })();
 
+</script>
+
+<script>
+/* ---- one-time restore: bring back the 2 hours the adhkar "تصفير" wiped ---- */
+(function () {
+  function addBtn() {
+    var r = document.getElementById("profReset");
+    if (!r || document.getElementById("profRestore")) return;
+    var b = document.createElement("button");
+    b.id = "profRestore";
+    b.type = "button";
+    b.className = r.className;
+    b.setAttribute("data-lbl", "استرجاع ساعتين النهاردة");
+    b.textContent = "استرجاع ساعتين النهاردة";
+    b.style.marginInlineStart = "8px";
+    b.onclick = async function () {
+      if (!state || !state.me) return;
+      var d = dayKey(nowMs());
+      var s2 = localStorage.getItem("studyroom.subject") || "Study";
+      var sec = 7200;
+      b.disabled = true; b.textContent = "بيسترجع...";
+      try {
+        await fput("logs/" + state.me + "/" + uid(),
+          { ts: nowMs(), day: d, subject: s2, mode: "50", plannedMin: 120, actualSec: sec, endedBy: "complete" });
+        await fpatch("seats/" + state.me,
+          { todaySec: sec, lastSessionSec: sec, lastSessionAt: nowMs(), lastSubject: s2, day: d });
+        location.reload();
+      } catch (e) {
+        b.disabled = false; b.textContent = "مش عارف · جرب تاني";
+      }
+    };
+    r.parentNode.insertBefore(b, r.nextSibling);
+  }
+  setTimeout(addBtn, 800);
+  setInterval(addBtn, 2000);
+})();
 </script>
 </body>
 </html>
