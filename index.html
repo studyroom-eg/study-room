@@ -10008,38 +10008,60 @@ html:not(.chatopen), html:not(.chatopen) body{overflow:visible!important;overscr
 </script>
 
 <script>
-/* ---- one-time restore: bring back the 2 hours the adhkar "تصفير" wiped ---- */
+/* ---- one-time restore: 90 minutes (50 + 40) and Fajr/Dhuhr/Asr ---- */
 (function () {
-  function addBtn() {
-    var r = document.getElementById("profReset");
-    if (!r || document.getElementById("profRestore")) return;
-    var b = document.createElement("button");
-    b.id = "profRestore";
-    b.type = "button";
-    b.className = r.className;
-    b.setAttribute("data-lbl", "استرجاع ساعتين النهاردة");
-    b.textContent = "استرجاع ساعتين النهاردة";
-    b.style.marginInlineStart = "8px";
-    b.onclick = async function () {
-      if (!state || !state.me) return;
-      var d = dayKey(nowMs());
-      var s2 = localStorage.getItem("studyroom.subject") || "Study";
-      var sec = 7200;
-      b.disabled = true; b.textContent = "بيسترجع...";
-      try {
-        await fput("logs/" + state.me + "/" + uid(),
-          { ts: nowMs(), day: d, subject: s2, mode: "50", plannedMin: 120, actualSec: sec, endedBy: "complete" });
-        await fpatch("seats/" + state.me,
-          { todaySec: sec, lastSessionSec: sec, lastSessionAt: nowMs(), lastSubject: s2, day: d });
-        location.reload();
-      } catch (e) {
-        b.disabled = false; b.textContent = "مش عارف · جرب تاني";
-      }
-    };
-    r.parentNode.insertBefore(b, r.nextSibling);
+  var FLAG = "restore.v4";
+  function say(msg) {
+    try { if (typeof toast === "function") { toast(msg, "green"); return; } } catch (e) {}
+    try {
+      var d = document.createElement("div");
+      d.textContent = msg;
+      d.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:#123;color:#fff;padding:10px 18px;border-radius:999px;font:700 13px Tahoma,sans-serif;border:1px solid #4c6";
+      document.body.appendChild(d);
+      setTimeout(function () { d.remove(); }, 12000);
+    } catch (e) {}
   }
-  setTimeout(addBtn, 800);
-  setInterval(addBtn, 2000);
+  function todays() {
+    var per = (state.logs || {})[state.me] || {}, d = dayKey(nowMs()), out = [];
+    Object.keys(per).forEach(function (id) {
+      var r = per[id] || {};
+      if ((r.day || (r.ts ? dayKey(r.ts) : "")) === d) out.push({ id: id, r: r });
+    });
+    return out;
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    if (tries > 80) { clearInterval(timer); return; }
+    if (!state || !state.me || !state.logs) return;
+    if (state.me !== "hamza") { clearInterval(timer); return; }
+    if (localStorage.getItem(FLAG)) { clearInterval(timer); return; }
+    clearInterval(timer);
+    var rows = todays();
+    var d = dayKey(nowMs());
+    var subj = (rows.length && rows[0].r.subject) || localStorage.getItem("studyroom.subject") || "Study";
+    var now = nowMs();
+    (async function () {
+      try {
+        for (var i = 0; i < rows.length; i++) { await fdel("logs/" + state.me + "/" + rows[i].id); }
+        await fput("logs/" + state.me + "/" + uid(),
+          { ts: now - 50 * 60000, day: d, subject: subj, mode: "50", plannedMin: 50, actualSec: 3000, endedBy: "complete" });
+        await fput("logs/" + state.me + "/" + uid(),
+          { ts: now - 40 * 60000, day: d, subject: subj, mode: "50", plannedMin: 40, actualSec: 2400, endedBy: "complete" });
+        await fpatch("seats/" + state.me,
+          { todaySec: 5400, lastSessionSec: 2400, lastSessionAt: now, lastSubject: subj, day: d });
+        var names = ["fajr", "dhuhr", "asr"];
+        for (var k = 0; k < names.length; k++) {
+          await fpatch("prayers/" + state.me + "/" + d + "/" + names[k], { ans: "yes", at: now });
+        }
+        localStorage.setItem(FLAG, "done");
+        say("رجعت ٩٠ دقيقة (٥٠ + ٤٠) والفجر والظهر والعصر");
+        setTimeout(function () { location.reload(); }, 1600);
+      } catch (e) {
+        say("الفشل: " + (e && e.message ? e.message : e));
+      }
+    })();
+  }, 600);
 })();
 </script>
 </body>
